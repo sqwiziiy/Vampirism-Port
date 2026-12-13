@@ -8,7 +8,7 @@ A Fabric port of the Vampirism gameplay mod. The original Vampirism project and 
 
 Use Minecraft **1.20.1**, Java **17 or newer**, Fabric Loader **0.19.0 or newer**, and the required mods listed below. The exact versions used for the current candidate were Fabric Loader 0.19.5, Fabric API 0.91.0+1.20.1, Cardinal Components API 5.2.2, Trinkets 3.7.1, and TerraBlender 3.0.1.7. Newer compatible versions are not claimed as tested.
 
-Required dependencies: Fabric API; Cardinal Components API modules required by the descriptor; Trinkets; and TerraBlender. These are external mod dependencies: the Vampirism Port JAR does not nest them. JEI, Jade, Fabric Permissions API, and Cloth Config are optional/recommended integrations where supported by their metadata.
+Required external mods: Fabric API and TerraBlender. The current Vampirism Port JAR nests Cardinal Components API 5.2.2 modules and Trinkets 3.7.1; do not install separate copies of those libraries. JEI, Jade, Fabric Permissions API, and Cloth Config are optional/recommended integrations where supported by their metadata.
 
 Guide-API VP Fabric is a separate optional mod and JAR. The `.7` candidate is **2.2.6-fabric.7**; it is not bundled into this mod.
 
