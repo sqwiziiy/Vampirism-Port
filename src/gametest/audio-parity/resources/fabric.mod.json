@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "vampirism_port_audio_parity_test",
+  "version": "1.0.0",
+  "name": "Vampirism Port Audio Parity GameTests",
+  "environment": "server",
+  "mixins": ["vampirism_port_audio_parity_test.mixins.json"],
+  "entrypoints": {
+    "fabric-gametest": [
+      "de.teamlapen.vampirism.network.AudioParityGameTest"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.6",
+    "fabric-gametest-api-v1": "*",
+    "vampirism_port": "*"
+  }
+}

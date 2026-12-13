@@ -1,0 +1,30 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:not",
+      "value": {
+        "condition": "vampirism:config",
+        "option": "auto_convert"
+      }
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "X": {
+      "tag": "c:glass"
+    },
+    "Y": {
+      "item": "minecraft:rotten_flesh"
+    }
+  },
+  "pattern": [
+    "XYX",
+    " X "
+  ],
+  "result": {
+    "count": 1,
+    "item": "vampirism:blood_bottle"
+  },
+  "show_notification": true
+}

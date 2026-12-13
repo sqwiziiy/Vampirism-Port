@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "O": {
+      "tag": "c:obsidian"
+    },
+    "X": {
+      "tag": "minecraft:planks"
+    },
+    "Y": {
+      "tag": "c:gems/diamond"
+    },
+    "Z": {
+      "item": "vampirism:garlic_diffuser_core"
+    }
+  },
+  "pattern": [
+    "XYX",
+    "YZY",
+    "OOO"
+  ],
+  "result": {
+    "item": "vampirism:garlic_diffuser_normal"
+  },
+  "show_notification": true
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "vampirism_port_converted_animals_gametest",
+  "version": "1.0.0",
+  "name": "Vampirism Converted Animals GameTests",
+  "environment": "server",
+  "entrypoints": {
+    "fabric-gametest": [
+      "net.minecraft.world.entity.animal.ConvertedAnimalVariantsGameTest"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.6",
+    "fabric-gametest-api-v1": "*",
+    "vampirism_port": "*"
+  }
+}

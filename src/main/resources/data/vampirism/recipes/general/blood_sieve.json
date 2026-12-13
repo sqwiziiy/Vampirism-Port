@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "Q": {
+      "tag": "c:storage_blocks/quartz"
+    },
+    "X": {
+      "tag": "c:ingots/iron"
+    },
+    "Y": {
+      "tag": "minecraft:planks"
+    },
+    "Z": {
+      "item": "minecraft:cauldron"
+    }
+  },
+  "pattern": [
+    "XQX",
+    "YZY",
+    "YXY"
+  ],
+  "result": {
+    "item": "vampirism:blood_sieve"
+  },
+  "show_notification": true
+}

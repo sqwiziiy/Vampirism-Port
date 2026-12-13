@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "vampirism:alchemical_cauldron",
+    "vampirism:alchemy_table",
+    "vampirism:altar_infusion",
+    "vampirism:blood_grinder",
+    "vampirism:blood_infused_enhanced_iron_block",
+    "vampirism:blood_infused_iron_block",
+    "vampirism:blood_pedestal",
+    "vampirism:candelabra",
+    "vampirism:candelabra_wall",
+    "vampirism:weapon_table"
+  ]
+}

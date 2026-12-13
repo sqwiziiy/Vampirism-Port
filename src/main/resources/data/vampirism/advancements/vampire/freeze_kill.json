@@ -1,0 +1,43 @@
+{
+  "parent": "vampirism:vampire/blood_cult",
+  "criteria": {
+    "kill": {
+      "conditions": {
+        "action": "KILL_FROZEN_HUNTER"
+      },
+      "trigger": "vampirism:vampire_action"
+    },
+    "main": {
+      "conditions": {
+        "type": "LEVEL",
+        "faction": "vampirism:vampire",
+        "level": 1
+      },
+      "trigger": "vampirism:faction"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancement.vampirism.freeze_kill.desc"
+    },
+    "frame": "task",
+    "hidden": true,
+    "icon": {
+      "item": "minecraft:clock"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancement.vampirism.freeze_kill"
+    }
+  },
+  "requirements": [
+    [
+      "kill"
+    ],
+    [
+      "main"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "X": {
+      "tag": "c:glass"
+    },
+    "Y": {
+      "tag": "c:glass_panes"
+    }
+  },
+  "pattern": [
+    " X ",
+    " X ",
+    " Y "
+  ],
+  "result": {
+    "item": "vampirism:injection_empty"
+  },
+  "show_notification": true
+}

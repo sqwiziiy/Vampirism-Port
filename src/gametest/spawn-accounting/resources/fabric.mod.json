@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "vampirism_port_f54_test",
+  "version": "1.0.0",
+  "name": "Vampirism Port Spawn Accounting GameTests",
+  "environment": "server",
+  "entrypoints": {
+    "fabric-gametest": [
+      "de.teamlapen.vampirism.gametest.SpawnCategoryAccountingGameTest",
+      "de.teamlapen.vampirism.gametest.FactionSpawnCategoryGameTest"
+    ]
+  },
+  "mixins": [
+    "faction_spawn_categories_test.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.15.6",
+    "vampirism_port": "*"
+  }
+}

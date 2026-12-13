@@ -1,0 +1,177 @@
+package de.teamlapen.vampirism.entity.hunter;
+
+import de.teamlapen.lib.lib.util.UtilLib;
+import de.teamlapen.vampirism.api.VampirismAPI;
+import de.teamlapen.vampirism.api.entity.IAggressiveVillager;
+import de.teamlapen.vampirism.api.entity.IVillageCaptureEntity;
+import de.teamlapen.vampirism.api.entity.hunter.IHunterMob;
+import de.teamlapen.vampirism.api.world.ICaptureAttributes;
+import de.teamlapen.vampirism.core.ModEntities;
+import de.teamlapen.vampirism.core.ModItems;
+import de.teamlapen.vampirism.entity.VampirismVillagerEntity;
+import de.teamlapen.vampirism.entity.ai.goals.DefendVillageGoal;
+import de.teamlapen.vampirism.world.VillageFactionRelations;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.entity.ai.Brain;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.MoveThroughVillageGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.phys.AABB;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.function.Predicate;
+
+public class AggressiveVillagerEntity extends VampirismVillagerEntity implements IHunterMob, IAggressiveVillager, IVillageCaptureEntity {
+
+    private static final double MAX_HEALTH = 20.0D;
+    private static final double ATTACK_DAMAGE = 1.0D;
+
+    @Nullable
+    private ICaptureAttributes villageAttributes;
+
+    public AggressiveVillagerEntity(@NotNull EntityType<? extends AggressiveVillagerEntity> type, @NotNull Level level) {
+        super(type, level);
+        if (this.getNavigation() instanceof GroundPathNavigation navigation) {
+            navigation.setCanOpenDoors(true);
+        }
+    }
+
+    public static @NotNull AggressiveVillagerEntity makeHunter(@NotNull Villager villager) {
+        AggressiveVillagerEntity hunter = ModEntities.VILLAGER_ANGRY.create(villager.level());
+        if (hunter == null) {
+            throw new IllegalStateException("Cannot create angry villager entity");
+        }
+        CompoundTag tag = new CompoundTag();
+        if (villager.isSleeping()) {
+            villager.stopSleeping();
+        }
+        villager.saveWithoutId(tag);
+        hunter.load(tag);
+        hunter.setUUID(Mth.createInsecureUUID(hunter.getRandom()));
+        hunter.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.PITCHFORK));
+        return hunter;
+    }
+
+    public static AttributeSupplier.@NotNull Builder getAttributeBuilder() {
+        return VampirismVillagerEntity.getAttributeBuilder()
+                .add(Attributes.MAX_HEALTH, MAX_HEALTH)
+                .add(Attributes.ATTACK_DAMAGE, ATTACK_DAMAGE)
+                .add(Attributes.FOLLOW_RANGE, 32.0D);
+    }
+
+    @Override
+    public void attackVillage(@NotNull ICaptureAttributes villageAttributes) {
+        this.villageAttributes = villageAttributes;
+    }
+
+    @Override
+    public void defendVillage(@NotNull ICaptureAttributes villageAttributes) {
+        this.villageAttributes = villageAttributes;
+    }
+
+    @Nullable
+    @Override
+    public ICaptureAttributes getCaptureInfo() {
+        return villageAttributes;
+    }
+
+    @Override
+    public @NotNull LivingEntity getRepresentingEntity() {
+        return this;
+    }
+
+    @Nullable
+    @Override
+    public AABB getTargetVillageArea() {
+        return villageAttributes == null ? null : villageAttributes.getVillageArea();
+    }
+
+    @Override
+    public boolean isAttackingVillage() {
+        return false;
+    }
+
+    @Override
+    public boolean isDefendingVillage() {
+        return villageAttributes != null;
+    }
+
+    @Nullable
+    @Override
+    public SpawnGroupData finalizeSpawn(@NotNull ServerLevelAccessor level, @NotNull DifficultyInstance difficulty,
+                                        @NotNull MobSpawnType reason, @Nullable SpawnGroupData spawnData,
+                                        @Nullable CompoundTag dataTag) {
+        SpawnGroupData data = super.finalizeSpawn(level, difficulty, reason, spawnData, dataTag);
+        this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.PITCHFORK));
+        this.setHealth(this.getMaxHealth());
+        return data;
+    }
+
+    @Override
+    public void refreshBrain(@NotNull ServerLevel level) {
+    }
+
+    @Override
+    public void stopVillageAttackDefense() {
+        Villager villager = EntityType.VILLAGER.create(this.level());
+        if (villager == null) {
+            this.discard();
+            return;
+        }
+        this.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        CompoundTag tag = new CompoundTag();
+        this.saveWithoutId(tag);
+        villager.load(tag);
+        villager.setUUID(Mth.createInsecureUUID(this.getRandom()));
+        UtilLib.replaceEntity(this, villager);
+    }
+
+    @Override
+    protected @NotNull Component getTypeName() {
+        return this.getType().getDescription();
+    }
+
+    protected void registerBrainGoals(@NotNull Brain<Villager> brain) {
+    }
+
+    @Override
+    protected void registerGoals() {
+        super.registerGoals();
+        this.goalSelector.addGoal(6, new MeleeAttackGoal(this, 0.6D, false));
+        this.goalSelector.addGoal(8, new MoveThroughVillageGoal(this, 0.55D, false, 400, () -> true));
+        this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 5, true, false,
+                VampirismAPI.factionRegistry().getPredicate(getFaction(), true, false, false, false, null)));
+        this.targetSelector.addGoal(3, new DefendVillageGoal<>(this));
+        Predicate<LivingEntity> mobPredicate = VampirismAPI.factionRegistry()
+                .getPredicate(getFaction(), false, true, false, false, null);
+        this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, PathfinderMob.class, 5, true, false,
+                target -> mobPredicate.test(target) && !VillageFactionRelations.shouldPreventFactionVillageCombat(this, target)) {
+            @Override
+            protected double getFollowDistance() {
+                return super.getFollowDistance() / 2.0D;
+            }
+        });
+    }
+}

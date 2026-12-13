@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:ingots/gold"
+    },
+    "Y": {
+      "tag": "minecraft:candles"
+    },
+    "Z": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "pattern": [
+    "YYY",
+    "ZAZ"
+  ],
+  "result": {
+    "item": "vampirism:item_candelabra"
+  },
+  "show_notification": true
+}

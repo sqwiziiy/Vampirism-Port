@@ -1,0 +1,26 @@
+{
+  "type": "vampirism:shaped_crafting_weapontable",
+  "category": "equipment",
+  "key": {
+    "X": {
+      "tag": "c:ingots/iron"
+    },
+    "Y": {
+      "item": "minecraft:string"
+    }
+  },
+  "lava": 2,
+  "level": 1,
+  "pattern": [
+    "YXXY",
+    " XX ",
+    " XX "
+  ],
+  "result": {
+    "item": "vampirism:enhanced_crossbow"
+  },
+  "show_notification": true,
+  "skill": [
+    "vampirism:enhanced_weapons"
+  ]
+}

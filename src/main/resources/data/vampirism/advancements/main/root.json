@@ -1,0 +1,51 @@
+{
+  "display": {
+    "icon": {
+      "item": "vampirism:vampire_fang"
+    },
+    "title": {
+      "translate": "advancement.vampirism"
+    },
+    "description": {
+      "translate": "advancement.vampirism.desc"
+    },
+    "background": "vampirism:textures/block/dark_stone_bricks.png",
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "main": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "vampirism:vampire_fang"
+            ]
+          }
+        ]
+      }
+    },
+    "second": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "vampirism:item_garlic"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "main",
+      "second"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

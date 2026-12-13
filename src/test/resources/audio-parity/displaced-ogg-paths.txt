@@ -1,0 +1,15 @@
+assets/vampirism/sounds/cc/ambient/blood_dripping.ogg
+assets/vampirism/sounds/cc/ambient/blood_dripping2.ogg
+assets/vampirism/sounds/cc/entity/vampire_scream.ogg
+assets/vampirism/sounds/cc/fx/task_complete.ogg
+assets/vampirism/sounds/reserved/ambient/mother.ogg
+assets/vampirism/sounds/reserved/ambient/vampire_forest.ogg
+assets/vampirism/sounds/reserved/block/potion_table_crafting.ogg
+assets/vampirism/sounds/reserved/block/remains_destroyed.ogg
+assets/vampirism/sounds/reserved/block/weapon_table_crafting.ogg
+assets/vampirism/sounds/reserved/fx/blood_projectile_hit.ogg
+assets/vampirism/sounds/reserved/fx/freeze.ogg
+assets/vampirism/sounds/reserved/fx/mother_death.ogg
+assets/vampirism/sounds/reserved/fx/stake.ogg
+assets/vampirism/sounds/reserved/fx/teleport1.ogg
+assets/vampirism/sounds/reserved/fx/teleport2.ogg

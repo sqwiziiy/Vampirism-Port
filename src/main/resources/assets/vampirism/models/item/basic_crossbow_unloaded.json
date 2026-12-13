@@ -1,0 +1,33 @@
+{
+  "parent": "vampirism:item/crossbow_unloaded",
+  "display": {
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0.75,
+        8.75,
+        2.75
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0.75,
+        8.75,
+        2.75
+      ]
+    }
+  },
+  "textures": {
+    "string": "vampirism:item/crossbow_part_string_unloaded",
+    "texture": "vampirism:item/crossbow"
+  }
+}

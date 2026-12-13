@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "vampirism_port_f45_test",
+  "version": "1.0.0",
+  "name": "Vampirism Port Minion Combat GameTests",
+  "environment": "server",
+  "entrypoints": {
+    "fabric-gametest": [
+      "de.teamlapen.vampirism.gametest.MinionCombatGameTest",
+      "de.teamlapen.vampirism.network.MinionNamePersistenceGameTest",
+      "de.teamlapen.vampirism.network.VampireRageRefinementGameTest",
+      "de.teamlapen.vampirism.network.BloodFeedingFluidGameTest",
+      "de.teamlapen.vampirism.entity.player.vampire.FeedingPermissionGameTest",
+      "de.teamlapen.vampirism.network.Rc1GameplayHotfixGameTest",
+      "de.teamlapen.vampirism.gametest.BloodContainerItemModelStateGameTest",
+      "de.teamlapen.vampirism.inventory.FactionReversionGameTest",
+      "de.teamlapen.vampirism.network.FactionReversionPacketGameTest"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.6",
+    "vampirism_port": "*"
+  }
+}

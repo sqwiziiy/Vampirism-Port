@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "level=0": { "model": "vampirism:block/blood" },
+    "level=1": { "model": "vampirism:block/blood" },
+    "level=2": { "model": "vampirism:block/blood" },
+    "level=3": { "model": "vampirism:block/blood" },
+    "level=4": { "model": "vampirism:block/blood" },
+    "level=5": { "model": "vampirism:block/blood" },
+    "level=6": { "model": "vampirism:block/blood" },
+    "level=7": { "model": "vampirism:block/blood" },
+    "level=8": { "model": "vampirism:block/blood" },
+    "level=9": { "model": "vampirism:block/blood" },
+    "level=10": { "model": "vampirism:block/blood" },
+    "level=11": { "model": "vampirism:block/blood" },
+    "level=12": { "model": "vampirism:block/blood" },
+    "level=13": { "model": "vampirism:block/blood" },
+    "level=14": { "model": "vampirism:block/blood" },
+    "level=15": { "model": "vampirism:block/blood" }
+  }
+}

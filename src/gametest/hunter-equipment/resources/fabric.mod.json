@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "vampirism_port_f38_test",
+  "version": "1.0.0",
+  "name": "Vampirism Port Hunter Equipment GameTests",
+  "environment": "server",
+  "entrypoints": {
+    "fabric-gametest": [
+      "de.teamlapen.vampirism.gametest.HunterEquipmentGameTest",
+      "de.teamlapen.vampirism.gametest.ArrowFrugalityGameTest"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.6",
+    "vampirism_port": "*"
+  }
+}

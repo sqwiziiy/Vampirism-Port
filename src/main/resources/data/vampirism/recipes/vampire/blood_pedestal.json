@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": {
+      "tag": "c:ingots/gold"
+    },
+    "X": {
+      "tag": "c:obsidian"
+    },
+    "Y": {
+      "tag": "minecraft:planks"
+    },
+    "Z": {
+      "item": "vampirism:blood_bottle"
+    }
+  },
+  "pattern": [
+    "GYG",
+    "YZY",
+    "XXX"
+  ],
+  "result": {
+    "item": "vampirism:blood_pedestal"
+  },
+  "show_notification": true
+}

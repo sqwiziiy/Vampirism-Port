@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "X": {
+      "tag": "minecraft:planks"
+    },
+    "Y": {
+      "tag": "c:obsidian"
+    },
+    "Z": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "pattern": [
+    "XYX",
+    "XYX",
+    "ZZZ"
+  ],
+  "result": {
+    "item": "vampirism:totem_base"
+  },
+  "show_notification": true
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "vampirism_port_balance_config_test",
+  "version": "1.0.0",
+  "name": "Vampirism Port Balance Config GameTests",
+  "environment": "server",
+  "entrypoints": {
+    "fabric-gametest": [
+      "de.teamlapen.vampirism.config.BalanceServerConfigGameTest"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.6",
+    "fabric-gametest-api-v1": "*",
+    "vampirism_port": "*"
+  }
+}

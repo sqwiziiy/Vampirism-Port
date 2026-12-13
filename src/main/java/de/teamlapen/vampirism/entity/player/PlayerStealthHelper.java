@@ -1,0 +1,59 @@
+package de.teamlapen.vampirism.entity.player;
+
+import de.teamlapen.vampirism.VampirismModFabric;
+import de.teamlapen.vampirism.api.entity.player.hunter.IHunterPlayer;
+import de.teamlapen.vampirism.api.entity.player.vampire.IVampirePlayer;
+import de.teamlapen.vampirism.core.VampirismComponentKeys;
+import de.teamlapen.vampirism.entity.player.hunter.HunterPlayer;
+import de.teamlapen.vampirism.entity.player.vampire.VampirePlayer;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.player.Player;
+import org.jetbrains.annotations.NotNull;
+
+/**
+ * Shared stealth-state checks for renderer mixins and server targeting logic.
+ */
+public final class PlayerStealthHelper {
+    private static final ResourceLocation VAMPIRE_INVISIBILITY_ID = id("vampire_invisibility");
+    private static final ResourceLocation VAMPIRE_DISGUISE_ID = id("disguise_vampire");
+    private static final ResourceLocation HUNTER_DISGUISE_ID = id("disguise_hunter");
+
+    private PlayerStealthHelper() {
+    }
+
+    public static boolean isVampireInvisible(@NotNull Player player) {
+        IVampirePlayer vampire = VampirismComponentKeys.VAMPIRE_PLAYER.getNullable(player);
+        if (vampire == null) {
+            return false;
+        }
+        boolean actionActive = vampire.getActionHandler().isActionActive(VAMPIRE_INVISIBILITY_ID);
+        boolean specialInvisible = vampire instanceof VampirePlayer vampirePlayer && vampirePlayer.getSpecialAttributes().invisible;
+        return actionActive || specialInvisible;
+    }
+
+    public static boolean isVampireDisguised(@NotNull Player player) {
+        IVampirePlayer vampire = VampirismComponentKeys.VAMPIRE_PLAYER.getNullable(player);
+        if (vampire == null) {
+            return false;
+        }
+        // Phase 25R FIX: ONLY check if action is actively ticking
+        return vampire.getActionHandler().isActionActive(VAMPIRE_DISGUISE_ID);
+    }
+
+    public static boolean isHunterDisguised(@NotNull Player player) {
+        IHunterPlayer hunter = VampirismComponentKeys.HUNTER_PLAYER.getNullable(player);
+        if (hunter == null) {
+            return false;
+        }
+        // Phase 25R FIX: ONLY check if action is actively ticking
+        return hunter.getActionHandler().isActionActive(HUNTER_DISGUISE_ID);
+    }
+
+    public static boolean hasDisguiseVisual(@NotNull Player player) {
+        return isVampireDisguised(player) || isHunterDisguised(player);
+    }
+
+    private static @NotNull ResourceLocation id(@NotNull String path) {
+        return new ResourceLocation(VampirismModFabric.REGISTRY_NAMESPACE, path);
+    }
+}

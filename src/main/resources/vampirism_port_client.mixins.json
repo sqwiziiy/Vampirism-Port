@@ -1,0 +1,27 @@
+{
+  "required": true,
+  "package": "de.teamlapen.vampirism.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "client-vampirism-port-refmap.json",
+  "client": [
+    "client.EntityRenderDispatcherNPEMixin",
+    "client.EntityRenderDispatcherRendererCatchMixin",
+    "client.ClientPacketListenerEntitySyncMixin",
+    "client.FogRendererMixin",
+    "client.GuiMixin",
+    "client.KeyboardInputRadialMixin",
+    "client.BossHealthOverlayAccessor",
+    "client.MotherBossMusicMixin",
+    "BasicCrossbowFirstPersonRendererMixin",
+    "client.LivingEntityRendererMixin",
+    "PlayerBatHandHidingMixin",
+    "PlayerBatRendererMixin",
+    "client.PlayerRendererVampireLayerMixin",
+    "client.SheetsMixin",
+    "client.SignRendererMixin",
+    "client.WoodTypeMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

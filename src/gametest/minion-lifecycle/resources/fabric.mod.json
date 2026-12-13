@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "vampirism_port_f37_test",
+  "version": "1.0.0",
+  "name": "Vampirism Port Minion Recall GameTests",
+  "environment": "server",
+  "entrypoints": {
+    "fabric-gametest": [
+      "de.teamlapen.vampirism.network.MinionRecallGameTest"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.6",
+    "vampirism_port": "*"
+  }
+}

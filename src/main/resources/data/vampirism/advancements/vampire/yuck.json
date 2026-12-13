@@ -1,0 +1,43 @@
+{
+  "parent": "vampirism:vampire/first_blood",
+  "criteria": {
+    "flower": {
+      "conditions": {
+        "action": "POISONOUS_BITE"
+      },
+      "trigger": "vampirism:vampire_action"
+    },
+    "main": {
+      "conditions": {
+        "type": "LEVEL",
+        "faction": "vampirism:vampire",
+        "level": 1
+      },
+      "trigger": "vampirism:faction"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancement.vampirism.yuck.desc"
+    },
+    "frame": "task",
+    "hidden": true,
+    "icon": {
+      "item": "minecraft:potion"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancement.vampirism.yuck"
+    }
+  },
+  "requirements": [
+    [
+      "flower"
+    ],
+    [
+      "main"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,73 @@
+package de.teamlapen.vampirism.entity.player.vampire.actions;
+
+import de.teamlapen.vampirism.api.entity.player.actions.ILastingAction;
+import de.teamlapen.vampirism.api.entity.player.vampire.DefaultVampireAction;
+import de.teamlapen.vampirism.api.entity.player.vampire.IVampirePlayer;
+import de.teamlapen.vampirism.config.VampirismConfig;
+import de.teamlapen.vampirism.core.ModRefinements;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.player.Player;
+import org.jetbrains.annotations.NotNull;
+
+public class RegenVampireAction extends DefaultVampireAction implements ILastingAction<IVampirePlayer> {
+
+    @Override
+    protected boolean activate(@NotNull IVampirePlayer vampire, ActivationContext context) {
+        applyEffect(vampire);
+        return true;
+    }
+
+    @Override
+    public int getCooldown(IVampirePlayer player) {
+        return VampirismConfig.BALANCE.vaRegenCooldown.get() * 20;
+    }
+
+    @Override
+    public boolean isEnabled() {
+        return VampirismConfig.BALANCE.vaRegenEnabled.get();
+    }
+
+    @Override
+    public boolean showHudCooldown(Player player) {
+        return true;
+    }
+
+    @Override
+    public boolean showHudDuration(Player player) {
+        return true;
+    }
+
+    @Override
+    public int getDuration(IVampirePlayer player) {
+        return VampirismConfig.BALANCE.vaRegenDuration.get() * 20;
+    }
+
+    @Override
+    public void onActivatedClient(IVampirePlayer player) {
+    }
+
+    @Override
+    public void onDeactivated(IVampirePlayer player) {
+        removePotionEffect(player, MobEffects.REGENERATION);
+    }
+
+    @Override
+    public void onReActivated(IVampirePlayer player) {
+    }
+
+    @Override
+    public boolean onUpdate(IVampirePlayer vampire) {
+        if (!vampire.isRemote() && vampire.getRepresentingPlayer().tickCount % 50 == 0) {
+            applyEffect(vampire);
+        }
+        return false;
+    }
+
+    protected void applyEffect(IVampirePlayer vampire) {
+        int amplifier = ModRefinements.REGENERATION != null
+                && ModRefinements.REGENERATION.get() != null
+                && vampire.getSkillHandler().isRefinementEquipped(ModRefinements.REGENERATION.get()) ? 1 : 0;
+        addEffectInstance(vampire, new MobEffectInstance(MobEffects.REGENERATION, 52, amplifier, false, false));
+    }
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#vampirism:pure_blood",
+    "vampirism:human_heart",
+    "vampirism:weak_human_heart",
+    "vampirism:soul_orb_vampire"
+  ]
+}

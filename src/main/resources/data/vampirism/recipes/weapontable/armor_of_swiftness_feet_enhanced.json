@@ -1,0 +1,29 @@
+{
+  "type": "vampirism:shaped_crafting_weapontable",
+  "category": "equipment",
+  "key": {
+    "X": {
+      "tag": "c:leather"
+    },
+    "Y": {
+      "tag": "c:crops/garlic"
+    },
+    "Z": {
+      "tag": "c:ingots/gold"
+    }
+  },
+  "lava": 3,
+  "level": 1,
+  "pattern": [
+    "XZZX",
+    "XYYX",
+    "XXXX"
+  ],
+  "result": {
+    "item": "vampirism:armor_of_swiftness_feet_enhanced"
+  },
+  "show_notification": true,
+  "skill": [
+    "vampirism:enhanced_armor"
+  ]
+}

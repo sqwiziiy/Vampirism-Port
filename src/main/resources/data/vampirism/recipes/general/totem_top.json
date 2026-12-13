@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "X": {
+      "tag": "c:obsidian"
+    },
+    "Y": {
+      "tag": "c:gems/diamond"
+    },
+    "Z": {
+      "item": "vampirism:vampire_book"
+    }
+  },
+  "pattern": [
+    "X X",
+    " Y ",
+    "XZX"
+  ],
+  "result": {
+    "item": "vampirism:totem_top_crafted"
+  },
+  "show_notification": true
+}

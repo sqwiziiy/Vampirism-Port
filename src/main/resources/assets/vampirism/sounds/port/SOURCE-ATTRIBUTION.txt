@@ -1,0 +1,11 @@
+Source-derived audio — source-specific CC0 records and credits
+
+These five processed files derive from four BigSoundBank source recordings. R5 records source-specific CC0 evidence; this inventory preserves credits and does not broaden those grants. See the private R4R provenance ledger for excerpt and processing detail.
+
+- `assets/vampirism/sounds/port/ambient/blood_dripping_a.ogg` — “Drops of water #1” — Joseph SARDIN, BigSoundBank ID 1384; excerpt A; source: https://bigsoundbank.com/drops-of-water-1-s1384.html; SHA-256 `774d2473fc6d025467c81de2367222b15294e44d4d300639e3d389d02b308a95`.
+- `assets/vampirism/sounds/port/ambient/blood_dripping_b.ogg` — “Drops of water #1” — Joseph SARDIN, BigSoundBank ID 1384; distinct excerpt B; source: https://bigsoundbank.com/drops-of-water-1-s1384.html; SHA-256 `05c2bd0da91b40fedd75859af36f485ccfa2570adf46d4e5c86763b625e8d4b2`.
+- `assets/vampirism/sounds/port/fx/blood_projectile_hit.ogg` — “Splash, small #3” — Joseph SARDIN, BigSoundBank ID 1531; source: https://bigsoundbank.com/splash-small-3-s1531.html; SHA-256 `8270526b9ae629e82e9f3789e3ac1177e6326d38744c14e8d1a2a4d3e5e28050`.
+- `assets/vampirism/sounds/port/fx/freeze.ogg` — “Cracking ice #4” — Joseph SARDIN, BigSoundBank ID 2208; source: https://bigsoundbank.com/cracking-ice-4-s2208.html; SHA-256 `0fe06574f77cfa9ca177015c5e03777364fea4bc9a3befbc3fa0e13677f7608b`.
+- `assets/vampirism/sounds/port/entity/vampire_scream.ogg` — “Cry of Pain” — Dorian CLAIR, BigSoundBank ID 2361; source: https://bigsoundbank.com/cry-of-pain-s2361.html; SHA-256 `9f0e03192478d192659ec21b8ba183b7bbac67d23108940b79cfbf054617f085`.
+
+Six procedural files are currently shipped under the owner-approved CC0 1.0 dedication in `CC0-DEDICATION.txt`. The two prior teleport recordings are no longer packaged; their historical dedication is retained without revocation or narrowing. The owner has elected to retain the seven legacy CC sounds; their file-level credit and the original upstream notice are in `../cc/ATTRIBUTION.txt` and `../cc/LICENSE.txt`.

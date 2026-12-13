@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "de.teamlapen.vampirism.gametest.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "ParticleLevelDispatchProbeMixin",
+    "ParticleServerDispatchProbeMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

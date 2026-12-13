@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "vampirism_port_f42_worldgen_test",
+  "version": "1.0.0",
+  "name": "Vampirism Port Village Temple Pool GameTests",
+  "environment": "server",
+  "entrypoints": {
+    "fabric-gametest": [
+      "de.teamlapen.vampirism.world.gen.VillageTemplePoolGameTest",
+      "de.teamlapen.vampirism.world.gen.HunterOutpostRegistryGameTest"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.6",
+    "vampirism_port": "*"
+  }
+}

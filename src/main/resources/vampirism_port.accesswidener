@@ -1,0 +1,52 @@
+accessWidener	v2	named
+
+# ---- Food/Player stats ----
+# FoodData.exhaustionLevel is accessed via public getExhaustionLevel()/setExhaustion() methods.
+# No AW entry needed. Obsolete Yarn-named entry below is commented out.
+# accessible	field	net/minecraft/world/food/FoodData	exhaustionLevel	F
+
+# ---- Entity internals ----
+# Replaces AT: public net.minecraft.world.entity.ai.goal.GoalSelector f_25345_ (availableGoals)
+accessible	field	net/minecraft/world/entity/ai/goal/GoalSelector	availableGoals	Ljava/util/Set;
+
+# ---- Mob AI selectors ----
+# Needed for HissingAction to clear mob targeting goals
+accessible	field	net/minecraft/world/entity/Mob	targetSelector	Lnet/minecraft/world/entity/ai/goal/GoalSelector;
+
+# Replaces AT: public net.minecraft.world.entity.entity.MeleeAttackGoal f_25543_ (path)
+accessible	field	net/minecraft/world/entity/ai/goal/MeleeAttackGoal	path	Lnet/minecraft/world/level/pathfinder/Path;
+
+# Replaces AT: public net.minecraft.world.entity.ai.navigation.GroundPathNavigation f_26446_ (avoidSun)
+accessible	field	net/minecraft/world/entity/ai/navigation/GroundPathNavigation	avoidSun	Z
+
+# Replaces AT: public net.minecraft.world.entity.LivingEntity f_20945_ (activePotionsMap)
+accessible	field	net/minecraft/world/entity/LivingEntity	activeEffects	Ljava/util/Map;
+
+# Replaces AT: public net.minecraft.world.entity.player.Abilities f_35939_ (flySpeed)
+accessible	field	net/minecraft/world/entity/player/Abilities	flyingSpeed	F
+
+# ---- Menu internals ----
+# Replaces AT: protected net.minecraft.world.inventory.AbstractContainerMenu f_38841_ (inventoryItemStacks / slots)
+accessible	field	net/minecraft/world/inventory/AbstractContainerMenu	slots	Lnet/minecraft/core/NonNullList;
+
+# ---- Village trades ----
+accessible	class	net/minecraft/world/entity/npc/VillagerTrades$ItemsForEmeralds
+accessible	class	net/minecraft/world/entity/npc/VillagerTrades$EmeraldForItems
+
+# ---- Converted villager Brain parity ----
+accessible field net/minecraft/world/entity/npc/Villager SENSOR_TYPES Lcom/google/common/collect/ImmutableList;
+accessible field net/minecraft/world/entity/npc/Villager MEMORY_TYPES Lcom/google/common/collect/ImmutableList;
+accessible field net/minecraft/world/entity/ai/sensing/VillagerHostilesSensor ACCEPTABLE_DISTANCE_FROM_HOSTILES Lcom/google/common/collect/ImmutableMap;
+accessible method net/minecraft/world/entity/ai/sensing/SensorType register (Ljava/lang/String;Ljava/util/function/Supplier;)Lnet/minecraft/world/entity/ai/sensing/SensorType;
+
+# ---- Screen font ----
+accessible	field	net/minecraft/client/gui/screens/Screen	font	Lnet/minecraft/client/gui/Font;
+
+# ---- FireBlock ----
+accessible	method	net/minecraft/world/level/block/FireBlock	setFlammable	(Lnet/minecraft/world/level/block/Block;II)V
+
+# ---- NaturalSpawner.SpawnState ----
+accessible	method	net/minecraft/world/level/NaturalSpawner$SpawnState	canSpawnForCategory	(Lnet/minecraft/world/entity/MobCategory;Lnet/minecraft/world/level/ChunkPos;)Z
+
+# ---- Tooltip ----
+accessible      method  net/minecraft/client/gui/components/Tooltip    <init>  (Lnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/Component;)V

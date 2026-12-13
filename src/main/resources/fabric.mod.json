@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "vampirism_port",
+  "version": "${mod_version}",
+  "name": "${mod_name}",
+  "description": "${mod_description}",
+  "authors": [
+    "maxanier",
+    "cheaterpaul",
+    "Mentality (sqwiziiy)"
+  ],
+  "contributors": [
+    "1LiterZinalco (triage/textures/models)",
+    "TheRebelT (textures)",
+    "TinkerHatWill (textures)",
+    "Mistadon (code/models)",
+    "wildbill22 (code)",
+    "Matheo (lore)"
+  ],
+  "contact": {
+    "homepage": "https://github.com/sqwiziiy/Vampirism-Port",
+    "issues": "https://github.com/sqwiziiy/Vampirism-Port/issues",
+    "sources": "https://github.com/sqwiziiy/Vampirism-Port"
+  },
+  "license": [
+    "GPL-3.0-only",
+    "LGPL-3.0-only",
+    "MIT",
+    "BSD-3-Clause",
+    "CC0-1.0",
+    "LicenseRef-Vampirism-Texture-Grant",
+    "LicenseRef-Vampirism-CC-Sound"
+  ],
+  "icon": "assets/vampirism_port/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "de.teamlapen.vampirism.VampirismModFabric"
+    ],
+    "client": [
+      "de.teamlapen.vampirism.VampirismModFabricClient"
+    ],
+    "terrablender": [
+      "de.teamlapen.vampirism.world.VampirismTerraBlenderPlugin"
+    ],
+    "jei_mod_plugin": [
+      "de.teamlapen.vampirism.client.compat.jei.VampirismJeiPlugin"
+    ],
+    "cardinal-components-entity": [
+      "de.teamlapen.vampirism.core.VampirismComponents"
+    ],
+    "cardinal-components-world": [
+      "de.teamlapen.vampirism.core.VampirismWorldComponentInitializer"
+    ]
+  },
+  "mixins": [
+    "vampirism_port.mixins.json",
+    "vampirism_port_client.mixins.json",
+    "vampirism_port_camera.mixins.json",
+    "vampirism_port_recipebook.mixins.json"
+  ],
+  "accessWidener": "vampirism_port.accesswidener",
+  "custom": {
+    "cardinal-components": [
+      "vampirism:faction_handler",
+      "vampirism:vampire_player",
+      "vampirism:hunter_player",
+      "vampirism:minion_storage",
+      "vampirism:extended_creature",
+      "vampirism:vampirism_world"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "1.20.1",
+    "java": ">=17",
+    "fabric-api": "*",
+    "cardinal-components-base": ">=5.2.0",
+    "cardinal-components-entity": ">=5.2.0",
+    "cardinal-components-world": ">=5.2.0",
+    "cardinal-components-chunk": ">=5.2.0",
+    "cardinal-components-block": ">=5.2.0",
+    "cardinal-components-item": ">=5.2.0",
+    "trinkets": ">=3.7.1",
+    "terrablender": "*"
+  },
+  "recommends": {
+    "cloth-config": "*"
+  },
+  "suggests": {
+    "jei": "*",
+    "jade": "*",
+    "fabric-permissions-api-v0": "*"
+  }
+}

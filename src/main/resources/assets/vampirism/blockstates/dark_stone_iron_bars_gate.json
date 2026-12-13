@@ -1,0 +1,13 @@
+{
+  "multipart": [
+    { "apply": { "model": "vampirism:block/dark_stone_iron_bars_post" } },
+    { "when": { "north": "true" }, "apply": { "model": "vampirism:block/dark_stone_iron_bars_side_alt" } },
+    { "when": { "east": "true" }, "apply": { "model": "vampirism:block/dark_stone_iron_bars_side_alt", "y": 90 } },
+    { "when": { "south": "true" }, "apply": { "model": "vampirism:block/dark_stone_iron_bars_side_alt", "y": 180 } },
+    { "when": { "west": "true" }, "apply": { "model": "vampirism:block/dark_stone_iron_bars_side_alt", "y": 270 } },
+    { "when": { "north": "false" }, "apply": { "model": "vampirism:block/dark_stone_iron_bars_cap_alt" } },
+    { "when": { "east": "false" }, "apply": { "model": "vampirism:block/dark_stone_iron_bars_cap_alt", "y": 90 } },
+    { "when": { "south": "false" }, "apply": { "model": "vampirism:block/dark_stone_iron_bars_cap_alt", "y": 180 } },
+    { "when": { "west": "false" }, "apply": { "model": "vampirism:block/dark_stone_iron_bars_cap_alt", "y": 270 } }
+  ]
+}

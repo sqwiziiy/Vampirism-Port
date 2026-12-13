@@ -1,0 +1,34 @@
+{
+  "parent": "vampirism:main/root",
+  "display": {
+    "icon": {
+      "item": "vampirism:vampire_fang"
+    },
+    "title": {
+      "translate": "advancement.vampirism.become_vampire"
+    },
+    "description": {
+      "translate": "advancement.vampirism.become_vampire.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "main": {
+      "trigger": "vampirism:faction",
+      "conditions": {
+        "type": "LEVEL",
+        "faction": "vampirism:vampire",
+        "level": 1
+      }
+    }
+  },
+  "requirements": [
+    [
+      "main"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

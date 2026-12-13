@@ -1,0 +1,8 @@
+entity.vampirism.advanced_hunter
+entity.vampirism.advanced_vampire
+entity.vampirism.hunter
+entity.vampirism.hunter_trainer
+entity.vampirism.task_master_hunter
+entity.vampirism.task_master_vampire
+entity.vampirism.vampire
+entity.vampirism.vampire_baron

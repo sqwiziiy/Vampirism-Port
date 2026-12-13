@@ -1,0 +1,393 @@
+plugins {
+    id 'fabric-loom' version '1.4-SNAPSHOT'
+    id 'maven-publish'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+
+loom {
+    splitEnvironmentSourceSets()
+    mixin {
+        defaultRefmapName = "vampirism-port-refmap.json"
+    }
+
+    mods {
+        "vampirism_port" {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+
+    runs {
+        client {
+            programArgs "--username=DevPlayer"
+        }
+    }
+
+    accessWidenerPath = file("src/main/resources/vampirism_port.accesswidener")
+}
+
+apply from: 'gradle/gametest.gradle'
+
+// Reuse the established minion fixture/handler helpers while keeping this focused callback test
+// in its own server JVM, separate from the inherited lifecycle suite's recall queue.
+def minionRecallIndexSource = sourceSets.getByName('minionRecallIndexGameTest')
+def minionLifecycleSource = sourceSets.getByName('minionLifecycleGameTest')
+minionRecallIndexSource.compileClasspath += minionLifecycleSource.output.classesDirs
+minionRecallIndexSource.runtimeClasspath += minionLifecycleSource.output.classesDirs
+tasks.named('compileMinionRecallIndexGameTestJava') {
+    dependsOn tasks.named('compileMinionLifecycleGameTestJava')
+}
+
+repositories {
+    maven {
+        name = 'Fabric'
+        url = 'https://maven.fabricmc.net/'
+    }
+    // Phase 5: maven { name = 'Ladysnake'; url = 'https://maven.ladysnake.org/releases' }
+    maven { name = 'Ladysnake'; url = 'https://maven.ladysnake.org/releases' }
+    // Phase 11: maven { name = 'Shedaniel';  url = 'https://maven.shedaniel.me/' }
+    // Phase 25K: Trinkets API repository
+    maven {
+        name = 'TerraformersMC'
+        url = 'https://maven.terraformersmc.com/releases/'
+    }
+    // Phase 31C4: TerraBlender (biome region API)
+    maven {
+        name = 'CurseMaven'
+        url = 'https://cursemaven.com'
+    }
+    // Optional client-side recipe viewer API. Kept as compile-only; JEI itself is never bundled.
+    maven {
+        name = 'BlameJared'
+        url = 'https://maven.blamejared.com'
+    }
+    mavenCentral()
+}
+
+dependencies {
+    // Phase 24W: CRITICAL - Exclude umbrella cardinal-components-api artifact globally
+    // The umbrella artifact (cardinal-components-api:5.2.3) is pulled transitively by other mods
+    // and conflicts with our explicit module declarations (5.2.2).
+    // This causes NoSuchMethodError: ComponentContainer.onServerLoad() because 5.2.3 scoreboard
+    // module expects methods not present in 5.2.2 base module.
+    configurations.all {
+        exclude group: 'dev.onyxstudios.cardinal-components-api', module: 'cardinal-components-api'
+    }
+
+    // Minecraft and mappings
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+
+    // Fabric Loader and API
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+
+    // Loom 1.4's dev launcher otherwise keeps its bundled Mixin 0.8.5 libraries,
+    // which conflict with the Mixin 0.8.7 runtime required by Loader 0.19.x.
+    // Keep development runtime and loader-library resolution aligned with Loader 0.19.5;
+    // this is not included in the production mod JAR.
+    runtimeOnly 'net.fabricmc:sponge-mixin:0.17.4+mixin.0.8.7'
+    loaderLibraries 'net.fabricmc:sponge-mixin:0.17.4+mixin.0.8.7'
+
+    // JEI's Mojmap common API matches this project mapping namespace and is compile-only.
+    compileOnly "mezz.jei:jei-${project.jei_mc_version}-common-api:${project.jei_version}"
+    // Cardinal Components API — replaces Forge Capability system (Phase 5)
+    // Phase 24M: CRITICAL - Must include ALL CCA modules for Fabric Loader runtime recognition
+    // Phase 24N: CRITICAL - Must include chunk module to fix NoSuchMethodError: ComponentContainer.onServerLoad()
+    // Phase 24V: CRITICAL - Must include block and item modules to prevent transitive version mismatches
+    //
+    // CCA 5.2.2 Complete Structure (for MC 1.20.1):
+    // - cardinal-components-base: Base infrastructure (REQUIRED - provides ComponentKey, LazyDispatcher)
+    // - cardinal-components-entity: Player/mob components (provides EntityComponentInitializer)
+    // - cardinal-components-world: Level-wide components (provides WorldComponentInitializer)
+    // - cardinal-components-chunk: Chunk components (REQUIRED - transitive dep of world, must be explicit for version alignment)
+    // - cardinal-components-block: Block entity components (REQUIRED - prevents NoSuchMethodError in CardinalComponentsBlock)
+    // - cardinal-components-item: ItemStack components (REQUIRED - prevents transitive version conflicts)
+    //
+    // NOTE: "cardinal-components-api" artifact does NOT exist in CCA 5.x (only in 6.x+)
+    // The "base" module IS the API in 5.x
+    //
+    // Phase 24N: cardinal-components-world internally depends on cardinal-components-chunk.
+    // Phase 24V: cardinal-components-chunk internally depends on cardinal-components-block.
+    // If these are not explicitly included, Gradle may pull mismatched versions causing:
+    // java.lang.NoSuchMethodError: 'void dev.onyxstudios.cca.api.v3.component.ComponentContainer.onServerLoad()'
+    modImplementation "dev.onyxstudios.cardinal-components-api:cardinal-components-base:${project.cardinal_version}"
+    modImplementation "dev.onyxstudios.cardinal-components-api:cardinal-components-entity:${project.cardinal_version}"
+    modImplementation "dev.onyxstudios.cardinal-components-api:cardinal-components-world:${project.cardinal_version}"
+    modImplementation "dev.onyxstudios.cardinal-components-api:cardinal-components-chunk:${project.cardinal_version}"
+    modImplementation "dev.onyxstudios.cardinal-components-api:cardinal-components-block:${project.cardinal_version}"
+    modImplementation "dev.onyxstudios.cardinal-components-api:cardinal-components-item:${project.cardinal_version}"
+    
+    // Phase 24M/24N/24V: include = Jar-in-Jar packaging for runtime (MANDATORY for dev environment)
+    // This ensures Fabric Loader can find CCA's mod metadata during runClient
+    // AND ensures all CCA modules use the same version (5.2.2)
+    include "dev.onyxstudios.cardinal-components-api:cardinal-components-base:${project.cardinal_version}"
+    include "dev.onyxstudios.cardinal-components-api:cardinal-components-entity:${project.cardinal_version}"
+    include "dev.onyxstudios.cardinal-components-api:cardinal-components-world:${project.cardinal_version}"
+    include "dev.onyxstudios.cardinal-components-api:cardinal-components-chunk:${project.cardinal_version}"
+    include "dev.onyxstudios.cardinal-components-api:cardinal-components-block:${project.cardinal_version}"
+    include "dev.onyxstudios.cardinal-components-api:cardinal-components-item:${project.cardinal_version}"
+
+    // Trinkets API — replaces Forge Curios for accessory slots (amulets, rings, belts)
+    // modApi exposes Trinkets to compile consumers; include jars it into the runtime.
+    modApi "dev.emi:trinkets:${project.trinkets_version}"
+    include "dev.emi:trinkets:${project.trinkets_version}"
+
+    // NOTE Phase 11: Cloth Config (me.shedaniel.cloth:cloth-config-fabric:11.1.118)
+    //       will replace ForgeConfigSpec. Excluded from Phase 1 skeleton.
+    // modImplementation "me.shedaniel.cloth:cloth-config-fabric:${project.cloth_config_version}"
+    // include "me.shedaniel.cloth:cloth-config-fabric:${project.cloth_config_version}"
+
+    // Phase 31C4: TerraBlender — natural overworld biome region injection
+    // File ID 5378181 = TerraBlender-fabric 1.20.1-3.0.1.7 on CurseForge
+    modImplementation "curse.maven:terrablender-fabric-565956:5378181"
+
+    // Phase 32B-fix: night-config is a TerraBlender transitive dependency that CurseMaven
+    // does NOT bundle. TerraBlender reads a TOML config file at startup; without these JARs
+    // on the classpath it throws NoClassDefFoundError: com/electronwill/nightconfig/core/ConfigFormat
+    // which cascades into NPE on TerraBlender.CONFIG → crash at Regions.register().
+    include(implementation("com.electronwill.night-config:core:3.6.7"))
+    include(implementation("com.electronwill.night-config:toml:3.6.7"))
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    testImplementation 'com.google.code.gson:gson:2.10.1'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.2'
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+}
+
+// Focused unit tests may exercise production recipes and matchers that use Minecraft types.
+sourceSets.test.compileClasspath += sourceSets.main.compileClasspath
+sourceSets.test.runtimeClasspath += sourceSets.main.runtimeClasspath
+sourceSets.test.compileClasspath += sourceSets.client.output
+sourceSets.test.runtimeClasspath += sourceSets.client.output
+
+// Loom 1.4's bundled Mixin annotation processor cannot model enum mixin declarations.
+// Compile only the enum-extension mixin against the Loader 0.19 Mixin API without AP,
+// then package its bytecode beside the ordinary main output for Loom's normal remap step.
+sourceSets.main.java.exclude 'de/teamlapen/vampirism/mixin/MobCategoryExtensionMixin.java'
+def mobCategoryExtensionSourceSet = sourceSets.create('mobCategoryExtension') {
+    java.setSrcDirs([file('src/main/java')])
+    java.include('de/teamlapen/vampirism/mixin/MobCategoryExtensionMixin.java')
+    compileClasspath += sourceSets.main.compileClasspath
+}
+configurations.getByName('mobCategoryExtensionImplementation').extendsFrom(configurations.implementation)
+configurations.getByName('mobCategoryExtensionRuntimeOnly').extendsFrom(configurations.runtimeOnly)
+sourceSets.main.output.dir(mobCategoryExtensionSourceSet.output)
+dependencies {
+    mobCategoryExtensionCompileOnly 'net.fabricmc:sponge-mixin:0.17.1+mixin.0.8.7'
+}
+tasks.named('compileMobCategoryExtensionJava') {
+    options.compilerArgs += ['-proc:none']
+}
+
+processResources {
+    def replaceProperties = [
+            mod_id          : project.mod_id,
+            mod_version     : project.mod_version,
+            mod_name        : project.mod_name,
+            mod_description : project.mod_description,
+            mod_license     : project.mod_license,
+            mod_authors     : project.mod_authors,
+            minecraft_version: project.minecraft_version,
+            loader_version  : project.loader_version,
+            fabric_version  : project.fabric_version,
+    ]
+    inputs.properties replaceProperties
+
+    filesMatching('fabric.mod.json') {
+        expand replaceProperties
+    }
+}
+
+
+// Check required remapped client selectors against the cached 1.20.1 intermediary bytecode.
+def clientIntermediaryJarDir = new File(gradle.gradleUserHomeDir, 'caches/fabric-loom/minecraftMaven/net/minecraft/minecraft-merged-intermediary')
+tasks.register('verifyClientMixinArtifact') {
+    dependsOn tasks.named('remapJar')
+    def productionJar = tasks.named('remapJar').flatMap { it.archiveFile }
+    inputs.file(productionJar)
+    doLast {
+        def candidates = fileTree(clientIntermediaryJarDir) { include('1.20.1-*/*.jar') }.files
+        def intermediaryJar = candidates.find { it.name.startsWith('minecraft-merged-intermediary-1.20.1-') }
+        def verifierArgs = ['python3', file('tools/verify_client_mixin_artifact.py').absolutePath]
+        if (intermediaryJar == null) {
+            logger.warn("No cached 1.20.1 intermediary Minecraft JAR under ${clientIntermediaryJarDir}; verifying artifact structure and refmap selectors without bytecode target resolution")
+            verifierArgs.add('--structural-only')
+        }
+        verifierArgs.add(productionJar.get().asFile.absolutePath)
+        if (intermediaryJar != null) {
+            verifierArgs.add(intermediaryJar.absolutePath)
+        }
+        exec {
+            commandLine verifierArgs
+        }
+    }
+}
+tasks.named('check') { dependsOn tasks.named('verifyClientMixinArtifact') }
+tasks.named('check') { dependsOn tasks.named('compileWeaponTableConservationGameTestJava') }
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.encoding = 'UTF-8'
+    it.options.release = 17
+}
+
+jar {
+    // Keep the full project GPL text and the component index as distinct package entries.
+    from('LICENSE')
+    from('LICENSE_vampirism-port')
+    from('CODE_LICENSE') {
+        rename { "${it}_${project.archives_base_name}" }
+    }
+    from('README.md')
+    from('AUTHORS.md')
+    from('CONTRIBUTIONS.md')
+    from('NOTICE.md')
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+        }
+    }
+    repositories {
+        // Configure publishing repos if needed
+    }
+}
+
+
+// Optional Guide-API consumer source set. It is compiled and packaged only when an
+// owner supplies a verified local remapped .6/.7 JAR; no machine-specific path is tracked.
+def guideApiJarPath = providers.gradleProperty('guideApiJar')
+def guideApiJarSha256 = providers.gradleProperty('guideApiJarSha256')
+def guidebookLocalQaRootProperty = providers.gradleProperty('guidebookLocalQaRoot')
+File guidebookLocalQaRoot = guidebookLocalQaRootProperty.isPresent() ? file(guidebookLocalQaRootProperty.get()).canonicalFile : null
+if (guidebookLocalQaRoot != null) {
+    if (!guideApiJarPath.isPresent()) throw new GradleException('Local guidebook QA requires the verified optional Guide-API dependency.')
+    if (!guidebookLocalQaRoot.toPath().startsWith(layout.buildDirectory.get().asFile.canonicalFile.toPath())) {
+        throw new GradleException('guidebookLocalQaRoot must stay under build/ so private QA sources and assets cannot enter normal source or distribution paths.')
+    }
+    if (!new File(guidebookLocalQaRoot, 'java').isDirectory() || !new File(guidebookLocalQaRoot, 'resources').isDirectory()) {
+        throw new GradleException("Local guidebook QA root must contain java/ and resources/: ${guidebookLocalQaRoot}")
+    }
+}
+def guidebookIntegration = sourceSets.create('guidebookIntegration') {
+    java.setSrcDirs([guidebookLocalQaRoot == null ? 'src/guidebook/java' : new File(guidebookLocalQaRoot, 'java')])
+    resources.setSrcDirs([guidebookLocalQaRoot == null ? 'src/guidebook/resources' : new File(guidebookLocalQaRoot, 'resources')])
+    compileClasspath += sourceSets.main.output + sourceSets.client.output + sourceSets.main.compileClasspath + sourceSets.client.compileClasspath
+    runtimeClasspath += output + compileClasspath + sourceSets.main.runtimeClasspath + sourceSets.client.runtimeClasspath
+}
+
+if (guideApiJarPath.isPresent()) {
+    dependencies {
+        modCompileOnly files(guideApiJarPath.get())
+    }
+    sourceSets.test.compileClasspath += guidebookIntegration.output
+    sourceSets.test.runtimeClasspath += guidebookIntegration.output
+    sourceSets.test.runtimeClasspath += files(guideApiJarPath.get())
+    sourceSets.test.compileClasspath += sourceSets.client.compileClasspath
+    sourceSets.test.runtimeClasspath += sourceSets.client.runtimeClasspath
+    tasks.named('compileTestJava') {
+        dependsOn tasks.named('compileGuidebookIntegrationJava')
+    }
+    tasks.named('test') {
+        dependsOn tasks.named('compileGuidebookIntegrationJava')
+        if (guidebookLocalQaRoot != null) systemProperty 'guidebookLocalQaRoot', guidebookLocalQaRoot.absolutePath
+    }
+} else {
+    sourceSets.test.java.exclude '**/GuidebookTranslationContractTest.java'
+}
+
+def verifyGuideApiDependency = tasks.register('verifyGuideApiDependency') {
+    doLast {
+        if (!guideApiJarPath.isPresent() || !guideApiJarSha256.isPresent()) {
+            throw new GradleException('Guidebook integration requires -PguideApiJar=<local verified Guide-API JAR> and -PguideApiJarSha256=<verified SHA-256>.')
+        }
+        File jar = file(guideApiJarPath.get())
+        if (!jar.isFile()) throw new GradleException("Guide-API JAR is missing: ${jar}")
+        String actual = java.security.MessageDigest.getInstance('SHA-256').digest(jar.bytes).encodeHex().toString().toLowerCase(Locale.ROOT)
+        if (!actual.equalsIgnoreCase(guideApiJarSha256.get())) {
+            throw new GradleException("Guide-API SHA-256 mismatch: expected ${guideApiJarSha256.get()}, got ${actual}")
+        }
+        def approvedGuideApiArtifacts = [
+                'abbe4f03ef6221e553944f94939d2c897116cd394d20d64ed2a6b1a7978a0051': [version: '2.2.6-fabric.6', bytes: 231834L],
+                '33ac4cb7f9009056cf8986dd90ecda6c8b4d99eeae07fbd9469e2f6db043bc2b': [version: '2.2.6-fabric.7', bytes: 231878L]
+        ]
+        def approved = approvedGuideApiArtifacts[actual]
+        if (approved == null) {
+            throw new GradleException('Guide-API artifact hash is not a reviewed .6/.7 candidate.')
+        }
+        if (jar.length() != approved.bytes) {
+            throw new GradleException("Unexpected Guide-API ${approved.version} artifact length: ${jar.length()}")
+        }
+        new java.util.zip.ZipFile(jar).withCloseable { zip ->
+            def descriptorEntry = zip.getEntry('fabric.mod.json')
+            if (descriptorEntry == null) throw new GradleException('Guide-API fabric.mod.json is missing.')
+            def descriptor = new groovy.json.JsonSlurper().parse(zip.getInputStream(descriptorEntry))
+            if (descriptor.id != 'guideapi_vp' || descriptor.version != approved.version) {
+                throw new GradleException("Guide-API metadata does not match approved ${approved.version} artifact.")
+            }
+            if (approved.version == '2.2.6-fabric.7') {
+                if (descriptor.icon != 'logo.png' || !zip.getEntry('logo.png')) {
+                    throw new GradleException('Guide-API .7 icon metadata does not resolve to packaged logo.png.')
+                }
+                if (!descriptor.custom?.modmenu?.badges?.contains('library')) {
+                    throw new GradleException('Guide-API .7 must declare the Mod Menu library badge.')
+                }
+            }
+        }
+        logger.lifecycle("Verified optional Guide-API ${approved.version} dependency: ${actual}")
+    }
+}
+
+tasks.named('compileGuidebookIntegrationJava') {
+    dependsOn verifyGuideApiDependency
+}
+
+tasks.named('processResources') {
+    inputs.property('guideApiIntegrationEnabled', guideApiJarPath.isPresent())
+    if (guideApiJarPath.isPresent()) {
+        inputs.file(file(guideApiJarPath.get()))
+                .withPropertyName('guideApiJar')
+                .withPathSensitivity(org.gradle.api.tasks.PathSensitivity.NONE)
+    }
+    doLast {
+        File metadataFile = file("${destinationDir}/fabric.mod.json")
+        def metadata = new groovy.json.JsonSlurper().parse(metadataFile)
+        metadata.entrypoints.remove('guideapi_vp:books')
+        if (guideApiJarPath.isPresent()) {
+            metadata.entrypoints['guideapi_vp:books'] = ['de.teamlapen.vampirism.modcompat.guide.GuideBook']
+        }
+        metadataFile.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(metadata)) + '\n'
+    }
+}
+
+tasks.named('remapJar') {
+    if (guidebookLocalQaRoot != null) archiveClassifier.set('guidebook-local-qa')
+}
+
+tasks.named('jar') {
+    if (guideApiJarPath.isPresent()) {
+        dependsOn tasks.named('compileGuidebookIntegrationJava')
+        from(guidebookIntegration.output)
+        if (guidebookLocalQaRoot != null) archiveClassifier.set('guidebook-local-qa')
+    }
+}
+
+tasks.register('buildGuidebookIntegrationCandidate') {
+    group = 'build'
+    description = 'Builds Vampirism with the optional, checksum-verified Guide-API consumer.'
+    dependsOn tasks.named('build'), tasks.named('verifyClientMixinArtifact'), verifyGuideApiDependency
+}

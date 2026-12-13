@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "X": {
+      "item": "minecraft:cobblestone"
+    },
+    "Y": {
+      "tag": "c:stone"
+    }
+  },
+  "pattern": [
+    "XX ",
+    "XYX",
+    "XXX"
+  ],
+  "result": {
+    "item": "vampirism:tombstone2"
+  },
+  "show_notification": true
+}

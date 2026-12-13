@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": {
+      "tag": "c:ingots/gold"
+    },
+    "B": {
+      "tag": "c:ingots/iron"
+    },
+    "X": {
+      "item": "minecraft:string"
+    },
+    "Y": {
+      "item": "vampirism:item_candelabra"
+    },
+    "Z": {
+      "item": "minecraft:honeycomb"
+    }
+  },
+  "pattern": [
+    "XYX",
+    "ZYZ",
+    "BAB"
+  ],
+  "result": {
+    "item": "vampirism:chandelier"
+  },
+  "show_notification": true
+}

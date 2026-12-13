@@ -1,0 +1,7 @@
+{
+  "parent": "vampirism:vampire/defensive1",
+  "skills": [
+    "vampirism:vampire_attack_speed",
+    "vampirism:vampire_speed"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "vampirism_port_milk_effects_test",
+  "version": "1.0.0",
+  "name": "Vampirism Port Milk Effect GameTests",
+  "environment": "server",
+  "entrypoints": {
+    "fabric-gametest": [
+      "de.teamlapen.vampirism.gametest.MilkEffectParityGameTest"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.6",
+    "fabric-gametest-api-v1": "*",
+    "vampirism_port": "*"
+  }
+}

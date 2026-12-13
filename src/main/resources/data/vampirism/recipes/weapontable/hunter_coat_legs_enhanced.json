@@ -1,0 +1,30 @@
+{
+  "type": "vampirism:shaped_crafting_weapontable",
+  "category": "equipment",
+  "key": {
+    "X": {
+      "tag": "c:ingots/iron"
+    },
+    "Y": {
+      "tag": "c:gems/diamond"
+    },
+    "Z": {
+      "tag": "c:crops/garlic"
+    }
+  },
+  "lava": 5,
+  "level": 1,
+  "pattern": [
+    "XYYX",
+    "XZZX",
+    "XZZX",
+    "X  X"
+  ],
+  "result": {
+    "item": "vampirism:hunter_coat_legs_enhanced"
+  },
+  "show_notification": true,
+  "skill": [
+    "vampirism:enhanced_armor"
+  ]
+}

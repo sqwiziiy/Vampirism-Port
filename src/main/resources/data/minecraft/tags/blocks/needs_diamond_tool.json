@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "vampirism:altar_infusion",
+    "vampirism:fog_diffuser",
+    "vampirism:garlic_diffuser_improved",
+    "vampirism:garlic_diffuser_normal",
+    "vampirism:garlic_diffuser_weak",
+    "vampirism:totem_base",
+    "vampirism:totem_top_crafted",
+    "vampirism:totem_top_vampirism_hunter_crafted",
+    "vampirism:totem_top_vampirism_vampire_crafted"
+  ]
+}

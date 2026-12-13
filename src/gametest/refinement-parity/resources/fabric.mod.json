@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "vampirism_port_refinement_parity_test",
+  "version": "1.0.0",
+  "name": "Vampirism Port Refinement Parity GameTests",
+  "environment": "server",
+  "entrypoints": {
+    "fabric-gametest": [
+      "de.teamlapen.vampirism.gametest.RefinementParityGameTest"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.6",
+    "fabric-gametest-api-v1": "*",
+    "vampirism_port": "*"
+  }
+}

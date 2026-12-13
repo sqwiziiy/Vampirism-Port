@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "active=false,facing=north": {
+      "model": "vampirism:block/blood_sieve"
+    },
+    "active=false,facing=east": {
+      "model": "vampirism:block/blood_sieve",
+      "y": 90
+    },
+    "active=false,facing=south": {
+      "model": "vampirism:block/blood_sieve",
+      "y": 180
+    },
+    "active=false,facing=west": {
+      "model": "vampirism:block/blood_sieve",
+      "y": 270
+    },
+    "active=true,facing=north": {
+      "model": "vampirism:block/active_blood_sieve"
+    },
+    "active=true,facing=east": {
+      "model": "vampirism:block/active_blood_sieve",
+      "y": 90
+    },
+    "active=true,facing=south": {
+      "model": "vampirism:block/active_blood_sieve",
+      "y": 180
+    },
+    "active=true,facing=west": {
+      "model": "vampirism:block/active_blood_sieve",
+      "y": 270
+    }
+  }
+}

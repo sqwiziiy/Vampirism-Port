@@ -1,0 +1,13 @@
+gui.vampirism.hunter_weapon_table.level
+gui.vampirism.skill_required
+guideapi.text.crafting.shaped
+guideapi.text.crafting.shapeless
+item.vampirism.impure_blood_bucket
+text.vampirism.level
+text.vampirism.minion.call_single
+text.vampirism.minion.respawn
+text.vampirism.task.prerequisites
+text.vampirism.task.prerequisites.none
+text.vampirism.task.reward_obtain_all
+text.vampirism.task.reward_obtain_for
+text.vampirism.translators

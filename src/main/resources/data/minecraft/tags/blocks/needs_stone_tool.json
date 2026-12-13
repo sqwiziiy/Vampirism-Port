@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "vampirism:altar_tip",
+    "vampirism:chandelier",
+    "vampirism:grave_cage",
+    "vampirism:med_chair"
+  ]
+}

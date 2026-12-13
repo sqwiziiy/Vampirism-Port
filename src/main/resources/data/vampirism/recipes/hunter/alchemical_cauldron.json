@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "X": {
+      "tag": "c:ingots/iron"
+    },
+    "Y": {
+      "item": "minecraft:stone_bricks"
+    },
+    "Z": {
+      "tag": "c:crops/garlic"
+    }
+  },
+  "pattern": [
+    "XZX",
+    "XXX",
+    "Y Y"
+  ],
+  "result": {
+    "item": "vampirism:alchemical_cauldron"
+  },
+  "show_notification": true
+}

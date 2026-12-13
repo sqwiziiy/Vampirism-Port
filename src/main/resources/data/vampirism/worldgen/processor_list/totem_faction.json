@@ -1,0 +1,13 @@
+{
+  "processors": [
+    {
+      "processor_type": "vampirism:totem_faction"
+    },
+    {
+      "processor_type": "vampirism:biome_top_block",
+      "replace_block": {
+        "Name": "minecraft:dirt"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": ["guideapi_vp"]
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "vampirism:vampire_fang" },
+    { "item": "minecraft:book" }
+  ],
+  "result": {
+    "item": "guideapi_vp:vampirism-guidebook"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "X": {
+      "item": "vampirism:vampire_fang"
+    },
+    "Y": {
+      "tag": "minecraft:planks"
+    },
+    "Z": {
+      "item": "minecraft:book"
+    }
+  },
+  "pattern": [
+    "XZX",
+    "YYY",
+    " Y "
+  ],
+  "result": {
+    "item": "vampirism:altar_cleansing"
+  },
+  "show_notification": true
+}

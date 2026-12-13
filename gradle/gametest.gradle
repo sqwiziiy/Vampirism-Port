@@ -1,0 +1,125 @@
+import groovy.json.JsonSlurper
+
+def gameTestSuites = new JsonSlurper().parse(file('gradle/gametest-suites.json'))
+if (!(gameTestSuites instanceof List) || gameTestSuites.isEmpty()) {
+    throw new GradleException('gradle/gametest-suites.json must contain a non-empty suite descriptor list')
+}
+
+def suiteIds = gameTestSuites.collect { it.id }
+def sourceSetNames = gameTestSuites.collect { it.sourceSet }
+def modIds = gameTestSuites.collect { it.modId }
+def runConfigNames = gameTestSuites.collect { it.runConfig }
+if ([suiteIds, sourceSetNames, modIds, runConfigNames].any { values -> values.toSet().size() != values.size() }) {
+    throw new GradleException('GameTest suite IDs, source sets, mod IDs, and Loom run names must be unique')
+}
+
+gameTestSuites.each { suite ->
+    if (!(suite.group in ['selected', 'separate'])) {
+        throw new GradleException("Unknown GameTest group '${suite.group}' for '${suite.id}'")
+    }
+    if (suite.classpath != 'productionMain') {
+        throw new GradleException("Unsupported GameTest classpath '${suite.classpath}' for '${suite.id}'")
+    }
+
+    def gameTestSourceSet = sourceSets.create(suite.sourceSet) {
+        java.setSrcDirs([file(suite.javaDir)])
+        resources.setSrcDirs([file(suite.resourcesDir)])
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+
+    configurations.getByName("${suite.sourceSet}Implementation").extendsFrom(configurations.implementation)
+    configurations.getByName("${suite.sourceSet}RuntimeOnly").extendsFrom(configurations.runtimeOnly)
+}
+
+def allowedRunRoots = [
+        file('build/gametest-runs').canonicalFile.toPath(),
+        file('Reports/runtime-evidence').canonicalFile.toPath()
+]
+def resolvedRunRoots = [:]
+def resolvedReportFiles = [:]
+gameTestSuites.each { suite ->
+    def configuredRoot = project.findProperty(suite.runRootProperty)
+    def legacyRootValues = (suite.legacyRunRootProperties ?: [])
+            .collect { propertyName -> project.findProperty(propertyName) }
+            .findAll { it != null }
+    def legacyRunDir = suite.legacyRunDirProperty ? project.findProperty(suite.legacyRunDirProperty) : null
+    if (configuredRoot && (!legacyRootValues.isEmpty() || legacyRunDir)) {
+        throw new GradleException("Use only the semantic run-root property for '${suite.id}', not a legacy root property")
+    }
+    if (legacyRootValues.size() > 1) {
+        throw new GradleException("Only one legacy run-root property may be set for '${suite.id}'")
+    }
+    def runRoot
+    if (configuredRoot) {
+        runRoot = project.file(configuredRoot.toString()).canonicalFile
+    } else if (legacyRunDir) {
+        runRoot = project.file(legacyRunDir.toString()).canonicalFile
+    } else if (!legacyRootValues.isEmpty()) {
+        def legacyName = legacyRootValues.first().toString()
+        def legacyFile = new File(legacyName)
+        runRoot = (legacyFile.isAbsolute() || legacyName.contains('/') || legacyName.contains('\\')
+                ? project.file(legacyName)
+                : new File(buildDir, "gametest-runs/${legacyName}")).canonicalFile
+    } else {
+        runRoot = new File(buildDir, "gametest-runs/${suite.id}-${java.util.UUID.randomUUID()}").canonicalFile
+    }
+    def runRootPath = runRoot.toPath()
+    def isAllowed = allowedRunRoots.any { allowed -> runRootPath != allowed && runRootPath.startsWith(allowed) }
+    if (!isAllowed) {
+        throw new GradleException("GameTest run root for '${suite.id}' must be a fresh child of build/gametest-runs or Reports/runtime-evidence: ${runRoot}")
+    }
+    if (runRoot.exists() && runRoot.listFiles()?.length > 0) {
+        throw new GradleException("GameTest run root for '${suite.id}' is not empty: ${runRoot}")
+    }
+    def customReportValue = suite.legacyReportFileProperty ? project.findProperty(suite.legacyReportFileProperty) : null
+    def reportFile = customReportValue
+            ? project.file(customReportValue.toString()).canonicalFile
+            : new File(runRoot, suite.reportFileName).canonicalFile
+    if (!reportFile.toPath().startsWith(runRootPath)) {
+        throw new GradleException("GameTest report for '${suite.id}' must be inside its run root: ${reportFile}")
+    }
+    resolvedRunRoots[suite.id] = runRoot
+    resolvedReportFiles[suite.id] = reportFile
+}
+
+loom {
+    mods {
+        gameTestSuites.each { suite ->
+            create(suite.modId) {
+                sourceSet sourceSets.getByName(suite.sourceSet)
+            }
+        }
+    }
+
+    runs {
+        gameTestSuites.each { suite ->
+            def runRoot = resolvedRunRoots[suite.id]
+            def reportFile = resolvedReportFiles[suite.id]
+            create(suite.runConfig) {
+                server()
+                name suite.runName
+                source sourceSets.getByName(suite.sourceSet)
+                // Loom resolves runDir relative to the project root; passing an absolute
+                // path here silently nests it under the checkout on the pinned Loom version.
+                runDir project.relativePath(runRoot)
+                vmArg '-Dfabric-api.gametest'
+                vmArg "-Dfabric-api.gametest.report-file=${reportFile.absolutePath}"
+            }
+        }
+    }
+}
+
+gameTestSuites.each { suite ->
+    suite.legacyTaskNames.each { legacyTaskName ->
+        if (legacyTaskName != suite.taskName) {
+            tasks.register(legacyTaskName) {
+                group = 'verification'
+                description = "Compatibility alias for ${suite.taskName}"
+                dependsOn suite.taskName
+            }
+        }
+    }
+}
+
+ext.gameTestSuites = gameTestSuites

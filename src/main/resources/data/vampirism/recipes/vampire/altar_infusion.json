@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "Y": {
+      "tag": "c:ingots/gold"
+    },
+    "Z": {
+      "tag": "c:obsidian"
+    }
+  },
+  "pattern": [
+    "YZY",
+    "ZZZ"
+  ],
+  "result": {
+    "item": "vampirism:altar_infusion"
+  },
+  "show_notification": true
+}

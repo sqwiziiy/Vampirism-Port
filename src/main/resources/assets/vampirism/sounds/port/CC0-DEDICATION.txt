@@ -1,0 +1,13 @@
+CC0 1.0 Universal — limited owner dedication
+
+I dedicate to the public domain under CC0 1.0 Universal any rights I hold and am legally entitled to dedicate in these six listed procedural audio files. This statement does not assert that I personally recorded any sound, that every file is copyrightable, or that I hold rights in third-party material.
+
+This dedication applies only to the following six currently shipped files (path and SHA-256):
+- `assets/vampirism/sounds/port/ambient/mother.ogg` — `4ebadc410ccd5f60e138109b365c03f119a7e325f89354a020141da53e0c08a8`
+- `assets/vampirism/sounds/port/ambient/vampire_forest.ogg` — `9e33fa8d21662aa7d65fe4b3dc5dc859a0557a70630c4a28f716da6b047c0c53`
+- `assets/vampirism/sounds/port/block/remains_destroyed.ogg` — `4ec0098a93e6e3218eb44327f3b7c5eb5c5e007aa87383a1278f828bb8e380a4`
+- `assets/vampirism/sounds/port/fx/mother_death.ogg` — `722e66c1b31669ad4529c3634a8f331f5a6480a757cc7bf51866938cfb6a1619`
+- `assets/vampirism/sounds/port/fx/stake.ogg` — `4329931860442c6ac90fc0d5957fec184d492c6d7d0633919ac416b92882ea45`
+- `assets/vampirism/sounds/port/fx/task_complete.ogg` — `d970eb0ef3bf8b8747cc99359ff09f3614e179553a5cf5a3d1064e1c6cce5636`
+
+The two teleport recordings listed in a prior candidate are no longer shipped because the active events now alias the vanilla Enderman teleport event. This change does not revoke or narrow the prior CC0 dedication. Historical paths and hashes: `assets/vampirism/sounds/port/fx/teleport_away.ogg` — `85f25cfdec4d59e935ce85994e22a6bae6918794ee304e33d6fd27f9318c1bf4`; `assets/vampirism/sounds/port/fx/teleport_here.ogg` — `b683fb57a5dfc9cfc6b639918ece7469f6b763c6c612021a735ce2d83b23f93a`.

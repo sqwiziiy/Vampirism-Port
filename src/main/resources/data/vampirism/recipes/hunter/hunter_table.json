@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": {
+      "tag": "c:crops/garlic"
+    },
+    "X": {
+      "item": "vampirism:vampire_fang"
+    },
+    "Y": {
+      "item": "minecraft:book"
+    },
+    "Z": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    "XYW",
+    "ZZZ",
+    "Z Z"
+  ],
+  "result": {
+    "item": "vampirism:hunter_table"
+  },
+  "show_notification": true
+}

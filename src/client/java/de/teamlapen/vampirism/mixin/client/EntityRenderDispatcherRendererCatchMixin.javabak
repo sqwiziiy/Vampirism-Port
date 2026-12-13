@@ -1,0 +1,54 @@
+package de.teamlapen.vampirism.mixin.client;
+
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
+import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
+import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+import java.util.Map;
+
+/**
+ * Phase 50Z: Diagnostic mixin that dumps the runtime state of {@code playerRenderers}
+ * when {@code getRenderer} returns {@code null} for any entity.
+ *
+ * This lets us see whether the map itself is null, or merely missing a key for the
+ * offending entity type, without having to decompile the production jar at runtime.
+ *
+ * Target: method_3953 = getRenderer(T) in net.minecraft.class_898 (EntityRenderDispatcher)
+ */
+@Environment(EnvType.CLIENT)
+@Mixin(EntityRenderDispatcher.class)
+public class EntityRenderDispatcherRendererCatchMixin {
+
+    @Shadow
+    private Map<String, EntityRenderer<? extends Player>> playerRenderers;
+
+    @Inject(method = "method_3953", at = @At("RETURN"), remap = false)
+    private <T extends Entity> void vampirism$catchNullRenderer(
+            T entity,
+            CallbackInfoReturnable<EntityRenderer<? super T>> cir) {
+        if (cir.getReturnValue() == null) {
+            String name = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString();
+            String className = entity.getClass().getName();
+            boolean isPlayer = entity instanceof AbstractClientPlayer;
+            String mapState = this.playerRenderers != null
+                    ? this.playerRenderers.keySet().toString()
+                    : "NULL_MAP";
+
+            throw new IllegalStateException(
+                    "[VAMPIRISM PORT] DIAGNOSTIC: " + name
+                    + " | Class: " + className
+                    + " | isPlayer: " + isPlayer
+                    + " | playerRenderers Keys: " + mapState);
+        }
+    }
+}

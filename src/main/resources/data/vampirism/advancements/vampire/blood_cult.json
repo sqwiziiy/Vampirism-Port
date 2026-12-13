@@ -1,0 +1,43 @@
+{
+  "parent": "vampirism:vampire/become_vampire",
+  "criteria": {
+    "flower": {
+      "conditions": {
+        "action": "PERFORM_RITUAL_INFUSION"
+      },
+      "trigger": "vampirism:vampire_action"
+    },
+    "main": {
+      "conditions": {
+        "type": "LEVEL",
+        "faction": "vampirism:vampire",
+        "level": 1
+      },
+      "trigger": "vampirism:faction"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancement.vampirism.blood_cult.desc"
+    },
+    "frame": "task",
+    "hidden": true,
+    "icon": {
+      "item": "vampirism:altar_infusion"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancement.vampirism.blood_cult"
+    }
+  },
+  "requirements": [
+    [
+      "flower"
+    ],
+    [
+      "main"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

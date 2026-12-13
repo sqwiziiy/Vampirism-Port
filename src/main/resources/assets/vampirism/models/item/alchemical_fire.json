@@ -1,0 +1,6 @@
+{
+  "parent": "vampirism:block/fire_side",
+  "textures": {
+    "fire": "vampirism:item/alchemical_fire"
+  }
+}

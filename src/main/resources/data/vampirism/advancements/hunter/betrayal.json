@@ -1,0 +1,51 @@
+{
+  "parent": "vampirism:hunter/become_hunter",
+  "criteria": {
+    "faction": {
+      "conditions": {
+        "type": "LEVEL",
+        "faction": "vampirism:hunter",
+        "level": 1
+      },
+      "trigger": "vampirism:faction"
+    },
+    "kill": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "#vampirism:hunter"
+            }
+          }
+        ]
+      },
+      "trigger": "minecraft:player_killed_entity"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancement.vampirism.betrayal.desc"
+    },
+    "frame": "task",
+    "hidden": true,
+    "icon": {
+      "item": "vampirism:human_heart"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancement.vampirism.betrayal"
+    }
+  },
+  "requirements": [
+    [
+      "kill"
+    ],
+    [
+      "faction"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

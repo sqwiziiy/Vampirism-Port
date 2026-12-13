@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "rotation=0": { "model": "vampirism:block/mother_trophy" },
+    "rotation=1": { "model": "vampirism:block/mother_trophy" },
+    "rotation=2": { "model": "vampirism:block/mother_trophy" },
+    "rotation=3": { "model": "vampirism:block/mother_trophy" },
+    "rotation=4": { "model": "vampirism:block/mother_trophy" },
+    "rotation=5": { "model": "vampirism:block/mother_trophy" },
+    "rotation=6": { "model": "vampirism:block/mother_trophy" },
+    "rotation=7": { "model": "vampirism:block/mother_trophy" },
+    "rotation=8": { "model": "vampirism:block/mother_trophy" },
+    "rotation=9": { "model": "vampirism:block/mother_trophy" },
+    "rotation=10": { "model": "vampirism:block/mother_trophy" },
+    "rotation=11": { "model": "vampirism:block/mother_trophy" },
+    "rotation=12": { "model": "vampirism:block/mother_trophy" },
+    "rotation=13": { "model": "vampirism:block/mother_trophy" },
+    "rotation=14": { "model": "vampirism:block/mother_trophy" },
+    "rotation=15": { "model": "vampirism:block/mother_trophy" }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "parent": "vampirism:item/crossbow",
+  "overrides": [
+    {
+      "model": "vampirism:item/basic_crossbow_unloaded",
+      "predicate": {
+        "vampirism:charged": 0.01
+      }
+    }
+  ],
+  "display": {
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -9.5,
+        0
+      ],
+      "translation": [
+        0.75,
+        8.75,
+        2.75
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        -9.5,
+        0
+      ],
+      "translation": [
+        0.75,
+        8.75,
+        2.75
+      ]
+    }
+  },
+  "textures": {
+    "arrow": "vampirism:item/crossbow_part_arrow",
+    "string": "vampirism:item/crossbow_part_string",
+    "texture": "vampirism:item/crossbow"
+  }
+}

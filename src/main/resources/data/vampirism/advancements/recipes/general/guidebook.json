@@ -1,0 +1,36 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_vampire_fang": {
+      "conditions": {
+        "items": [
+          { "items": ["vampirism:vampire_fang"] }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_book": {
+      "conditions": {
+        "items": [
+          { "items": ["minecraft:book"] }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "vampirism:general/guidebook"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    ["has_vampire_fang"],
+    ["has_book"],
+    ["has_the_recipe"]
+  ],
+  "rewards": {
+    "recipes": ["vampirism:general/guidebook"]
+  },
+  "sends_telemetry_event": true
+}

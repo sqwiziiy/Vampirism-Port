@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "vampirism:mother",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 48,
+    "separation": 6,
+    "salt": 1897236459,
+    "spread_type": "triangular"
+  }
+}

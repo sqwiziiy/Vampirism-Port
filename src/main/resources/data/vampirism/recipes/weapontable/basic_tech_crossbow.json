@@ -1,0 +1,30 @@
+{
+  "type": "vampirism:shaped_crafting_weapontable",
+  "category": "equipment",
+  "key": {
+    "X": {
+      "tag": "c:ingots/iron"
+    },
+    "Y": {
+      "item": "minecraft:string"
+    },
+    "Z": {
+      "tag": "c:gems/diamond"
+    }
+  },
+  "lava": 5,
+  "level": 1,
+  "pattern": [
+    "YXXY",
+    "XZZX",
+    " XX ",
+    " XX "
+  ],
+  "result": {
+    "item": "vampirism:basic_tech_crossbow"
+  },
+  "show_notification": true,
+  "skill": [
+    "vampirism:tech_weapons"
+  ]
+}

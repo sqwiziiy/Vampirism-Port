@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "vampirism_port_f52_test",
+  "version": "1.0.0",
+  "name": "Vampirism Port Villager AI GameTests",
+  "environment": "server",
+  "entrypoints": {
+    "fabric-gametest": [
+      "de.teamlapen.vampirism.gametest.ConvertedCreatureTargetGameTest",
+      "de.teamlapen.vampirism.blockentity.HunterCapturePopulationGameTest",
+      "de.teamlapen.vampirism.gametest.ConvertedVillagerHostilesGameTest",
+      "de.teamlapen.vampirism.gametest.ConvertedVillagerScheduleGameTest",
+      "de.teamlapen.vampirism.entity.hunter.FactionTargetingParityGameTest"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.6",
+    "vampirism_port": "*"
+  }
+}

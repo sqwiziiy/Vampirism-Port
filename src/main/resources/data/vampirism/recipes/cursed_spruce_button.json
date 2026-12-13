@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "wooden_button",
+  "ingredients": [
+    {
+      "item": "vampirism:cursed_spruce_planks"
+    }
+  ],
+  "result": {
+    "item": "vampirism:cursed_spruce_button"
+  }
+}

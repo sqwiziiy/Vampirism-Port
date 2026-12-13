@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "X": {
+      "item": "minecraft:gray_wool"
+    },
+    "Y": {
+      "tag": "vampirism:heart"
+    }
+  },
+  "pattern": [
+    "XXX",
+    "X X",
+    "XYX"
+  ],
+  "result": {
+    "item": "vampirism:vampire_clothing_legs"
+  },
+  "show_notification": true
+}

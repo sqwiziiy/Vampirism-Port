@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "vampirism_port_f44_test",
+  "version": "1.0.0",
+  "name": "Vampirism Port Weapon Table Recipe Book GameTests",
+  "environment": "server",
+  "entrypoints": {
+    "fabric-gametest": [
+      "de.teamlapen.vampirism.gametest.WeaponTableRecipeBookGameTest",
+      "de.teamlapen.vampirism.network.CrossbowAmmunitionGameTest",
+      "de.teamlapen.vampirism.inventory.WeaponTableLavaSyncGameTest"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.6",
+    "vampirism_port": "*"
+  }
+}

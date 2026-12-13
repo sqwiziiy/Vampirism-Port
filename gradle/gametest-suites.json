@@ -1,0 +1,2000 @@
+[
+  {
+    "id": "weapon-table-conservation",
+    "sourceSet": "weaponTableConservationGameTest",
+    "sourceRoot": "src/gametest/weapon-table-conservation",
+    "javaDir": "src/gametest/weapon-table-conservation/java",
+    "resourcesDir": "src/gametest/weapon-table-conservation/resources",
+    "modId": "vampirism_port_f36d_test",
+    "runConfig": "weaponTableConservationGameTest",
+    "taskName": "runWeaponTableConservationGameTest",
+    "runName": "Weapon Table Conservation GameTests",
+    "runRootProperty": "gameTestRunRootWeaponTableConservation",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [
+      "runF36dWeaponTableGameTest",
+      "runF37F36dRegressionGameTest"
+    ],
+    "legacyRunRootProperties": [
+      "f36dGameTestRoot",
+      "f37F36dRegressionGameTestRoot"
+    ],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "weapontableshiftclickgametest.shiftclickconsumesthesingleoilrecipeonce"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "weapontableshiftclickgametest.normalclickstillconsumesthesingleoilrecipeonce"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "weapontableshiftclickgametest.shiftclickrepeatsonlyforavailableoilandlava"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "weapontableshiftclickgametest.fullinventorydoesnotconsumeinputsorlava"
+      }
+    ]
+  },
+  {
+    "id": "minion-lifecycle",
+    "sourceSet": "minionLifecycleGameTest",
+    "sourceRoot": "src/gametest/minion-lifecycle",
+    "javaDir": "src/gametest/minion-lifecycle/java",
+    "resourcesDir": "src/gametest/minion-lifecycle/resources",
+    "modId": "vampirism_port_f37_test",
+    "runConfig": "minionLifecycleGameTest",
+    "taskName": "runMinionLifecycleGameTest",
+    "runName": "Minion Lifecycle GameTests",
+    "runRootProperty": "gameTestRunRootMinionLifecycle",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [
+      "runF37MinionLifecycleGameTest"
+    ],
+    "legacyRunRootProperties": [
+      "f37MinionGameTestRoot"
+    ],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionrecallgametest.loadedvampirerecallpreservesentityandinventory"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionrecallgametest.loadedhunterrecallpreservesentityandinventory"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionrecallgametest.namedrecoveringminionrespawnrequestshowssavedname"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionrecallgametest.unnamedrecoveringminionrespawnrequestusesentityname"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionrecallgametest.legacyrecoveringrecordusessavedsnapshotname"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionrecallgametest.lordcapacityreductionremovesnewestloadedslotandlocation"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionrecallgametest.vampireregisteredcommandtasksupdateandpersistentitystate"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionrecallgametest.hunterregisteredcommandtasksupdateandpersistentitystate"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionrecallgametest.activelocationusesworldindexandlegacysummaryremainsreadable"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionrecallgametest.callallskipslockedminionbutsinglerecallmatchesforgedirectrecall"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionrecallgametest.globalcollectbloodassignsunlockedvampireandreturnssuccessfeedback"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionrecallgametest.globalcollectbloodexplainswhenalleligibleminionsarelocked"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionrecallgametest.globalcollectbloodkeepsmixedlockedandunlockedresultsaccurate"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionrecallgametest.directcollectbloodmatchesforgeandcanselecttasklockedminion"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionrecallgametest.globalcollectbloodkeepsnoloadedminionfeedbackforunloadedslots"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionrecallgametest.directcollectbloodrejectsforeignownersminion"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionrecallgametest.duplicateownerslotuuidisrejectedbeforerelocation"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionrecallgametest.unloadedlegacyactivewithoutlocationrefuseswithoutcreatingreplacement"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionrecallgametest.vampirecollecttaskproducesoneresultandcanberecalled"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionrecallgametest.huntercollecttaskproducesoneresultandcanberecalled"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionrecallgametest.vampirebatchrecallpreservestwodistinctcollectingminionnames"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionrecallgametest.capacityremovalretiresunloadedminionwhenoldchunkloads"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionrecallgametest.unloadedhunterrecallreloadstherealentityandleavesnooldcopy"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionrecallgametest.unloadedhuntersingleselectionusesthesameboundedrecall"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionrecallgametest.unloadedvampirerecallreloadstherealentityandleavesnooldcopy"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionrecallgametest.unloadedvampiresingleselectionusesthesameboundedrecall"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionrecallgametest.unloadedvampiredefendareacallsinglerecallssameentity"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionrecallgametest.unloadedvampiredefendareacallallrecallssameentity"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionrecallgametest.pendingrecalliscancelledwhenlordeligibilityislost"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionrecallgametest.pendingrecalliscancelledwhenownerchangesfaction"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionrecallgametest.vampiredeathrecoveryrespawnissingleandconservesslotdata"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionrecallgametest.hunterdeathrecoveryrespawnissingleandconservesslotdata"
+      }
+    ]
+  },
+  {
+    "id": "minion-recall-index",
+    "sourceSet": "minionRecallIndexGameTest",
+    "sourceRoot": "src/gametest/minion-recall-index",
+    "javaDir": "src/gametest/minion-recall-index/java",
+    "resourcesDir": "src/gametest/minion-recall-index/resources",
+    "modId": "vampirism_port_rc2_recall_index_test",
+    "runConfig": "minionRecallIndexGameTest",
+    "taskName": "runMinionRecallIndexGameTest",
+    "runName": "Minion Recall Index GameTests",
+    "runRootProperty": "gameTestRunRootMinionRecallIndex",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionrecallindexgametest.hiddenchunkexitrefreshesvampireindexforcallsingle"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionrecallindexgametest.hiddenchunkexitrefreshesvampireindexforcallall"
+      }
+    ]
+  },
+  {
+    "id": "hunter-equipment",
+    "sourceSet": "hunterEquipmentGameTest",
+    "sourceRoot": "src/gametest/hunter-equipment",
+    "javaDir": "src/gametest/hunter-equipment/java",
+    "resourcesDir": "src/gametest/hunter-equipment/resources",
+    "modId": "vampirism_port_f38_test",
+    "runConfig": "hunterEquipmentGameTest",
+    "taskName": "runHunterEquipmentGameTest",
+    "runName": "Hunter Equipment GameTests",
+    "runRootProperty": "gameTestRunRootHunterEquipment",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [
+      "runF38HunterEquipmentGameTest"
+    ],
+    "legacyRunRootProperties": [
+      "f38HunterEquipmentGameTestRoot"
+    ],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "hunterequipmentgametest.enhancedsinglecrossbowloadsandfiresonebolt"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "hunterequipmentgametest.crossbowdamageboundaryandabovelimitdonotduplicateshots"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "hunterequipmentgametest.allregisteredcrossbowsmatchforgedurabilityandammoselection"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "hunterequipmentgametest.basictechcrossbowconsumesonemagazineroundpershot"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "hunterequipmentgametest.enhancedtechcrossbowconsumesonemagazineroundpershot"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "hunterequipmentgametest.basicdoublecrossbowloadsandfirestwobolts"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "hunterequipmentgametest.enhanceddoublecrossbowloadsandfirestwobolts"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "hunterequipmentgametest.doublecrossbowloadsoneboltwhenonlyoneisavailable"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "hunterequipmentgametest.doublecrossbowrejectsmissingskillandboltmagazine"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "hunterequipmentgametest.techmagazinekeepsforgenormalboltwhitelist"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "hunterequipmentgametest.hunteraxeattackrequireshunterfactionandminimumlevel"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "hunterequipmentgametest.enhancedhunteraxeaddsforgevampiredamagemultiplieronlytovampiretargets"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "hunterequipmentgametest.normalcrucifixslowsundeadonlywhileitapproaches"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "hunterequipmentgametest.crucifixappliesforgegroundcollisioncorrection"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "hunterequipmentgametest.stridercomponentcreationusesregistereddefaultattributes"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "hunterequipmentgametest.disconnectedmockplayerdoesnotteleportandteleportboltcannotbepickedup"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "arrowfrugalitygametest.retainedsinglefrugalityroundcannotberecoveredbutpaidroundcan"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "arrowfrugalitygametest.retaineddoublecrossbowroundsandpartialloadarenonrecoverable"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "arrowfrugalitygametest.retainedtechroundisnonrecoverableandpaidmagazineroundisrecoverable"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "arrowfrugalitygametest.tenpaidroundsremainexactlyrecoverableacrossfrugalityloop"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "arrowfrugalitygametest.frugalitylevelsspecialarrowidentityandlastdurabilityfollowpolicy"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "arrowfrugalitygametest.infinitycreativenpcandmalformedchargecontrolspreservepickupandammorules"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "arrowfrugalitygametest.huntermeleeglintpredicatesmatchregisteredforgeitemclasses"
+      }
+    ]
+  },
+  {
+    "id": "hunter-progression",
+    "sourceSet": "hunterProgressionGameTest",
+    "sourceRoot": "src/gametest/hunter-progression",
+    "javaDir": "src/gametest/hunter-progression/java",
+    "resourcesDir": "src/gametest/hunter-progression/resources",
+    "modId": "vampirism_port_f39_test",
+    "runConfig": "hunterProgressionGameTest",
+    "taskName": "runHunterProgressionGameTest",
+    "runName": "Hunter Progression GameTests",
+    "runRootProperty": "gameTestRunRootHunterProgression",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [
+      "runF39HunterProgressionGameTest"
+    ],
+    "legacyRunRootProperties": [
+      "f39HunterProgressionGameTestRoot"
+    ],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "hunterprogressiongametest.levelnineintelisavailableatadvisorytieroneandnormalclickconsumesinputs"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "hunterprogressiongametest.levelnineintelusesforgematerialeligibilityattiertwoandstandalone"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "hunterprogressiongametest.levelninequickmoveconsumesonlyavailablecraftsandfullinventorykeepsinputs"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "hunterprogressiongametest.levelnineintelrejectsmissingmaterialsandrefreshesstalepreview"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "hunterprogressiongametest.researchtablekeepsitshunterfactioninteractiongate"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "hunterprogressiongametest.productiontableandtrainerpathsadvancecontinuouslyfromfourthroughfourteen"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "hunterprogressiongametest.trainerrejectswrongintelandlevelcapwithoutpayment"
+      }
+    ]
+  },
+  {
+    "id": "holy-water",
+    "sourceSet": "holyWaterGameTest",
+    "sourceRoot": "src/gametest/holy-water",
+    "javaDir": "src/gametest/holy-water/java",
+    "resourcesDir": "src/gametest/holy-water/resources",
+    "modId": "vampirism_port_f41_test",
+    "runConfig": "holyWaterGameTest",
+    "taskName": "runHolyWaterGameTest",
+    "runName": "Holy Water GameTests",
+    "runRootProperty": "gameTestRunRootHolyWater",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [
+      "runF41HolyWaterGameTest"
+    ],
+    "legacyRunRootProperties": [
+      "f41HolyWaterGameTestRoot"
+    ],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "holywatergametest.holywaterbottletiersusebrewingstandmenuclickandquickmove"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "holywatergametest.fullbrewingslotskeepshiftclickedholywaterandvanillacontrols"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "holywatergametest.splashusespawnsonerealprojectileandconsumesoneonlyoutsidecreative"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "holywatergametest.ultimatesplashprojectileimpactaffectsvampiresandundeadbutnotneutralordistanttargets"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "holywatergametest.holywatersplashscalesdamagetovampirebaronsbytheirlevel"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "holywatergametest.menushiftclickbrewsallholywatertiersaftervanillafourhundredticks"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "holywatergametest.occupiedstandquickmovestackoftwobrewseverybottlewithoutloss"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "holywatergametest.occupiedstandquickmovesinglebottlebrewsbothwithoutloss"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "holywatergametest.occupiedstandquickmovestackoffivebrewseverybottlewithoutloss"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "holywatergametest.allholywatertiersbrewintomatchingsplashbottleinvanillastand"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "holywatergametest.puresaltwaterbrewsandinvalidorunfueledholywatermixesdonotcomplete"
+      }
+    ]
+  },
+  {
+    "id": "villager-professions",
+    "sourceSet": "villagerProfessionsGameTest",
+    "sourceRoot": "src/gametest/villager-professions",
+    "javaDir": "src/gametest/villager-professions/java",
+    "resourcesDir": "src/gametest/villager-professions/resources",
+    "modId": "vampirism_port_f42_test",
+    "runConfig": "villagerProfessionsGameTest",
+    "taskName": "runVillagerProfessionsGameTest",
+    "runName": "Villager Profession and Trade GameTests",
+    "runRootProperty": "gameTestRunRootVillagerProfessions",
+    "reportFileName": "gametest-report.xml",
+    "group": "separate",
+    "classpath": "productionMain",
+    "legacyTaskNames": [
+      "runF42VillagerProfessionGameTest"
+    ],
+    "legacyRunRootProperties": [
+      "f42VillagerGameTestRoot"
+    ],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "villagerprofessiongametest.neutraltotemdoesnotassignfactionprofessionandvanillafarmerstillworks"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "villagerprofessiongametest.allprofessiontradepoolsandoffersmatchforge"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "villagerprofessiongametest.offerserializationpreservesdamageandusagestate"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "villagerprofessiongametest.vanillafarmerprofessionstillacquirescomposter"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "villagerprofessiongametest.unemployedvillagernaturallyclaimshuntertotemprofession"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "villagerprofessiongametest.realmerchantmenuconsumesandrewardseachprofessionoffer"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "villagerprofessiongametest.unemployedvillagernaturallyclaimschurchaltarprofession"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "villagerprofessiongametest.unemployedvillagernaturallyclaimsvampiretotemprofession"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "villagerprofessiongametest.professionpoiandtagcontractsmatchforge"
+      }
+    ]
+  },
+  {
+    "id": "worldgen",
+    "sourceSet": "worldgenGameTest",
+    "sourceRoot": "src/gametest/worldgen",
+    "javaDir": "src/gametest/worldgen/java",
+    "resourcesDir": "src/gametest/worldgen/resources",
+    "modId": "vampirism_port_f42_worldgen_test",
+    "runConfig": "worldgenGameTest",
+    "taskName": "runWorldgenGameTest",
+    "runName": "Worldgen GameTests",
+    "runRootProperty": "gameTestRunRootWorldgen",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [
+      "runF42VillageTemplePoolGameTest"
+    ],
+    "legacyRunRootProperties": [
+      "f42WorldgenGameTestRoot"
+    ],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "villagetemplepoolgametest.altartemplevariantsappearinvanillapoolsandinjectionisidempotent"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "hunteroutpostregistrygametest.alloutpostdefinitionsresolvefromliveworldgenregistries"
+      }
+    ]
+  },
+  {
+    "id": "book-alchemy",
+    "sourceSet": "bookAlchemyGameTest",
+    "sourceRoot": "src/gametest/book-alchemy",
+    "javaDir": "src/gametest/book-alchemy/java",
+    "resourcesDir": "src/gametest/book-alchemy/resources",
+    "modId": "vampirism_port_f43_test",
+    "runConfig": "bookAlchemyGameTest",
+    "taskName": "runBookAlchemyGameTest",
+    "runName": "Book and Alchemy GameTests",
+    "runRootProperty": "gameTestRunRootBookAlchemy",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [
+      "runF43BookAlchemyGameTest"
+    ],
+    "legacyRunRootProperties": [
+      "f43BookAlchemyGameTestRoot"
+    ],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "bookalchemygametest.hunterexpertsellsforgedefinedgenericbookthroughrealmerchantmenu"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "bookalchemygametest.cleansingaltarenforceshunterstartgateand316tickduration"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "bookalchemygametest.cauldronworldlycontainertransfersusethelivehopperpath"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "bookalchemygametest.cauldronworldticksconsumerecipeandnormalorquickmovecollectionawardsonce"
+      }
+    ]
+  },
+  {
+    "id": "weapon-table",
+    "sourceSet": "weaponTableGameTest",
+    "sourceRoot": "src/gametest/weapon-table",
+    "javaDir": "src/gametest/weapon-table/java",
+    "resourcesDir": "src/gametest/weapon-table/resources",
+    "modId": "vampirism_port_f44_test",
+    "runConfig": "weaponTableGameTest",
+    "taskName": "runWeaponTableGameTest",
+    "runName": "Weapon Table GameTests",
+    "runRootProperty": "gameTestRunRootWeaponTable",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [
+      "runF44WeaponTableGameTest"
+    ],
+    "legacyRunRootProperties": [
+      "f44WeaponTableGameTestRoot"
+    ],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "weapontablerecipebookgametest.restoredhunterskillsawardallweapontablerecipesafterconnection"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "weapontablerecipebookgametest.replayonlyawardsrecipesforskillsactuallysaved"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "weapontablerecipebookgametest.normalskillunlockawardsrecipebookentriesimmediately"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "weapontablerecipebookgametest.vampirecannotreplayhunterrecipeunlocks"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "weapontablerecipebookgametest.handlerrejectsplacementwithoutunlockedrequiredskill"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "weapontablerecipebookgametest.handlerrejectsplacementfornonhunterfaction"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "weapontablerecipebookgametest.normalplacementhandlessmallshapedrecipe"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "weapontablerecipebookgametest.shiftplacementhandlesfourbythreerecipe"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "weapontablerecipebookgametest.shiftplacementhandlesfullfourbyfourrecipe"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "weapontablerecipebookgametest.placementshowsshapedrecipewithintentionalblankcells"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "weapontablerecipebookgametest.normalplacementhandlesshapelessrecipe"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "weapontablerecipebookgametest.shapedrecipebooklayoutusesactualthreebyfourpatternwidth"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "weapontablerecipebookgametest.allshapedweaponrecipesmatchjsonpatternslotsandforgeplacementgeometry"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "weapontablerecipebookgametest.productionplacementkeepsvampirekillerarrowcellsexact"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "weapontablerecipebookgametest.shiftplacementkeepspitchforkpatterncellsexact"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "weapontablerecipebookgametest.secondshapelessweaponrecipestillplacesandcrafts"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "weapontablerecipebookgametest.placementreturnsexistinggriditemswithoutlosingingredients"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "weapontablerecipebookgametest.insufficientingredientsleaveinventoryunchangedandgridempty"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "weapontablerecipebookgametest.fullinventorykeepsexistinggriditemanddoesnotplacerecipe"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "crossbowammunitiongametest.selectedammocontrolsallfourcrossbowsregardlessofinventoryorder"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "crossbowammunitiongametest.selectedammomissingdoesnotfallbackandinvalidpacketdoesnotchangeit"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "crossbowammunitiongametest.doublecrossbowloadsonlyoneselectedboltandskipsunselectedoffhand"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "crossbowammunitiongametest.noammodoesnotchargeorconsumecrossbow"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "crossbowammunitiongametest.selectedtypeisstoredpercrossbowandsurvivesnbtroundtrip"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "crossbowammunitiongametest.changingselectionafterchargedoesnotconvertloadedprojectiles"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "crossbowammunitiongametest.teleportboltimpactmovesnonplayerowneranddisconnectedplayerremainsprotected"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "weapontablelavasyncgametest.initiallavaamountistransmittedforallblockstatesandonreopen"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "weapontablelavasyncgametest.lavachangesandcraftingwarningsynchronizewhilemenuisopen"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "crossbowammunitiongametest.spitfireselectedandfiredcreatesalchemicalfireonblockimpact"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "crossbowammunitiongametest.enhanceddoubleselectedvampirekillerchargesbothboltsandkillsthirtysixhptarget"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "crossbowammunitiongametest.vampirekillerusesforgestrictmaxhealththreshold"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "crossbowammunitiongametest.vampirekillernegativecontrolsremainordinarydamage"
+      }
+    ]
+  },
+  {
+    "id": "combat-and-feeding",
+    "sourceSet": "combatAndFeedingGameTest",
+    "sourceRoot": "src/gametest/combat-and-feeding",
+    "javaDir": "src/gametest/combat-and-feeding/java",
+    "resourcesDir": "src/gametest/combat-and-feeding/resources",
+    "modId": "vampirism_port_f45_test",
+    "runConfig": "combatAndFeedingGameTest",
+    "taskName": "runCombatAndFeedingGameTest",
+    "runName": "Combat and Feeding GameTests",
+    "runRootProperty": "gameTestRunRootCombatAndFeeding",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [
+      "runF45MinionCombatGameTest"
+    ],
+    "legacyRunRootProperties": [
+      "f45MinionCombatGameTestRoot"
+    ],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minioncombatgametest.hunterminionsingleanddoublecrossbowfamilieschargefireandpreservestorageammo"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minioncombatgametest.bothminionfactionsweardamageablemeleeweaponsonceandnotonfailedhit"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minioncombatgametest.bothminionfactionsapplyforgereducedarmorwearandfireresistance"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minioncombatgametest.activevampirebarontaskcreditsownedminionmeleekill"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionnamepersistencegametest.appearancepacketandentityreloadpreservebothfactionnames"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionnamepersistencegametest.foreignappearancepacketcannotrenameandownercanexplicitlyclear"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionnamepersistencegametest.legacyownernamemigratesfrommatchingentityandrecoverysnapshot"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "vampireragerefinementgametest.ragefuryextendsactiverageaftermobkill"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "vampireragerefinementgametest.ragefurydoublesbonusforplayervictimcallback"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "vampireragerefinementgametest.activeragedoesnotextendwithoutragefury"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "vampireragerefinementgametest.ragefurydoesnotstartinactiverage"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "bloodfeedingfluidgametest.impurebloodcannotbedrunkfromcontainer"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "bloodfeedingfluidgametest.glassbottlecannotturnimpurecontainerbloodintocleanbloodbottle"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "bloodfeedingfluidgametest.purebloodbottleisnotconsumedbyimpurecontainer"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "bloodfeedingfluidgametest.bloodcontainertransferstoragekeepsimpurefluidtypedandconserved"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "bloodfeedingfluidgametest.blockbitekeepssubunitresidualandtransfersonlywholebloodunits"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "bloodfeedingfluidgametest.bloodbottletransferapipreservesforgeunitsfluididentityandrollback"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "bloodfeedingfluidgametest.sanguinarecancellationsettingmatchesmilkandgarlicbread"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "bloodfeedingfluidgametest.feedingpacketacceptseligiblemobandrejectsoutofrangebeforecounting"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "bloodfeedingfluidgametest.poisonousbloodbiteappliesforgepoisonwithoutconfusion"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "bloodfeedingfluidgametest.bitinganawakevillagerappliestheforgereputationevent"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "bloodfeedingfluidgametest.sieveconvertsimpurebloodatthreequartersacrossserverticks"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minioncombatgametest.huntertechcrossbowminionusesforgetwelveboltpackage"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minioncombatgametest.hunterbasiccrossbowminionusesforgesyntheticnormalbolt"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minioncombatgametest.activehunterbarontaskcreditsownedmeleebutnotminionprojectilekills"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "rc1gameplayhotfixgametest.irongolemfactiongoalacquiresenemyandrejectsallyandneutralplayers"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "rc1gameplayhotfixgametest.irongolemstilltargetsvanillazombiehostiles"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "rc1gameplayhotfixgametest.irongolemfactionconfigfallsbacktohunterwhenvillagelookupisdisabled"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "rc1gameplayhotfixgametest.vampireexpertpickupdeliverselevensinglebloodbottlesforonetrade"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "rc1gameplayhotfixgametest.vampireexpertquickmoverejectspartialbatchthenmovescountonebottles"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "rc1gameplayhotfixgametest.vampireexpertpickupandunsafeclicksrejectwhenbatchcannotberepresented"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "rc1gameplayhotfixgametest.vampireexpertrightclickconservesbatchandoccupiedcursorrejects"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "rc1gameplayhotfixgametest.stackedbloodbottlecannotdrainsharedcontentsandsinglebottlestillworks"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "rc1gameplayhotfixgametest.appearancepacketmutatesonlytheactivevampireownersappearance"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "feedingpermissiongametest.absentpermissionapikeepsforgeallowdefaultformobfeeding"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "feedingpermissiongametest.feeddenyandprovidererrorpreventmobbiteeffects"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "feedingpermissiongametest.disabledpermissionchecksignoreproviderdeny"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "feedingpermissiongametest.playerrequiresbothpermissionsandstillhonorspvp"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "feedingpermissiongametest.permissiongrantdoesnotadmitoutofreachtarget"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "bloodcontaineritemmodelstategametest.creativestackandallvariantboundariesselectforgemodelswithoutmutation"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "factionreversiongametest.chairdeferssanguinareconsumptionuntilconfirmation"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "factionreversiongametest.saferitualtransitionclearsfactionwithoutdeath"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "factionreversiongametest.lethalvampireritualbypassestotemandkeepsdistinctsource"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "factionreversiongametest.lethalhunterritualbypassestotemandkeepsdistinctsource"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "factionreversionpacketgametest.contextfreelegacyrevertpacketdoesnotmutatefaction"
+      }
+    ]
+  },
+  {
+    "id": "task-rewards",
+    "sourceSet": "taskRewardsGameTest",
+    "sourceRoot": "src/gametest/task-rewards",
+    "javaDir": "src/gametest/task-rewards/java",
+    "resourcesDir": "src/gametest/task-rewards/resources",
+    "modId": "vampirism_port_f46_test",
+    "runConfig": "taskRewardsGameTest",
+    "taskName": "runTaskRewardsGameTest",
+    "runName": "Task Reward GameTests",
+    "runRootProperty": "gameTestRunRootTaskRewards",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [
+      "runF46TaskRewardGameTest"
+    ],
+    "legacyRunRootProperties": [
+      "f46TaskRewardGameTestRoot"
+    ],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "taskrewardgametest.genericvampirebookisconsumedonceatregisteredtaskclaim"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "taskrewardgametest.namedvampirebookclaimmatchespinnedforgetagconsumptionrule"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "taskrewardgametest.genericbookincraftinggridisconsumedwhennamedbooksatisfiesitemcount"
+      }
+    ]
+  },
+  {
+    "id": "villager-ai",
+    "sourceSet": "villagerAiGameTest",
+    "sourceRoot": "src/gametest/villager-ai",
+    "javaDir": "src/gametest/villager-ai/java",
+    "resourcesDir": "src/gametest/villager-ai/resources",
+    "modId": "vampirism_port_f52_test",
+    "runConfig": "villagerAiGameTest",
+    "taskName": "runVillagerAiGameTest",
+    "runName": "Villager AI GameTests",
+    "runRootProperty": "gameTestRunRootVillagerAi",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [
+      "runF52VillagerAiGameTest"
+    ],
+    "legacyRunRootProperties": [
+      "f52VillagerAiGameTestRoot"
+    ],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "huntercapturepopulationgametest.huntercapturereplaceshalfoffourhunters"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "huntercapturepopulationgametest.huntercapturecreatesminimumtworesidentswithouthunters"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "convertedcreaturetargetgametest.convertedsheepdoesnotacquirefactionmobtarget"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "convertedcreaturetargetgametest.convertedcowdoesnotacquirefactionmobtarget"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "convertedvillagerhostilesgametest.convertedvillagerdoesnotrememberzombie"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "convertedvillagerhostilesgametest.convertedvillagerdoesnotrememberzombievillager"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "convertedvillagerhostilesgametest.convertedvillagerdoesnotrememberdrowned"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "convertedvillagerhostilesgametest.convertedvillagerdoesnotrememberhusk"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "convertedvillagerhostilesgametest.ordinaryvillagerstillrememberszombie"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "convertedvillagerhostilesgametest.convertedvillagerstillrememberspillager"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "convertedvillagerhostilesgametest.convertedvillagerdoesnotrememberpillageroutsideforgerange"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "convertedvillagerhostilesgametest.zombieignoreconfigkeepsconvertedvillagerunpanickedbuttargetsordinary"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "convertedvillagerhostilesgametest.allowedpillagerdamagekeepshurtmemoryandpanic"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "convertedvillagerschedulegametest.entitynbtreloadrestoresconvertedscheduleandhostilesensor"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "convertedvillagerschedulegametest.convertedvillagerprofessionrefreshsleepwakeandschedulematchforge"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "factiontargetingparitygametest.attackvillagegoalusesvillageareainordinaryandforcedmodes"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "factiontargetingparitygametest.defendvillagegoalusesvillageareainordinaryandforcedmodes"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "factiontargetingparitygametest.hunterbasicandadvancedacceptanyopposingmobfactionwithoutprioritychanges"
+      }
+    ]
+  },
+  {
+    "id": "umbrella-config",
+    "sourceSet": "umbrellaConfigGameTest",
+    "sourceRoot": "src/gametest/umbrella-config",
+    "javaDir": "src/gametest/umbrella-config/java",
+    "resourcesDir": "src/gametest/umbrella-config/resources",
+    "modId": "vampirism_port_umbrella_config_test",
+    "runConfig": "umbrellaConfigGameTest",
+    "taskName": "runUmbrellaConfigGameTest",
+    "runRootProperty": "gameTestRunRootUmbrellaConfig",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [],
+    "legacyRunRootProperties": [],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "umbrellarecipeconfiggametest.umbrellarecipemanagerfollowscommonconfigandmatchesforgegrid"
+      }
+    ]
+  },
+  {
+    "id": "minion-sync",
+    "sourceSet": "minionSyncGameTest",
+    "sourceRoot": "src/gametest/minion-sync",
+    "javaDir": "src/gametest/minion-sync/java",
+    "resourcesDir": "src/gametest/minion-sync/resources",
+    "modId": "vampirism_port_f53_test",
+    "runConfig": "minionSyncGameTest",
+    "taskName": "runMinionSyncGameTest",
+    "runName": "Minion Sync GameTests",
+    "runRootProperty": "gameTestRunRootMinionSync",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [
+      "runF53MultiplayerSyncGameTest"
+    ],
+    "legacyRunRootProperties": [
+      "f53MultiplayerSyncGameTestRoot"
+    ],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "playerminionstoragesyncgametest.minionstoragesyncsonlytoitsowner"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "playerminionstoragesyncgametest.fullminionupdateroundtripsnonequipmentinventory"
+      }
+    ]
+  },
+  {
+    "id": "spawn-accounting",
+    "sourceSet": "spawnAccountingGameTest",
+    "sourceRoot": "src/gametest/spawn-accounting",
+    "javaDir": "src/gametest/spawn-accounting/java",
+    "resourcesDir": "src/gametest/spawn-accounting/resources",
+    "modId": "vampirism_port_f54_test",
+    "runConfig": "spawnAccountingGameTest",
+    "taskName": "runSpawnAccountingGameTest",
+    "runName": "Spawn Accounting GameTests",
+    "runRootProperty": "gameTestRunRootSpawnAccounting",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [
+      "runF54SpawnAccountingGameTest"
+    ],
+    "legacyRunRootProperties": [
+      "f54SpawnAccountingGameTestRoot"
+    ],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "spawncategoryaccountinggametest.factionmobsuseindependentnaturalspawnerbuckets"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "factionspawncategorygametest.registeredcategoriesandnaturalspawnerpassesmatchforge"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "factionspawncategorygametest.actualspawnstatecountsvanillahunterandvampireseparately"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "factionspawncategorygametest.enginecategorycapsareindependentatforgeboundary"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "factionspawncategorygametest.enginecategorycapsscalebyeligiblechunkcount"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "factionspawncategorygametest.localcategorycapsfollowoverlappinganddisjointplayers"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "factionspawncategorygametest.entityassignmentsmatchforgeinsteadoffactionnameheuristics"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "factionspawncategorygametest.hunteroutpostoverridesdecodeunderdedicatedcategory"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "factionspawncategorygametest.vampireforestspawnersdecodeunderdedicatedcategory"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "factionspawncategorygametest.successfulspawnstatecallbackincrementsonlythemobcategory"
+      }
+    ]
+  },
+  {
+    "id": "player-sync-privacy",
+    "sourceSet": "playerSyncPrivacyGameTest",
+    "sourceRoot": "src/gametest/player-sync-privacy",
+    "javaDir": "src/gametest/player-sync-privacy/java",
+    "resourcesDir": "src/gametest/player-sync-privacy/resources",
+    "modId": "vampirism_port_f55_test",
+    "runConfig": "playerSyncPrivacyGameTest",
+    "taskName": "runPlayerSyncPrivacyGameTest",
+    "runName": "Player Sync Privacy GameTests",
+    "runRootProperty": "gameTestRunRootPlayerSyncPrivacy",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [
+      "runF55SyncPrivacyGameTest"
+    ],
+    "legacyRunRootProperties": [
+      "f55SyncPrivacyGameTestRoot"
+    ],
+    "legacyRunDirProperty": "f55SyncPrivacyGameTestRunDir",
+    "legacyReportFileProperty": "f55SyncPrivacyGameTestReportFile",
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "factionhandlersyncprivacygametest.factionsnapshotkeepspubliclevelandclearsprivateprogressiononfactionexit"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "hunterplayersyncprivacygametest.huntersnapshotseparatesskillstaskscooldownsfrompublicdisguise"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "vampireplayersyncprivacygametest.vampireownerandobserversnapshotsseparateprivatestatefrompresentation"
+      }
+    ]
+  },
+  {
+    "id": "entity-mechanics",
+    "sourceSet": "entityMechanicsGameTest",
+    "sourceRoot": "src/gametest/entity-mechanics",
+    "javaDir": "src/gametest/entity-mechanics/java",
+    "resourcesDir": "src/gametest/entity-mechanics/resources",
+    "modId": "vampirism_port_entity_mechanics_gametest",
+    "runConfig": "entityMechanicsGameTest",
+    "taskName": "runEntityMechanicsGameTest",
+    "runName": "Entity Mechanics GameTests",
+    "runRootProperty": "gameTestRunRootEntityMechanics",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "entitymechanicsgametest.f58entityregistrationsmatchforgeidscategoriesandtracking"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "entitymechanicsgametest.throneplacementcreatesforgestyleupperpartandonlymainpartrenders"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "entitymechanicsgametest.throneusematchesfacehandsneakandmainhandrules"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "entitymechanicsgametest.throneseathasonepassengerandcleansupondismountandremoval"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "entitymechanicsgametest.successfulvillageownershiptransitionsswaponlyinareatrainers"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "entitymechanicsgametest.registeredteleportactioncreatesonlytheforgesourcecloudonsuccess"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "entitymechanicsgametest.failedteleportdoesnotcreatecloudormovetheplayer"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "entitymechanicsgametest.huntertentusematchesbedsleepacrossallfourparts"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "entitymechanicsgametest.vampirerackandalchemytableuseforgeshapesacrossfacings"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "entitymechanicsgametest.crossplacestwoforgeshapedblocksandremovesitspartner"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "entitymechanicsgametest.motherwinadvancementrequirestheregisteredproductiontrigger"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "entitymechanicsgametest.forgedecorativeblocksexposethelocalizeddecorativetooltipcomponent"
+      }
+    ]
+  },
+  {
+    "id": "converted-animals",
+    "sourceSet": "convertedAnimalsGameTest",
+    "sourceRoot": "src/gametest/converted-animals",
+    "javaDir": "src/gametest/converted-animals/java",
+    "resourcesDir": "src/gametest/converted-animals/resources",
+    "modId": "vampirism_port_converted_animals_gametest",
+    "runConfig": "convertedAnimalsGameTest",
+    "taskName": "runConvertedAnimalsGameTest",
+    "runName": "Converted Animal Variants GameTests",
+    "runRootProperty": "gameTestRunRootConvertedAnimals",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "convertedanimalvariantsgametest.registeredforgevariantidshavelivingattributes"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "convertedanimalvariantsgametest.horseconversionpreservestamevariantagesaddlearmorandsurvivesreload"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "convertedanimalvariantsgametest.donkeyconversionpreservestamechestinventoryandsurvivesreload"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "convertedanimalvariantsgametest.muleconversionpreservestamechestinventoryandsurvivesreload"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "convertedanimalvariantsgametest.foxconversionpreservesvarianttrusthelditemandsurvivesreload"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "convertedanimalvariantsgametest.goatconversionpreservesscreaminghornsageandsurvivesreload"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "convertedanimalvariantsgametest.adultconvertedgoatretainsvanillamilkingandhornbehavior"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "convertedanimalvariantsgametest.ineligiblecreatureandrepeatedconversiondonotcreateduplicates"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "convertedanimalvariantsgametest.legacygenericrecordsforfiveanimalsourcesremainreadable"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "convertedanimalvariantsgametest.dedicatedanimalvariantscurebacktovanillatypesthroughserverai"
+      }
+    ]
+  },
+  {
+    "id": "minion-peaceful",
+    "sourceSet": "minionPeacefulGameTest",
+    "sourceRoot": "src/gametest/minion-peaceful",
+    "javaDir": "src/gametest/minion-peaceful/java",
+    "resourcesDir": "src/gametest/minion-peaceful/resources",
+    "modId": "vampirism_port_minion_peaceful_test",
+    "runConfig": "minionPeacefulGameTest",
+    "taskName": "runMinionPeacefulGameTest",
+    "runName": "Minion Peaceful Survival GameTests",
+    "runRootProperty": "gameTestRunRootMinionPeaceful",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionpeacefulgametest.ownedhunterandvampireminionssurvivepeaceful"
+      }
+    ]
+  },
+  {
+    "id": "minion-admin-removal",
+    "sourceSet": "minionAdminRemovalGameTest",
+    "sourceRoot": "src/gametest/minion-admin-removal",
+    "javaDir": "src/gametest/minion-admin-removal/java",
+    "resourcesDir": "src/gametest/minion-admin-removal/resources",
+    "modId": "vampirism_port_minion_admin_removal_test",
+    "runConfig": "minionAdminRemovalGameTest",
+    "taskName": "runMinionAdminRemovalGameTest",
+    "runName": "Minion Admin Removal GameTests",
+    "runRootProperty": "gameTestRunRootMinionAdminRemoval",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "minionadminremovalgametest.adminremovalrequiresconfirmationandretiresonlyownersstaleslot"
+      }
+    ]
+  },
+  {
+    "id": "imob-compatibility",
+    "sourceSet": "imobCompatibilityGameTest",
+    "sourceRoot": "src/gametest/imob-compatibility",
+    "javaDir": "src/gametest/imob-compatibility/java",
+    "resourcesDir": "src/gametest/imob-compatibility/resources",
+    "modId": "vampirism_port_rc1_imob_test",
+    "runConfig": "imobCompatibilityGameTest",
+    "taskName": "runImobCompatibilityGameTest",
+    "runName": "IMob Compatibility GameTests",
+    "runRootProperty": "gameTestRunRootImobCompatibility",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "imobcompatibilitygametest.allfourregisteredpairsexposeforgeidentityandattributes"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "imobcompatibilitygametest.realspawnstatecountsimobvariantsintheirfactionbuckets"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "imobcompatibilitygametest.dedicatedproductiontickconvertsallfourpairsbothwaysandpreservessavedstate"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "imobcompatibilitygametest.dedicatedsmartandnonoptedinentitiesdonotconvert"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "imobcompatibilitygametest.existingconvertedcreatureimobpairstillusesthesameproductiontick"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "imobcompatibilitygametest.rejectedreplacementcreationorinsertionretainstheoriginal"
+      }
+    ]
+  },
+  {
+    "id": "milk-effects",
+    "sourceSet": "milkEffectsGameTest",
+    "sourceRoot": "src/gametest/milk-effects",
+    "javaDir": "src/gametest/milk-effects/java",
+    "resourcesDir": "src/gametest/milk-effects/resources",
+    "modId": "vampirism_port_milk_effects_test",
+    "runConfig": "milkEffectsGameTest",
+    "taskName": "runMilkEffectsGameTest",
+    "runName": "Milk Effect Parity GameTests",
+    "runRootProperty": "gameTestRunRootMilkEffects",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "milkeffectparitygametest.milkpreservesneonatalinstance"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "milkeffectparitygametest.milkpreservesdisguiseinstance"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "milkeffectparitygametest.milkpreservesallforgeuncurableeffectsandremovescurableeffects"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "milkeffectparitygametest.sanguinaremilkpolicyfollowsconfiguredcureoption"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "milkeffectparitygametest.milkretainsvanillabucketconsumptionreturnandstatbehavior"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "milkeffectparitygametest.emptyandrepeatedmilkuseandotherremovalremainvanilla"
+      }
+    ]
+  },
+  {
+    "id": "stake-parity",
+    "sourceSet": "stakeParityGameTest",
+    "sourceRoot": "src/gametest/stake-parity",
+    "javaDir": "src/gametest/stake-parity/java",
+    "resourcesDir": "src/gametest/stake-parity/resources",
+    "modId": "vampirism_port_stake_parity_test",
+    "runConfig": "stakeParityGameTest",
+    "taskName": "runStakeParityGameTest",
+    "runName": "Stake Parity GameTests",
+    "runRootProperty": "gameTestRunRootStakeParity",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "stakeparitygametest.stakebalancedefaultsmatchpinnedforge"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "stakeparitygametest.stakeoneusesforgethresholdonvisibletargetsandinclusiveboundary"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "stakeparitygametest.stakeonebehindoverrideusesproductionvisibilitypredicate"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "stakeparitygametest.staketwousesstrictforgemaxhealthboundaryandrequiresrear"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "stakeparitygametest.staketwogatetakesprecedencewithoutstakeonefallback"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "stakeparitygametest.staketwohonorsnpconlypolicyforvampireplayertargets"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "stakeparitygametest.stakeattackereligibilitymatcheshunterandadvancednpcrules"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "stakeparitygametest.registeredstakehitusesinstantkillonlyforeligiblevampire"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "stakeparitygametest.runtimestakeconfigoverridesdriveproductionpredicateandarerestored"
+      }
+    ]
+  },
+  {
+    "id": "freeze-parity",
+    "sourceSet": "freezeParityGameTest",
+    "sourceRoot": "src/gametest/freeze-parity",
+    "javaDir": "src/gametest/freeze-parity/java",
+    "resourcesDir": "src/gametest/freeze-parity/resources",
+    "modId": "vampirism_port_freeze_parity_test",
+    "runConfig": "freezeParityGameTest",
+    "taskName": "runFreezeParityGameTest",
+    "runName": "Freeze Parity GameTests",
+    "runRootProperty": "gameTestRunRootFreezeParity",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "freezeparitygametest.freezedefaultsmatchpinnedforge"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "freezeparitygametest.freezeproductionactivationusesforgebasedurationandcooldown"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "freezeparitygametest.freezeproductionactivationusesequippedforgedurationrefinement"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "freezeparitygametest.freezeunrelatedrefinementsetkeepsbaseduration"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "freezeparitygametest.freezeremovingrefinementrestoresbasedurationonnextallowedcast"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "freezeparitygametest.freezeduplicateequippedsourcesuseforgesetaggregation"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "freezeparitygametest.freezebaseeffectexpiresatitsnaturalservertickboundary"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "freezeparitygametest.freezerefinedeffectexpiresatitsnaturalservertickboundary"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "freezeparitygametest.freezecooldownexpiresonthe1200thproductionhandlertick"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "freezeparitygametest.freezeactionreadsinmemoryconfigoverridesandtruncateslikeforge"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "freezeparitygametest.freezeactionrequiresunlockedvampireskill"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "freezeparitygametest.freezeactionpacketrejectswrongfactionwithoutstatemutation"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "freezeparitygametest.freezeactionleavesoutofareatargetsunaffectedandmatchesforgecooldown"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "freezeparitygametest.freezeactionleavesnonfreezabletargetsunaffected"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "freezeparitygametest.freezeeffectrefreshusesvanillamergeandpreservesothereffects"
+      }
+    ]
+  },
+  {
+    "id": "refinement-parity",
+    "sourceSet": "refinementParityGameTest",
+    "sourceRoot": "src/gametest/refinement-parity",
+    "javaDir": "src/gametest/refinement-parity/java",
+    "resourcesDir": "src/gametest/refinement-parity/resources",
+    "modId": "vampirism_port_refinement_parity_test",
+    "runConfig": "refinementParityGameTest",
+    "taskName": "runRefinementParityGameTest",
+    "runRootProperty": "gameTestRunRootRefinementParity",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "refinementparitygametest.registeredaccessorieshaveforgedurability"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "refinementparitygametest.registeredvampiredeathdamagesequippedrefinement"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "refinementparitygametest.registeredrefinementandsetcensusiscomplete"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "refinementparitygametest.refinementtintusesregisteredsetcolorforallaccessories"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "refinementparitygametest.vampiredeathwearhonorsunbreakingandpreservesstacknbt"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "refinementparitygametest.brokenvampirerefinementclearsitsactivebonus"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "refinementparitygametest.teleportrefinementextendsrangeandshortenscooldown"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "refinementparitygametest.darkbloodrefinementsaffectregisteredprojectiles"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "refinementparitygametest.darkbloodaoerefinementusesconfiguredcooldownandradius"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "refinementparitygametest.swordfinisherrefinementraisesexecutionthreshold"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "refinementparitygametest.craftingrepairreciperejectsrefinementitems"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "refinementparitygametest.grindstonedoesnotrepairrefinementitems"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "refinementparitygametest.refinementenchantingcontractlimitsanvilbookstounbreaking"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "refinementparitygametest.anvilrepairpathsremainforgespecific"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "refinementparitygametest.hunterweapontooltipcolorsfactionandlevelrequirementsindependently"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "refinementparitygametest.hunteraxeserverattackenforcesfactionandlevelboundaries"
+      }
+    ]
+  },
+  {
+    "id": "balance-parity",
+    "sourceSet": "balanceParityGameTest",
+    "sourceRoot": "src/gametest/balance-parity",
+    "javaDir": "src/gametest/balance-parity/java",
+    "resourcesDir": "src/gametest/balance-parity/resources",
+    "modId": "vampirism_port_balance_parity_test",
+    "runConfig": "balanceParityGameTest",
+    "taskName": "runBalanceParityGameTest",
+    "runRootProperty": "gameTestRunRootBalanceParity",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "balanceparitygametest.selectedbalancedefaultsmatchpinnedforge"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "balanceparitygametest.registeredhunterspeedskillsapplyforgemodifiersandreset"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "balanceparitygametest.registeredvampireskillsapplyforgespeedandbloodexhaustion"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "balanceparitygametest.registeredvampireactionsuseforgecooldownconversionandhandler"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "balanceparitygametest.jumpboostusesconfiguredforgestrengthandpreservesforeignpotion"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "balanceparitygametest.swordfinisherusesforgebaseandrefinedboundaries"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "balanceparitygametest.filebackedcaptureandvampireplayersettingsreachproductionconsumers"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "balanceparitygametest.oilapplicabilitysettingscontrolproductionpredicates"
+      }
+    ]
+  },
+  {
+    "id": "balance-config",
+    "sourceSet": "balanceConfigGameTest",
+    "sourceRoot": "src/gametest/balance-config",
+    "javaDir": "src/gametest/balance-config/java",
+    "resourcesDir": "src/gametest/balance-config/resources",
+    "modId": "vampirism_port_balance_config_test",
+    "runConfig": "balanceConfigGameTest",
+    "taskName": "runBalanceConfigGameTest",
+    "runRootProperty": "gameTestRunRootBalanceConfig",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "balanceserverconfiggametest.perworldbalancepropertiespersistfallbackandreachproductionconsumers"
+      }
+    ]
+  },
+  {
+    "id": "api-parity",
+    "sourceSet": "apiParityGameTest",
+    "sourceRoot": "src/gametest/api-parity",
+    "javaDir": "src/gametest/api-parity/java",
+    "resourcesDir": "src/gametest/api-parity/resources",
+    "modId": "vampirism_port_api_parity_test",
+    "runConfig": "apiParityGameTest",
+    "taskName": "runApiParityGameTest",
+    "runRootProperty": "gameTestRunRootApiParity",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "apiparitygametest.registeredfactionsuseforgeclassinstancepredicate"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "apiparitygametest.grinderinteractionawardsstatandopensmenu"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "apiparitygametest.stakeinstantkillawardsstatonceandordinaryhitsdonot"
+      }
+    ]
+  },
+  {
+    "id": "audio-parity",
+    "sourceSet": "audioParityGameTest",
+    "sourceRoot": "src/gametest/audio-parity",
+    "javaDir": "src/gametest/audio-parity/java",
+    "resourcesDir": "src/gametest/audio-parity/resources",
+    "modId": "vampirism_port_audio_parity_test",
+    "runConfig": "audioParityGameTest",
+    "taskName": "runAudioParityGameTest",
+    "runRootProperty": "gameTestRunRootAudioParity",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "audioparitygametest.successfulstakekillusesforgefxeventandrejectedtargetdoesnot"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "audioparitygametest.freezedispatchesonceperselectedtargetincludingimmunetargets"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "audioparitygametest.grinderdispatchescustomsoundonlyaftersuccessfulbloodtransfer"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "audioparitygametest.vulnerableremainsusesvanillaentitysoundeventsfornonlethalandlethalhits"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "audioparitygametest.motherbossbarobserverreceivestargetedambientsoundpacket"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "audioparitygametest.motherfinalizationdispatchesremainsandmotherdeathonce"
+      }
+    ]
+  },
+  {
+    "id": "worldgen-parity",
+    "sourceSet": "worldgenParityGameTest",
+    "sourceRoot": "src/gametest/worldgen-parity",
+    "javaDir": "src/gametest/worldgen-parity/java",
+    "resourcesDir": "src/gametest/worldgen-parity/resources",
+    "modId": "vampirism_port_worldgen_parity_test",
+    "runConfig": "worldgenParityGameTest",
+    "taskName": "runWorldgenParityGameTest",
+    "runRootProperty": "gameTestRunRootWorldgenParity",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "worldgenparitygametest.vampirehutandcryptresolvefromliveregistries"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "worldgenparitygametest.vampiredungeonfeatureisregisteredinoverworldundergroundstage"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "worldgenparitygametest.vampiredungeonfeatureusesproductionplacementandrejectsunsupportedcavity"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "worldgenparitygametest.vampirehutforgebloodcontainersloadandpersisttemplatefluid"
+      }
+    ]
+  },
+  {
+    "id": "oil-block-hotfix",
+    "sourceSet": "oilBlockHotfixGameTest",
+    "sourceRoot": "src/gametest/oil-block-hotfix",
+    "javaDir": "src/gametest/oil-block-hotfix/java",
+    "resourcesDir": "src/gametest/oil-block-hotfix/resources",
+    "modId": "vampirism_port_oil_block_hotfix_test",
+    "runConfig": "oilBlockHotfixGameTest",
+    "runName": "RC1 Oil and Block Hotfix GameTests",
+    "taskName": "runOilBlockHotfixGameTest",
+    "runRootProperty": "gameTestRunRootOilBlockHotfix",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "oilblockhotfixgametest.registeredevasionoilavoidsonephysicalhitandconsumesoneuse"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "oilblockhotfixgametest.evasionchecksarmorslotsandstopsafterthefirstsuccessfulavoidance"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "oilblockhotfixgametest.evasionmissnonphysicaldamageandplainarmorcontrols"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "oilblockhotfixgametest.registeredslablootmatchessingleanddoublestatecounts"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "oilblockhotfixgametest.placedbrickdoubleslabbreaksintotwoitems"
+      }
+    ]
+  },
+  {
+    "id": "spawn-surface",
+    "sourceSet": "spawnSurfaceGameTest",
+    "sourceRoot": "src/gametest/spawn-surface",
+    "javaDir": "src/gametest/spawn-surface/java",
+    "resourcesDir": "src/gametest/spawn-surface/resources",
+    "modId": "vampirism_port_spawn_surface_test",
+    "runConfig": "spawnSurfaceGameTest",
+    "runName": "RC1 Spawn Surface GameTests",
+    "taskName": "runSpawnSurfaceGameTest",
+    "runRootProperty": "gameTestRunRootSpawnSurface",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "spawnsurfaceparitygametest.nospawnsurfacecancelsvanillahunterandvampire"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "spawnsurfaceparitygametest.vampirespawnsurfaceallowsonlyvampirecategory"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "spawnsurfaceparitygametest.ordinarysurfaceallowsvanillahunterandvampire"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "spawnsurfaceparitygametest.spawneggreasondoesnotbypassnospawnsurface"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "spawnsurfaceparitygametest.darkstoneblockanditemtagsmatchforgemembership"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "spawnsurfaceparitygametest.darkstonetooltipcollectionmatchesforgeconsumers"
+      }
+    ]
+  },
+  {
+    "id": "particle-parity",
+    "sourceSet": "particleParityGameTest",
+    "sourceRoot": "src/gametest/particle-parity",
+    "javaDir": "src/gametest/particle-parity/java",
+    "resourcesDir": "src/gametest/particle-parity/resources",
+    "modId": "vampirism_port_particle_parity_test",
+    "runConfig": "particleParityGameTest",
+    "runName": "RC1 Particle Parity GameTests",
+    "taskName": "runParticleParityGameTest",
+    "runRootProperty": "gameTestRunRootParticleParity",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "particleparitygametest.registeredtypeanddarkbloodexpirydispatchforgeparticleoptions"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "particleparitygametest.swordfinisherusesgenericredparticleonlyforaneligibletarget"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "particleparitygametest.totemclienttickrequeststhreefactionparticlesonforgeinterval"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "particleparitygametest.baronsunlightaistepusesgenericparticleandnightcontroldoesnot"
+      }
+    ]
+  },
+  {
+    "id": "tent-respawn",
+    "sourceSet": "tentRespawnGameTest",
+    "sourceRoot": "src/gametest/tent-respawn",
+    "javaDir": "src/gametest/tent-respawn/java",
+    "resourcesDir": "src/gametest/tent-respawn/resources",
+    "modId": "vampirism_port_tent_respawn_gametest",
+    "runConfig": "tentRespawnGameTest",
+    "taskName": "runTentRespawnGameTest",
+    "runRootProperty": "gameTestRunRootTentRespawn",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "tentrespawngametest.tentrespawnusesstoredspawnandforgeorientedexit"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "tentrespawngametest.tentrespawnrejectsincompletetentsandblockedexits"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "tentrespawngametest.registeredbedandcoffinrespawncontrolsremainresolvable"
+      }
+    ]
+  }
+]

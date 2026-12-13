@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": {
+      "tag": "c:gems/diamond"
+    },
+    "X": {
+      "tag": "c:ingots/iron"
+    },
+    "Y": {
+      "tag": "minecraft:planks"
+    },
+    "Z": {
+      "item": "minecraft:hopper"
+    }
+  },
+  "pattern": [
+    " Z ",
+    "YDY",
+    "YXY"
+  ],
+  "result": {
+    "item": "vampirism:blood_grinder"
+  },
+  "show_notification": true
+}

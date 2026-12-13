@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "vampirism:item/armor_of_swiftness_chest_normal",
+    "layer1": "vampirism:item/armor_of_swiftness_chest_normal_overlay"
+  }
+}

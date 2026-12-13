@@ -1,0 +1,20 @@
+{
+  "type": "vampirism:repair_iitemwithtier",
+  "category": "equipment",
+  "key": {
+    "X": {
+      "item": "vampirism:blood_infused_iron_ingot"
+    },
+    "Y": {
+      "item": "vampirism:heart_seeker_normal"
+    }
+  },
+  "pattern": [
+    " X ",
+    "XYX"
+  ],
+  "result": {
+    "item": "vampirism:heart_seeker_normal"
+  },
+  "show_notification": true
+}

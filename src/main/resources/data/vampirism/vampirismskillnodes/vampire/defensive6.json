@@ -1,0 +1,7 @@
+{
+  "parent": "vampirism:vampire/defensive5",
+  "skills": [
+    "vampirism:neonatal_decrease",
+    "vampirism:dbno_duration"
+  ]
+}

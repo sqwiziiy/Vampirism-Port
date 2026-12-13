@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "X": {
+      "item": "minecraft:glass_bottle"
+    },
+    "Y": {
+      "tag": "minecraft:planks"
+    },
+    "Z": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "pattern": [
+    "XXX",
+    "Y Y",
+    "ZZZ"
+  ],
+  "result": {
+    "item": "vampirism:potion_table"
+  },
+  "show_notification": true
+}

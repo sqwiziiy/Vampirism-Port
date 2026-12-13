@@ -1,0 +1,6 @@
+{
+  "parent": "vampirism:hunter/weapon1",
+  "skills": [
+    "vampirism:double_crossbow"
+  ]
+}

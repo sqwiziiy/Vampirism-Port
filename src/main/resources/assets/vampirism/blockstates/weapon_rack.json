@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "vampirism:block/weapon_rack" },
+    "facing=east": { "model": "vampirism:block/weapon_rack", "y": 90 },
+    "facing=south": { "model": "vampirism:block/weapon_rack", "y": 180 },
+    "facing=west": { "model": "vampirism:block/weapon_rack", "y": 270 }
+  }
+}

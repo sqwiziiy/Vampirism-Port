@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "stage=0": {
+      "model": "vampirism:block/cursed_spruce_sapling"
+    },
+    "stage=1": {
+      "model": "vampirism:block/cursed_spruce_sapling"
+    }
+  }
+}

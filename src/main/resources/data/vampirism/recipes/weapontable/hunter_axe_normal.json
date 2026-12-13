@@ -1,0 +1,36 @@
+{
+  "type": "vampirism:shaped_crafting_weapontable",
+  "category": "equipment",
+  "key": {
+    "X": {
+      "tag": "c:ingots/iron"
+    },
+    "Y": {
+      "tag": "c:crops/garlic"
+    },
+    "Z": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "lava": 5,
+  "level": 1,
+  "pattern": [
+    "XXZY",
+    "XXZY",
+    "  ZY",
+    "  Z "
+  ],
+  "result": {
+    "item": "vampirism:hunter_axe_normal",
+    "nbt": {
+      "Enchantments": [
+        {
+          "id": "minecraft:knockback",
+          "lvl": 2
+        }
+      ]
+    }
+  },
+  "show_notification": true,
+  "skill": []
+}

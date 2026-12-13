@@ -1,0 +1,30 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "vampirism:config",
+      "option": "umbrella"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "tag": "minecraft:wool"
+    },
+    "A": {
+      "tag": "c:rods/wooden"
+    },
+    "B": {
+      "item": "vampirism:vampire_orchid"
+    }
+  },
+  "pattern": [
+    "###",
+    "BAB",
+    " A "
+  ],
+  "result": {
+    "item": "vampirism:umbrella"
+  },
+  "show_notification": true
+}

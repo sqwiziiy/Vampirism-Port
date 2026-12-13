@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "de.teamlapen.vampirism.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "client-vampirism-port-refmap.json",
+  "client": [
+    "client.CameraCoffinSleepMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

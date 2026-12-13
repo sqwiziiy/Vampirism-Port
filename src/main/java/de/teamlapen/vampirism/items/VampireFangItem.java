@@ -1,0 +1,46 @@
+package de.teamlapen.vampirism.items;
+
+import de.teamlapen.vampirism.config.VampirismConfig;
+import de.teamlapen.vampirism.core.ModEffects;
+import de.teamlapen.vampirism.effects.SanguinareEffect;
+import de.teamlapen.vampirism.util.Helper;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.NotNull;
+
+public class VampireFangItem extends Item {
+
+    public VampireFangItem() {
+        super(new Properties());
+    }
+
+    @Override
+    public @NotNull InteractionResultHolder<ItemStack> use(@NotNull Level world, @NotNull Player player,
+                                                           @NotNull InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (!world.isClientSide) {
+            if (VampirismConfig.SERVER.disableFangInfection.get()) {
+                player.displayClientMessage(Component.translatable("text.vampirism.deactivated_by_serveradmin"), true);
+            } else {
+                if (Helper.canBecomeVampire(player)) {
+                    SanguinareEffect.addRandom(player, true);
+                    player.addEffect(new MobEffectInstance(MobEffects.POISON, 60));
+                } else if (Helper.isVampire(player)) {
+                    player.displayClientMessage(Component.translatable("text.vampirism.already_vampire"), true);
+                } else {
+                    player.displayClientMessage(Component.translatable("text.vampirism.immune_to")
+                            .append(Component.translatable(ModEffects.SANGUINARE.get().getDescriptionId())), true);
+                }
+                stack.shrink(1);
+            }
+        }
+        return InteractionResultHolder.sidedSuccess(stack, world.isClientSide);
+    }
+}
