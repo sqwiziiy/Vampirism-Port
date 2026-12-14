@@ -6,17 +6,42 @@ on:
   pull_request:
     branches: [main]
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
   group: guide-integration-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  build:
+  guide-source-rebuild:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: sqwiziiy/Guide-API-VP-Fabric
+          ref: 8b3cbec6eb59258fdf5cb1ac15d89cbdfab1b778
+          path: _guide-source
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - name: Rebuild pinned Guide source independently
+        working-directory: _guide-source
+        run: |
+          ./gradlew --no-daemon --max-workers=1 clean test build verifyRemappedMetadata --console=plain
+          echo '33ac4cb7f9009056cf8986dd90ecda6c8b4d99eeae07fbd9469e2f6db043bc2b  build/libs/guide-api-vp-fabric-2.2.6-fabric.7.jar' | sha256sum --check
+
+  integration:
+    needs: guide-source-rebuild
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -26,19 +51,19 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
-      - name: Fetch the independently released Guide source at the reviewed commit
+      - name: Fetch immutable public Guide .7 release asset
         env:
-          GUIDE_COMMIT: 5d12f090703fe2c930a4ffa52a6cb2a24e0cd809
+          GUIDE_TAG: v2.2.6-fabric.7
+          GUIDE_SHA256: 33ac4cb7f9009056cf8986dd90ecda6c8b4d99eeae07fbd9469e2f6db043bc2b
+        shell: bash
         run: |
-          git clone --no-checkout --depth=1 --branch main https://github.com/sqwiziiy/Guide-API-VP-Fabric.git "$RUNNER_TEMP/guide-api-vp-fabric"
-          test "$(git -C "$RUNNER_TEMP/guide-api-vp-fabric" rev-parse HEAD)" = "$GUIDE_COMMIT"
-      - name: Build and verify Guide-API VP Fabric
-        working-directory: ${{ runner.temp }}/guide-api-vp-fabric
-        run: ./gradlew --no-daemon --max-workers=1 clean test build verifyRemappedMetadata --console=plain
-      - name: Require exact Guide .7 artifact
-        working-directory: ${{ runner.temp }}/guide-api-vp-fabric
-        run: echo '33ac4cb7f9009056cf8986dd90ecda6c8b4d99eeae07fbd9469e2f6db043bc2b  build/libs/guide-api-vp-fabric-2.2.6-fabric.7.jar' | sha256sum --check
-      - name: Build Vampirism Port with the optional consumer
+          set -euo pipefail
+          guide_jar="$RUNNER_TEMP/guide-api-vp-fabric-2.2.6-fabric.7.jar"
+          url="https://github.com/sqwiziiy/Guide-API-VP-Fabric/releases/download/$GUIDE_TAG/guide-api-vp-fabric-2.2.6-fabric.7.jar"
+          curl --fail --location --retry 3 --output "$guide_jar" "$url"
+          echo "$GUIDE_SHA256  $guide_jar" | sha256sum --check
+      - name: Build Main with the exact optional consumer artifact
         env:
-          GUIDE_JAR: ${{ runner.temp }}/guide-api-vp-fabric/build/libs/guide-api-vp-fabric-2.2.6-fabric.7.jar
-        run: ./gradlew --no-daemon --max-workers=1 clean test build verifyClientMixinArtifact buildGuidebookIntegrationCandidate -PguideApiJar="$GUIDE_JAR" -PguideApiJarSha256=33ac4cb7f9009056cf8986dd90ecda6c8b4d99eeae07fbd9469e2f6db043bc2b --console=plain
+          GUIDE_JAR: ${{ runner.temp }}/guide-api-vp-fabric-2.2.6-fabric.7.jar
+          GUIDE_SHA256: 33ac4cb7f9009056cf8986dd90ecda6c8b4d99eeae07fbd9469e2f6db043bc2b
+        run: ./gradlew --no-daemon --max-workers=1 clean test build verifyClientMixinArtifact buildGuidebookIntegrationCandidate -PguideApiJar="$GUIDE_JAR" -PguideApiJarSha256="$GUIDE_SHA256" --console=plain

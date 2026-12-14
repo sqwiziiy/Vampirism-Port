@@ -4,7 +4,7 @@ This distribution is an unofficial independent Fabric port. Copyright (c) 2026 M
 
 ## Vampirism Port combined code
 
-The proposed GPL-3.0-only designation applies to the combined Vampirism Port code only if the exact relationship with Night Config qualifies under LGPL-3.0 §4 and the corresponding-source/relink conditions are satisfied. The original Vampirism code notice remains at `CODE_LICENSE_vampirism-port` and is LGPL-3.0-only. The GPL-covered sit contribution retains its original GPL-3.0 notice. The radial-menu contribution retains BSD-3-Clause. These component notices are not replaced by a blanket claim over non-code assets.
+The proposed GPL-3.0-only designation applies to the combined Vampirism Port code only if the exact relationship with Night Config qualifies under LGPL-3.0 §4 and the corresponding-source/relink conditions are satisfied. The original Vampirism code notice is `CODE_LICENSE` (LGPL-3.0). The GPL-covered sit contribution retains its original GPL-3.0 notice in `LICENSE`; the radial-menu contribution retains BSD-3-Clause in `META-INF/licenses/Vampirism-radialmenu-BSD-3-Clause.txt`. These component notices are not replaced by a blanket claim over non-code assets.
 
 ## Bundled libraries
 
@@ -24,4 +24,8 @@ The descriptor's `license` array is a package-level index, not an SPDX license e
 
 ## Separate Guide-API VP Fabric component
 
-Guide-API VP Fabric remains MIT and is distributed as a separate JAR. Preserve its `LICENSE.md_guide-api-vp-fabric` and `NOTICE.md` files, including original copyright notices. Its MIT license is not folded into the Vampirism Port code license.
+Guide-API VP Fabric remains MIT and is distributed as a separate JAR. Preserve its separate `LICENSE.md`, `NOTICE.md`, `AUTHORS.md` and `CONTRIBUTIONS.md`, including original copyright notices. Its MIT license is not folded into the Vampirism Port code license.
+
+## Release metadata status
+
+The current build property says `mod_license=LGPL-3.0`, while the main descriptor lists component license identifiers including `GPL-3.0-only`. These fields are intentionally unchanged pending the owner-approved combined-work and public distribution route; neither field is treated here as a legal conclusion or a blanket license for every component.

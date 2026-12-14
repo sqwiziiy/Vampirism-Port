@@ -2,7 +2,7 @@
 
 **Unofficial Fabric port · Minecraft 1.20.1**
 
-A Fabric port of the Vampirism gameplay mod. The original Vampirism project and authors retain their respective credits and rights. This is an independent, unofficial project; it is not affiliated with or endorsed by the original authors or Mojang.
+A Fabric port of the Vampirism gameplay mod. Vampirism was originally created by TeamLapen; its authors and contributors retain their respective credits and rights. Mentality (sqwiziiy) is credited for the Fabric port contributions. This is an independent, unofficial project; it is not affiliated with or endorsed by TeamLapen or Mojang.
 
 ## Installation
 
@@ -20,7 +20,7 @@ The per-world server option `allowFactionResetWithoutDeath` defaults to `false` 
 
 ## Current validation limits
 
-This candidate has not completed connected-client checks for the Altar/Injection Chair confirmation screens, all death-message/game-mode permutations, or multiplayer restart/privacy scenarios. The inherited selected GameTest set retains three failures: two Iron Golem targeting cases and one converted-villager REST/sleep case. These are not represented as fixed.
+Some AI edge cases remain unresolved, including faction target acquisition and converted-villager daytime sleeping. The current local candidate has not been rechecked in a graphical client or multiplayer session; do not treat it as a complete Forge-parity release.
 
 ## Project status and support
 

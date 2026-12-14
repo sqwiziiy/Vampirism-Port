@@ -1,0 +1,42 @@
+--- a/toml/src/main/java/com/electronwill/nightconfig/toml/TomlWriter.java
+
++++ b/toml/src/main/java/com/electronwill/nightconfig/toml/TomlWriter.java
+
+@@ -14,6 +14,7 @@
+
+  */
+ public final class TomlWriter implements ConfigWriter {
+ 	// --- Writer's settings ---
++	private boolean omitIntermediateLevels = false;
+ 	private boolean lenientBareKeys = false;
+ 	private Predicate<UnmodifiableConfig> writeTableInlinePredicate = UnmodifiableConfig::isEmpty;
+ 	private Predicate<String> writeStringLiteralPredicate = c -> false;
+@@ -37,6 +38,14 @@
+
+ 
+ 	public void setLenientWithBareKeys(boolean lenientBareKeys) {
+ 		this.lenientBareKeys = lenientBareKeys;
++	}
++
++	public boolean isOmitIntermediateLevels() {
++		return omitIntermediateLevels;
++	}
++
++	public void setOmitIntermediateLevels(boolean omitIntermediateLevels) {
++		this.omitIntermediateLevels = omitIntermediateLevels;
+ 	}
+ 
+ 	public void setWriteTableInlinePredicate(Predicate<UnmodifiableConfig> writeTableInlinePredicate) {
+--- a/toml/src/main/java/com/electronwill/nightconfig/toml/TableWriter.java
+
++++ b/toml/src/main/java/com/electronwill/nightconfig/toml/TableWriter.java
+
+@@ -76,6 +76,7 @@
+
+ 			writer.writeNewline(output);
+ 		}
+ 
++		// Write a newline after the simple values, if any (and if there are values after this)
+ 		int nonSimpleValuesCount = tablesEntries.size() + tableArraysEntries.size();
+ 		int simpleValuesCount = config.size() - nonSimpleValuesCount;
+ 		if (simpleValuesCount > 0 && nonSimpleValuesCount > 0) {
