@@ -60,7 +60,7 @@ jobs:
       - name: Fetch exact published Guide dependency
         env:
           GUIDE_TAG: v2.2.6-fabric.7
-          GUIDE_SHA256: 33ac4cb7f9009056cf8986dd90ecda6c8b4d99eeae07fbd9469e2f6db043bc2b
+          GUIDE_SHA256: fff517342390d2f31b333b13502a90fc8b05141ad8e67df31e4462850c95aeef
         shell: bash
         run: |
           set -euo pipefail
@@ -71,28 +71,30 @@ jobs:
       - name: Build and verify exact Guide-integrated candidate
         env:
           GUIDE_JAR: ${{ runner.temp }}/guide-api-vp-fabric-2.2.6-fabric.7.jar
-          GUIDE_SHA256: 33ac4cb7f9009056cf8986dd90ecda6c8b4d99eeae07fbd9469e2f6db043bc2b
+          GUIDE_SHA256: fff517342390d2f31b333b13502a90fc8b05141ad8e67df31e4462850c95aeef
         run: ./gradlew --no-daemon --max-workers=1 clean test build verifyClientMixinArtifact buildGuidebookIntegrationCandidate -PguideApiJar="$GUIDE_JAR" -PguideApiJarSha256="$GUIDE_SHA256" --console=plain
       - name: Assemble only the main JAR, matching source and checksums
         env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
           EXPECTED_COMMIT: ${{ inputs.expected_commit }}
         shell: bash
         run: |
           set -euo pipefail
           stage="$RUNNER_TEMP/main-release"
           mkdir -p "$stage"
-          jar="build/libs/vampirism-port-1.10.15.jar"
+          version="${RELEASE_TAG#v}"
+          jar="build/libs/vampirism-port-${version}.jar"
+          asset="vampirism-port-${version}.jar"
           test -f "$jar"
-          cp "$jar" "$stage/vampirism-port-1.10.15.jar"
-          git archive --format=tar "$EXPECTED_COMMIT" | gzip -n > "$stage/vampirism-port-corresponding-source.tar.gz"
-          (cd "$stage" && sha256sum vampirism-port-1.10.15.jar vampirism-port-corresponding-source.tar.gz > SHA256SUMS)
+          cp "$jar" "$stage/$asset"
+          source="vampirism-port-${version}-corresponding-source.tar.gz"
+          python3 tools/package_corresponding_source.py --revision "$EXPECTED_COMMIT" --version "$version" --output "$stage/$source"
+          (cd "$stage" && sha256sum "$asset" "$source" > SHA256SUMS)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: main-release-assets
           path: |
-            ${{ runner.temp }}/main-release/vampirism-port-1.10.15.jar
-            ${{ runner.temp }}/main-release/vampirism-port-corresponding-source.tar.gz
-            ${{ runner.temp }}/main-release/SHA256SUMS
+            ${{ runner.temp }}/main-release/*
           if-no-files-found: error
           retention-days: 7
 
@@ -142,11 +144,16 @@ jobs:
             exit 1
           fi
           cat > "$RUNNER_TEMP/release-notes.md" <<'NOTES'
-          Unofficial Fabric port of Vampirism for Minecraft Java Edition 1.20.1.
-          This draft contains the exact Guide-integrated main JAR, corresponding source/relink materials, and checksums.
+          Vampirism Port 1.10.15-rc.3 is a beta for Minecraft 1.20.1 on Fabric.
+
+          Back up worlds before updating. Known limitations include Iron Golem faction-target acquisition and occasional converted-villager daytime sleep behavior. Multiplayer has not been exhaustively tested; complete Forge parity is not claimed.
+
+          Install Java 17, Fabric Loader 0.19.0 or later, Fabric API and TerraBlender. Cardinal Components API, Trinkets and Night Config are included in the main JAR. Guide-API VP Fabric 2.2.6-fabric.7 is optional and distributed separately.
           NOTES
           release_flags=(--draft --verify-tag)
           if [[ "$RELEASE_TAG" == *-rc.* ]]; then
             release_flags+=(--prerelease)
           fi
-          gh release create "$RELEASE_TAG" "$stage/vampirism-port-1.10.15.jar" "$stage/vampirism-port-corresponding-source.tar.gz" "$stage/SHA256SUMS" "${release_flags[@]}" --title "$RELEASE_TAG" --notes-file "$RUNNER_TEMP/release-notes.md"
+          asset="vampirism-port-${RELEASE_TAG#v}.jar"
+          test -f "$stage/$asset"
+          gh release create "$RELEASE_TAG" "$stage/$asset" "$stage/vampirism-port-${RELEASE_TAG#v}-corresponding-source.tar.gz" "$stage/SHA256SUMS" "${release_flags[@]}" --title "$RELEASE_TAG" --notes-file "$RUNNER_TEMP/release-notes.md"

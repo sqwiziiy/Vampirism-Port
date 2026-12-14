@@ -198,7 +198,6 @@ processResources {
             mod_version     : project.mod_version,
             mod_name        : project.mod_name,
             mod_description : project.mod_description,
-            mod_license     : project.mod_license,
             mod_authors     : project.mod_authors,
             minecraft_version: project.minecraft_version,
             loader_version  : project.loader_version,
@@ -323,7 +322,7 @@ def verifyGuideApiDependency = tasks.register('verifyGuideApiDependency') {
         }
         def approvedGuideApiArtifacts = [
                 'abbe4f03ef6221e553944f94939d2c897116cd394d20d64ed2a6b1a7978a0051': [version: '2.2.6-fabric.6', bytes: 231834L],
-                '33ac4cb7f9009056cf8986dd90ecda6c8b4d99eeae07fbd9469e2f6db043bc2b': [version: '2.2.6-fabric.7', bytes: 231878L]
+                'fff517342390d2f31b333b13502a90fc8b05141ad8e67df31e4462850c95aeef': [version: '2.2.6-fabric.7', bytes: 231796L]
         ]
         def approved = approvedGuideApiArtifacts[actual]
         if (approved == null) {

@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: sqwiziiy/Guide-API-VP-Fabric
-          ref: 8b3cbec6eb59258fdf5cb1ac15d89cbdfab1b778
+          ref: 3ed420fc900dabafe28a52e5df25fbb3888de2b8
           path: _guide-source
           persist-credentials: false
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
@@ -34,7 +34,7 @@ jobs:
         working-directory: _guide-source
         run: |
           ./gradlew --no-daemon --max-workers=1 clean test build verifyRemappedMetadata --console=plain
-          echo '33ac4cb7f9009056cf8986dd90ecda6c8b4d99eeae07fbd9469e2f6db043bc2b  build/libs/guide-api-vp-fabric-2.2.6-fabric.7.jar' | sha256sum --check
+          echo 'fff517342390d2f31b333b13502a90fc8b05141ad8e67df31e4462850c95aeef  build/libs/guide-api-vp-fabric-2.2.6-fabric.7.jar' | sha256sum --check
 
   integration:
     needs: guide-source-rebuild
@@ -54,7 +54,7 @@ jobs:
       - name: Fetch immutable public Guide .7 release asset
         env:
           GUIDE_TAG: v2.2.6-fabric.7
-          GUIDE_SHA256: 33ac4cb7f9009056cf8986dd90ecda6c8b4d99eeae07fbd9469e2f6db043bc2b
+          GUIDE_SHA256: fff517342390d2f31b333b13502a90fc8b05141ad8e67df31e4462850c95aeef
         shell: bash
         run: |
           set -euo pipefail
@@ -65,5 +65,5 @@ jobs:
       - name: Build Main with the exact optional consumer artifact
         env:
           GUIDE_JAR: ${{ runner.temp }}/guide-api-vp-fabric-2.2.6-fabric.7.jar
-          GUIDE_SHA256: 33ac4cb7f9009056cf8986dd90ecda6c8b4d99eeae07fbd9469e2f6db043bc2b
+          GUIDE_SHA256: fff517342390d2f31b333b13502a90fc8b05141ad8e67df31e4462850c95aeef
         run: ./gradlew --no-daemon --max-workers=1 clean test build verifyClientMixinArtifact buildGuidebookIntegrationCandidate -PguideApiJar="$GUIDE_JAR" -PguideApiJarSha256="$GUIDE_SHA256" --console=plain

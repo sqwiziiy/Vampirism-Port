@@ -1,14 +1,5 @@
-Vampirism Port component license index
+Vampirism Port license index
 
-This file is an index only. It does not replace any component license, copyright notice, source offer, or asset-specific grant. The Fabric metadata `license` array names the preferred licenses that cover material in the package; it is not an SPDX expression or a claim that every term applies to every file.
+The combined Vampirism Port code is distributed under GPL-3.0-only. Night Config core and TOML 3.6.7 remain under LGPL-3.0. Under the applicable LGPL-3.0 §4(d)(0) route, matching release materials provide the Minimal Corresponding Source and Corresponding Application Code on terms permitting modification of the library, recombination/relinking with a modified linked version, and debugging those modifications. See `NOTICE.md`, `SOURCE-AND-RELINK.md`, and the complete license texts `LICENSE` and `CODE_LICENSE`.
 
-- Combined Vampirism Port code: GPL-3.0-only is proposed only subject to confirmation of LGPL-3.0 §4 for the exact Night Config integration and compliance with source/relink requirements. The original Vampirism code notice is `CODE_LICENSE` (LGPL-3.0). The separate sit contribution retains its GPL-3.0 notice. This proposal is not a legal conclusion or a package-wide license grant.
-- Radial menu contribution: BSD-3-Clause; see `META-INF/licenses/Vampirism-radialmenu-BSD-3-Clause.txt`.
-- Cardinal Components API 5.2.2 and Trinkets 3.7.1 nested libraries: MIT; preserve their per-module embedded license files.
-- Night Config core and TOML 3.6.7: LGPL-3.0; include `META-INF/licenses/Night-Config-LGPL-3.0.txt` and exact corresponding source/relink materials.
-- Six shipped procedural sounds: CC0 1.0 dedication to the extent of the owner's rights; see the packaged dedication. Two prior teleport recordings are no longer shipped; their prior dedication is not revoked.
-- Five recorded replacement sounds: source-page CC0 terms and per-clip credit/transform records; see `assets/vampirism/sounds/port/SOURCE-ATTRIBUTION.txt`.
-- Seven retained legacy CC sounds: see the verbatim upstream notice and supplemental attribution file. The notice identifies generic “CC Attribution” for four recordings and CC0 for two grinder inputs; no historic CC Attribution version is asserted.
-- Guide textures: see `assets/vampirismguide/textures/LICENCE.txt` for the scoped grant.
-
-No reserved-sound license identifier is included in the metadata because the reviewed candidate contains no reserved OGG file. The reserved license notice itself remains packaged unchanged.
+This index does not replace any component license, copyright notice, asset-specific grant, corresponding-source material or relinking right. The descriptor's license array is a component index, not a single package-wide license expression.

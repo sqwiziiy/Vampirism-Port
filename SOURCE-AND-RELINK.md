@@ -1,22 +1,26 @@
 # Corresponding source and relinking
 
-The main release workflow creates the source archive from the same reviewed annotated Git tag as the binary. The archive is generated from the tracked tree with git archive; it includes the complete Vampirism Port source, tests, build files, Gradle wrapper, exact Night Config 3.6.7 source tree, original Maven artifacts/source JARs/POMs/checksums, the scoped source patch, and the relinking helper. The Guide-API VP Fabric source is delivered separately with its own JAR.
+Each release pairs its remapped JAR with a corresponding-source archive and `SHA256SUMS` generated from the same reviewed annotated tag. Use only files with matching release versions; do not combine files from different releases. The archive is the corresponding Main application source and includes the build files, Gradle wrapper, exact Night Config 3.6.7 source, checksum-verified Maven binaries/source JARs/POMs and upstream checksums, the source patch and relinking helper. These Maven artifacts are retrieved by fixed coordinates and checked against the committed SHA-256 manifest during release packaging. Guide-API VP Fabric is separate and has its own source archive.
 
-For a matching local release candidate, verify the release SHA256SUMS before use. Do not pair a source archive from another tag with a binary. The tag is required to match the version in gradle.properties; the workflow checks the annotated tag and reviewed commit before packaging.
+For Vampirism Port `1.10.15-rc.3`, the release assets are `vampirism-port-1.10.15-rc.3.jar`, `vampirism-port-1.10.15-rc.3-corresponding-source.tar.gz` and `SHA256SUMS` on tag `v1.10.15-rc.3`. The source archive is available at [the matching GitHub release asset](https://github.com/sqwiziiy/Vampirism-Port/releases/download/v1.10.15-rc.3/vampirism-port-1.10.15-rc.3-corresponding-source.tar.gz). Verify `SHA256SUMS` before use.
 
 ## Rebuild and relink Night Config
 
-From the main repository root, Java 17 and the checked-in wrapper build the exact nested modules used by the port:
+Use Java 17 and the checked-in wrapper from the corresponding source archive:
 
     cd third-party/night-config-3.6.7
-    env JAVA_HOME=/usr/lib/jvm/java-17-openjdk PATH=/usr/lib/jvm/java-17-openjdk/bin:$PATH ./gradlew --no-daemon --max-workers=1 clean :core:jar :toml:jar --console=plain
+    ./gradlew --no-daemon --max-workers=1 :core:jar :toml:jar --console=plain
     cd ../../
     python3 tools/relink_nested_libraries.py \
-      --input build/libs/vampirism-port-1.10.15.jar \
+      --input build/libs/vampirism-port-1.10.15-rc.3.jar \
       --core third-party/night-config-3.6.7/core/build/libs/nightconfig-core-3.6.7.jar \
       --toml third-party/night-config-3.6.7/toml/build/libs/nightconfig-toml-3.6.7.jar \
       --output build/libs/vampirism-port-relinked-local.jar
 
-The helper changes only META-INF/jars/core-3.6.7.jar and META-INF/jars/toml-3.6.7.jar in the output copy, retains nested Fabric metadata and verifies the other outer ZIP entry contents. The previously reviewed rebuild showed identical class entries inside the rebuilt nested JARs; only their manifests and Fabric metadata differed. It does not claim whole-JAR byte identity.
+The helper writes a separate output copy, replacing only the nested core and TOML JARs, retaining their Fabric metadata and verifying the non-target outer ZIP-entry contents. Rebuilt nested JAR manifests and Fabric metadata may differ, so whole-JAR byte identity is not promised.
 
-Preserve the complete license/notice files in the repository and embedded libraries. The release tag contains source and build materials; the draft attaches the matching source archive and checksums alongside the binary. The exact combined-work license metadata and any applicable LGPLv3 §4 distribution conditions remain an owner/legal decision. Technical source availability and relinking evidence are not legal clearance.
+The release source archive conveys the exact Main Corresponding Application Code and Night Config Minimal Corresponding Source required for the selected LGPL-3.0 §4(d)(0) route. The release license terms permit recipients to modify Night Config, recombine or relink the application with a modified linked version, and debug those modifications, subject to the complete GPL and LGPL conditions. Preserve all complete license and notice files.
+
+## Guide-API VP Fabric source
+
+Guide-API VP Fabric `2.2.6-fabric.7` is a separate optional library. Its matching source archive and `SHA256SUMS` are attached to tag `v2.2.6-fabric.7` in the [Guide GitHub release](https://github.com/sqwiziiy/Guide-API-VP-Fabric/releases/download/v2.2.6-fabric.7/guide-api-vp-fabric-2.2.6-fabric.7-source.tar.gz).

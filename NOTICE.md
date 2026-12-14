@@ -1,31 +1,24 @@
-# Notices and component license map
+# Notices and component licenses
 
-This distribution is an unofficial independent Fabric port. Copyright (c) 2026 Mentality (sqwiziiy) applies only to original port contributions. Preserve all upstream copyright notices and the complete license texts below.
+Vampirism Port is an unofficial Fabric port of Vampirism. Original Vampirism authors and contributors retain their respective credits and rights. Copyright (c) 2026 Mentality (sqwiziiy) applies only to original Fabric-port contributions.
 
-## Vampirism Port combined code
+## Code and bundled libraries
 
-The proposed GPL-3.0-only designation applies to the combined Vampirism Port code only if the exact relationship with Night Config qualifies under LGPL-3.0 §4 and the corresponding-source/relink conditions are satisfied. The original Vampirism code notice is `CODE_LICENSE` (LGPL-3.0). The GPL-covered sit contribution retains its original GPL-3.0 notice in `LICENSE`; the radial-menu contribution retains BSD-3-Clause in `META-INF/licenses/Vampirism-radialmenu-BSD-3-Clause.txt`. These component notices are not replaced by a blanket claim over non-code assets.
+The combined Vampirism Port code is distributed under GPL-3.0-only. Night Config core and TOML 3.6.7 remain LGPL-3.0 components. For the applicable LGPL-3.0 §4(d)(0) route, each combined-work release is accompanied by the Minimal Corresponding Source under LGPL-3.0 and the Corresponding Application Code in a form and under terms that permit recipients to modify Night Config, recombine or relink the application with a modified linked version, and debug those modifications, subject to the complete GPL and LGPL terms. The matching source archive contains the full Main application source, build inputs, exact Night Config source, patch/rebuild materials and relinking helper; see `SOURCE-AND-RELINK.md`.
 
-## Bundled libraries
+The complete GNU GPL text is in `LICENSE`; the original Vampirism code license is preserved in `CODE_LICENSE` and `src/guidebook/resources/META-INF/licenses/Vampirism-CODE-LICENSE-LGPL-3.0.txt`. The sit contribution retains its GPL notice at `src/guidebook/resources/META-INF/licenses/Vampirism-sit-GPL-3.0.txt`; the radial-menu contribution retains BSD-3-Clause at `src/guidebook/resources/META-INF/licenses/Vampirism-radialmenu-BSD-3-Clause.txt`.
 
-- Cardinal Components API 5.2.2 modules: MIT; preserve each embedded `LICENSE_cardinal_components_*` notice. Upstream: https://github.com/Ladysnake/Cardinal-Components-API/tree/5.2.2
-- Trinkets 3.7.1: MIT; preserve `LICENSE_trinkets`. Upstream: https://github.com/emilyploszaj/trinkets/tree/3.7.1
-- Night Config core and TOML 3.6.7: LGPL-3.0; this package must include the complete LGPL text at `META-INF/licenses/Night-Config-LGPL-3.0.txt` and corresponding source/relink materials. Exact artifacts: https://repo.maven.apache.org/maven2/com/electronwill/night-config/core/3.6.7/ and https://repo.maven.apache.org/maven2/com/electronwill/night-config/toml/3.6.7/
+Cardinal Components API and Trinkets are MIT-licensed bundled libraries; their notices are retained in the nested library JARs. The complete Night Config license is at `src/main/resources/META-INF/licenses/Night-Config-LGPL-3.0.txt`; the JAR also carries a prominent use/relink notice at `src/main/resources/META-INF/licenses/Night-Config-NOTICE.txt`. This notice describes the distribution route and does not replace the complete license texts or determine their legal applicability.
 
-## Non-code resources
+## Sounds and textures
 
-- Six shipped procedural sound files: CC0 1.0 dedication only to the extent of the owner's rights. Two teleport recordings listed by a prior candidate are no longer shipped; their prior dedication is not revoked. See `assets/vampirism/sounds/port/CC0-DEDICATION.txt`.
-- Five recorded replacement sound clips from four BigSoundBank recordings: CC0 as declared by the source pages. Preserve the clip/source/transform details in `assets/vampirism/sounds/port/SOURCE-ATTRIBUTION.txt`.
-- Seven retained legacy CC sound files: retain original `assets/vampirism/sounds/cc/LICENSE.txt` verbatim and the supplemental `assets/vampirism/sounds/cc/ATTRIBUTION.txt`. The upstream notice says “CC Attribution” for four sources and “CC0” for the grinder's two sources; the exact historic CC Attribution version is not stated in that notice.
-- Texture grant: preserve `assets/vampirismguide/textures/LICENCE.txt` verbatim. It governs only the described textures.
-- `assets/vampirism/sounds/reserved/LICENSE.txt` is preserved verbatim as a historical notice; no reserved sound bytes are present in the reviewed candidate.
+- Six currently shipped procedural sounds have a CC0 1.0 dedication limited to rights the port author holds; see `src/main/resources/assets/vampirism/sounds/port/CC0-DEDICATION.txt`.
+- Five source-derived sound files have source-specific credits and CC0 records in `src/main/resources/assets/vampirism/sounds/port/SOURCE-ATTRIBUTION.txt`.
+- Seven retained legacy sound files preserve the original notice at `src/main/resources/assets/vampirism/sounds/cc/LICENSE.txt` and credits at `src/main/resources/assets/vampirism/sounds/cc/ATTRIBUTION.txt`. The original notice uses “CC Attribution” for four sources without stating a historic version; no version is inferred here.
+- The scoped Vampire Guide texture grant is preserved at `src/guidebook/resources/assets/vampirismguide/textures/LICENCE.txt` and applies only to the textures it describes.
 
-The descriptor's `license` array is a package-level index, not an SPDX license expression. The two `LicenseRef-Vampirism-*` labels are local descriptive identifiers defined by these notices and the component files; they are not claims of registered SPDX identifiers.
+The historical reserved-sound notice remains at `src/main/resources/assets/vampirism/sounds/reserved/LICENSE.txt`; it does not add a license to other assets.
 
-## Separate Guide-API VP Fabric component
+## Separate Guide-API VP Fabric library
 
-Guide-API VP Fabric remains MIT and is distributed as a separate JAR. Preserve its separate `LICENSE.md`, `NOTICE.md`, `AUTHORS.md` and `CONTRIBUTIONS.md`, including original copyright notices. Its MIT license is not folded into the Vampirism Port code license.
-
-## Release metadata status
-
-The current build property says `mod_license=LGPL-3.0`, while the main descriptor lists component license identifiers including `GPL-3.0-only`. These fields are intentionally unchanged pending the owner-approved combined-work and public distribution route; neither field is treated here as a legal conclusion or a blanket license for every component.
+Guide-API VP Fabric is a separate optional JAR under the MIT license. Its complete license and project notices are maintained in that project's own `LICENSE.md`, `AUTHORS.md` and `NOTICE.md`.

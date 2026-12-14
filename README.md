@@ -1,31 +1,53 @@
+<div align="center">
+
+<img src="src/main/resources/assets/vampirism_port/icon.png" alt="Vampirism Port" width="96" />
+
 # Vampirism Port
 
-**Unofficial Fabric port · Minecraft 1.20.1**
+**Choose your path. Become a vampire or fight as a hunter.**
 
-A Fabric port of the Vampirism gameplay mod. Vampirism was originally created by TeamLapen; its authors and contributors retain their respective credits and rights. Mentality (sqwiziiy) is credited for the Fabric port contributions. This is an independent, unofficial project; it is not affiliated with or endorsed by TeamLapen or Mojang.
+![Minecraft](https://img.shields.io/badge/Minecraft-1.20.1-558B2F?style=flat-square)
+![Fabric](https://img.shields.io/badge/Loader-Fabric-DBB68B?style=flat-square)
+![Status](https://img.shields.io/badge/Release-Beta-CC7832?style=flat-square)
+[![GitHub](https://img.shields.io/badge/GitHub-Releases-24292F?style=flat-square&logo=github)](https://github.com/sqwiziiy/Vampirism-Port/releases)
+
+</div>
+
+An unofficial Fabric port of [Vampirism](https://github.com/TeamLapen/Vampirism) for Minecraft 1.20.1.
+
+## Features
+
+- Play as a vampire or vampire hunter, with distinct abilities and skill trees.
+- Follow faction progression and explore rituals, equipment and specialized crafting.
+- Recruit minions and take part in village faction conflicts.
+- Discover the Vampire Forest and other Vampirism content.
+- Add the optional English and Russian in-game guidebook with Guide-API VP Fabric.
 
 ## Installation
 
-Use Minecraft **1.20.1**, Java **17 or newer**, Fabric Loader **0.19.0 or newer**, and the required mods listed below. The exact versions used for the current candidate were Fabric Loader 0.19.5, Fabric API 0.91.0+1.20.1, Cardinal Components API 5.2.2, Trinkets 3.7.1, and TerraBlender 3.0.1.7. Newer compatible versions are not claimed as tested.
+1. Install Minecraft **1.20.1** with Java 17 and Fabric Loader 0.19.0 or later.
+2. Install [Fabric API](https://modrinth.com/mod/fabric-api) and [TerraBlender](https://modrinth.com/mod/terrablender).
+3. Download Vampirism Port from [GitHub Releases](https://github.com/sqwiziiy/Vampirism-Port/releases) and place the JAR in your `mods` folder.
 
-Required external mods: Fabric API and TerraBlender. The current Vampirism Port JAR nests Cardinal Components API 5.2.2 modules and Trinkets 3.7.1; do not install separate copies of those libraries. JEI, Jade, Fabric Permissions API, and Cloth Config are optional/recommended integrations where supported by their metadata.
+Cardinal Components API, Trinkets and Night Config are included in the mod JAR; do not install separate copies for this mod. The in-game guidebook is optional and requires the separate [Guide-API VP Fabric](https://github.com/sqwiziiy/Guide-API-VP-Fabric/releases) JAR.
 
-Guide-API VP Fabric is a separate optional mod and JAR. The `.7` candidate is **2.2.6-fabric.7**; it is not bundled into this mod.
+## Configuration
 
-Public download and source links are pending repository cutover and owner approval. Do not treat this local preparation copy as a public release.
+Server settings are available in `serverconfig/vampirism-server.properties` within the world folder.
 
-## Server setting
+## Support
 
-The per-world server option `allowFactionResetWithoutDeath` defaults to `false` in `serverconfig/vampirism-server.properties`. Setting it to `true` lets eligible faction members leave the faction without the ritual death. Hardcore worlds remain nonlethal. The option is read as server configuration and requires a server restart after changing it.
+Report issues at the [issue tracker](https://github.com/sqwiziiy/Vampirism-Port/issues). Include your Minecraft and mod versions, steps to reproduce the issue, and relevant logs with personal information removed.
 
-## Current validation limits
+This is a beta release. Back up your worlds before updating.
 
-Some AI edge cases remain unresolved, including faction target acquisition and converted-villager daytime sleeping. The current local candidate has not been rechecked in a graphical client or multiplayer session; do not treat it as a complete Forge-parity release.
+## Credits
 
-## Project status and support
+- **Original Vampirism:** [TeamLapen](https://github.com/TeamLapen), maxanier, cheaterpaul and contributors.
+- **Fabric port:** [Mentality (sqwiziiy)](https://github.com/sqwiziiy).
 
-This source export is a review candidate. Public source, issue tracker and download links remain pending approval and repository cutover. When reporting a problem, include the game/mod versions, a concise reproduction and relevant redacted logs. Back up saves before testing; never attach player data, tokens, private profiles or unrelated logs.
+See [AUTHORS.md](AUTHORS.md) and [NOTICE.md](NOTICE.md) for additional credits and component notices.
 
-## Credits and licensing
+## License
 
-Original Vampirism authors and contributors retain their credits. Mentality (sqwiziiy) is credited only for the Fabric port contributions. The project includes components and resources under different terms; use the preserved per-component license and notice files rather than treating a package-level metadata list as one license for every file. Exact public distribution and source/relink conditions remain subject to the project’s release review.
+See [LICENSE](LICENSE), [LICENSE_vampirism-port](LICENSE_vampirism-port), [NOTICE.md](NOTICE.md) and [SOURCE-AND-RELINK.md](SOURCE-AND-RELINK.md) for license texts, third-party notices and corresponding source/relink materials.
