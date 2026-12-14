@@ -1,0 +1,110 @@
+name: Publish an existing Vampirism Port release to Modrinth
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing published annotated GitHub release tag
+        required: true
+        type: string
+      channel:
+        description: Modrinth channel; auto maps stable to release and prerelease to beta
+        required: true
+        type: choice
+        options: [auto, release, beta, alpha]
+      owner_approved:
+        description: Confirm this exact version was separately approved for Modrinth upload
+        required: true
+        default: false
+        type: boolean
+
+permissions: {}
+
+concurrency:
+  group: modrinth-publish-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: inputs.owner_approved == true && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: modrinth-publish-approval
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate the annotated tag and derive the production asset name
+        id: release
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^v[0-9A-Za-z._-]{1,100}$ ]]
+          test "$(git cat-file -t "refs/tags/$RELEASE_TAG")" = tag
+          commit="$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")"
+          git merge-base --is-ancestor "$commit" HEAD
+          version_property="$(python3 -c 'import json; print(json.load(open(".github/modrinth-release.json", encoding="utf-8"))["version_property"])')"
+          version="$(git show "$RELEASE_TAG:gradle.properties" | sed -n "s/^${version_property}=//p")"
+          [[ "$version" =~ ^[0-9A-Za-z._+-]{1,100}$ ]]
+          test "$RELEASE_TAG" = "v$version"
+          prefix="$(python3 -c 'import json; print(json.load(open(".github/modrinth-release.json", encoding="utf-8"))["archive_base_name"])')"
+          asset="${prefix}-${version}.jar"
+          printf 'version=%s\nasset=%s\ncommit=%s\n' "$version" "$asset" "$commit" >> "$GITHUB_OUTPUT"
+      - name: Read the existing published GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          RELEASE_DIR: ${{ runner.temp }}/modrinth-release
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -m 700 -p "$RELEASE_DIR"
+          gh release view "$RELEASE_TAG" --json tagName,isDraft,isPrerelease,body,url,assets > "$RELEASE_DIR/release.json"
+      - name: Download only the production JAR and release checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          ASSET: ${{ steps.release.outputs.asset }}
+          RELEASE_DIR: ${{ runner.temp }}/modrinth-release
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release download "$RELEASE_TAG" --pattern "$ASSET" --pattern SHA256SUMS --dir "$RELEASE_DIR"
+          test -f "$RELEASE_DIR/$ASSET"
+          test -f "$RELEASE_DIR/SHA256SUMS"
+      - name: Validate exact release package without contacting Modrinth
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          CHANNEL: ${{ inputs.channel }}
+          RELEASE_DIR: ${{ runner.temp }}/modrinth-release
+          ASSET: ${{ steps.release.outputs.asset }}
+        run: >-
+          python3 .github/scripts/publish_modrinth_version.py
+          --config .github/modrinth-release.json
+          --release-json "$RELEASE_DIR/release.json"
+          --tag "$RELEASE_TAG"
+          --channel "$CHANNEL"
+          --jar "$RELEASE_DIR/$ASSET"
+          --checksums "$RELEASE_DIR/SHA256SUMS"
+      - name: Publish after environment approval; never retry an ambiguous upload
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          CHANNEL: ${{ inputs.channel }}
+          RELEASE_DIR: ${{ runner.temp }}/modrinth-release
+          ASSET: ${{ steps.release.outputs.asset }}
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+        run: >-
+          python3 .github/scripts/publish_modrinth_version.py
+          --config .github/modrinth-release.json
+          --release-json "$RELEASE_DIR/release.json"
+          --tag "$RELEASE_TAG"
+          --channel "$CHANNEL"
+          --jar "$RELEASE_DIR/$ASSET"
+          --checksums "$RELEASE_DIR/SHA256SUMS"
+          --owner-approved --publish

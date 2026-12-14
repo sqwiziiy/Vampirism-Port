@@ -1,0 +1,15 @@
+{
+  "github_repository": "sqwiziiy/Vampirism-Port",
+  "project_id": "zzuNkG1Z",
+  "mod_id": "vampirism_port",
+  "version_property": "mod_version",
+  "archive_base_name": "vampirism-port",
+  "source_suffix": "-corresponding-source.tar.gz",
+  "dependencies": [
+    {"project_id": "P7dR8mSH", "dependency_type": "required"},
+    {"project_id": "kkmrDlKT", "dependency_type": "required"},
+    {"project_id": "dEn7TIxw", "dependency_type": "optional"}
+  ],
+  "allow_auto_channel": true,
+  "versions_that_must_already_exist": ["1.10.15-rc.3"]
+}

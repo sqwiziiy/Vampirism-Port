@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: sqwiziiy/Guide-API-VP-Fabric
-          ref: 3ed420fc900dabafe28a52e5df25fbb3888de2b8
+          ref: f48e1d5604959441d6b39863adc2443202cd0cfb
           path: _guide-source
           persist-credentials: false
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0

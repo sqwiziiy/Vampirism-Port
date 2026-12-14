@@ -10,6 +10,8 @@
 ![Fabric](https://img.shields.io/badge/Loader-Fabric-DBB68B?style=flat-square)
 ![Status](https://img.shields.io/badge/Release-Beta-CC7832?style=flat-square)
 [![GitHub](https://img.shields.io/badge/GitHub-Releases-24292F?style=flat-square&logo=github)](https://github.com/sqwiziiy/Vampirism-Port/releases)
+[![Modrinth](https://img.shields.io/badge/Modrinth-Project-1BD96A?style=flat-square&logo=modrinth)](https://modrinth.com/project/zzuNkG1Z)
+![In development since](https://img.shields.io/badge/In%20development%20since-April%202026-607D8B?style=flat-square)
 
 </div>
 
