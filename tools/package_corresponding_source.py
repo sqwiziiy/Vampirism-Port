@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import email.utils
 import gzip
 import hashlib
 import io
@@ -12,11 +13,104 @@ import shutil
 import subprocess
 import tarfile
 import tempfile
+import time
+import urllib.error
 import urllib.request
+from datetime import datetime, timezone
 
 
 MAVEN_BASE = "https://repo.maven.apache.org/maven2/com/electronwill/night-config"
 PREFIX = "vampirism-port-"
+RETRYABLE_HTTP_STATUSES = frozenset({429, 500, 502, 503, 504})
+MAX_FETCH_ATTEMPTS = 3
+MAX_TOTAL_RETRY_DELAY_SECONDS = 8.0
+
+
+class SourceFetchError(RuntimeError):
+    """A pinned corresponding-source dependency could not be fetched safely."""
+
+
+def module_for_artifact(filename: str) -> str:
+    if filename.startswith("core-"):
+        return "core"
+    if filename.startswith("toml-"):
+        return "toml"
+    raise ValueError(f"Unexpected Night Config artifact: {filename}")
+
+
+def _retry_after_seconds(value: str | None, now: datetime | None = None) -> float | None:
+    if not value:
+        return None
+    value = value.strip()
+    if value.isdecimal():
+        return float(value)
+    try:
+        retry_at = email.utils.parsedate_to_datetime(value)
+    except (TypeError, ValueError, OverflowError):
+        return None
+    if retry_at.tzinfo is None:
+        retry_at = retry_at.replace(tzinfo=timezone.utc)
+    current_time = now or datetime.now(timezone.utc)
+    return max(0.0, (retry_at - current_time).total_seconds())
+
+
+def urlopen_with_bounded_retry(request: urllib.request.Request):
+    """Retry only transient HTTP responses, with a small total wait budget."""
+    url = request.full_url
+    total_wait = 0.0
+    for attempt in range(1, MAX_FETCH_ATTEMPTS + 1):
+        try:
+            return urllib.request.urlopen(request, timeout=30)
+        except urllib.error.HTTPError as error:
+            if error.code not in RETRYABLE_HTTP_STATUSES:
+                error.close()
+                raise SourceFetchError(f"HTTP {error.code} from {url}; not retrying.") from error
+            if attempt == MAX_FETCH_ATTEMPTS:
+                error.close()
+                raise SourceFetchError(
+                    f"HTTP {error.code} from {url} after {attempt} attempts."
+                ) from error
+
+            headers = error.headers
+            retry_after = headers.get("Retry-After") if headers is not None else None
+            delay = _retry_after_seconds(retry_after)
+            if delay is None:
+                delay = min(float(2 ** (attempt - 1)), 4.0)
+            remaining_budget = MAX_TOTAL_RETRY_DELAY_SECONDS - total_wait
+            if delay > remaining_budget:
+                error.close()
+                raise SourceFetchError(
+                    f"HTTP {error.code} from {url}; Retry-After/backoff {delay:g}s "
+                    f"exceeds the remaining {remaining_budget:g}s retry budget."
+                ) from error
+            error.close()
+            time.sleep(delay)
+            total_wait += delay
+
+
+def copy_verified_dependencies_from_archive(
+    archive_path: pathlib.Path,
+    source_root_name: str,
+    provenance: pathlib.Path,
+    expected: dict[str, str],
+) -> None:
+    """Reuse only exact, hash-verified dependency files from a prior source package."""
+    with tarfile.open(archive_path, mode="r:gz") as cached_archive:
+        members = cached_archive.getmembers()
+        for filename, digest in expected.items():
+            member_name = f"{source_root_name}/third-party/night-config-provenance/{filename}"
+            matches = [member for member in members if member.name == member_name]
+            if len(matches) != 1 or not matches[0].isfile():
+                raise ValueError(f"Expected exactly one regular cached member: {member_name}")
+            stream = cached_archive.extractfile(matches[0])
+            if stream is None:
+                raise ValueError(f"Unable to read cached dependency: {member_name}")
+            with stream:
+                data = stream.read()
+            actual = hashlib.sha256(data).hexdigest()
+            if actual != digest:
+                raise ValueError(f"SHA-256 mismatch for cached {filename}: expected {digest}, got {actual}")
+            (provenance / filename).write_bytes(data)
 
 
 def sha256(path: pathlib.Path) -> str:
@@ -32,6 +126,8 @@ def main() -> None:
     parser.add_argument("--revision", required=True)
     parser.add_argument("--version", required=True)
     parser.add_argument("--output", required=True, type=pathlib.Path)
+    parser.add_argument("--dependency-archive", type=pathlib.Path,
+                        help="Reuse checksum-verified dependency bytes from a prior corresponding-source archive")
     args = parser.parse_args()
 
     output = args.output.resolve()
@@ -58,20 +154,25 @@ def main() -> None:
                 raise ValueError(f"Invalid SHA-256 entry: {raw}")
             if pathlib.PurePosixPath(relative).name != relative:
                 raise ValueError(f"Unexpected provenance path: {relative}")
+            module_for_artifact(relative)
             expected[relative] = digest
 
-        for filename, digest in expected.items():
-            module = "core" if filename.startswith("core-") else "toml" if filename.startswith("toml-") else None
-            if module is None:
-                raise ValueError(f"Unexpected Night Config artifact: {filename}")
-            url = f"{MAVEN_BASE}/{module}/3.6.7/{filename}"
-            destination = provenance / filename
-            request = urllib.request.Request(url, headers={"User-Agent": "vampirism-corresponding-source/1"})
-            with urllib.request.urlopen(request, timeout=30) as response, destination.open("wb") as target:
-                shutil.copyfileobj(response, target)
-            actual = sha256(destination)
-            if actual != digest:
-                raise ValueError(f"SHA-256 mismatch for {filename}: expected {digest}, got {actual}")
+        if args.dependency_archive:
+            copy_verified_dependencies_from_archive(
+                args.dependency_archive, source_root.name, provenance, expected
+            )
+            print(f"SOURCE_DEPENDENCY_CACHE_OK {args.dependency_archive}")
+        else:
+            for filename, digest in expected.items():
+                module = module_for_artifact(filename)
+                url = f"{MAVEN_BASE}/{module}/3.6.7/{filename}"
+                destination = provenance / filename
+                request = urllib.request.Request(url, headers={"User-Agent": "vampirism-corresponding-source/1"})
+                with urlopen_with_bounded_retry(request) as response, destination.open("wb") as target:
+                    shutil.copyfileobj(response, target)
+                actual = sha256(destination)
+                if actual != digest:
+                    raise ValueError(f"SHA-256 mismatch for {filename}: expected {digest}, got {actual}")
 
         for module in ("core", "toml"):
             artifact = provenance / f"{module}-3.6.7.jar"

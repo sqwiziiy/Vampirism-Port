@@ -30,11 +30,27 @@ jobs:
     timeout-minutes: 75
     permissions:
       contents: read
+      actions: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Test and preserve source packager from this workflow revision
+        env:
+          WORKFLOW_REF: ${{ github.ref }}
+          WORKFLOW_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$WORKFLOW_REF" = "refs/heads/main"
+          test "$(git rev-parse HEAD)" = "$WORKFLOW_SHA"
+          tooling="$RUNNER_TEMP/release-source-tooling"
+          mkdir -p "$tooling"
+          git show "$WORKFLOW_SHA:tools/package_corresponding_source.py" > "$tooling/package_corresponding_source.py"
+          git show "$WORKFLOW_SHA:tools/test_package_corresponding_source.py" > "$tooling/test_package_corresponding_source.py"
+          python3 "$tooling/test_package_corresponding_source.py" -v
+          sha256sum "$tooling/package_corresponding_source.py" "$tooling/test_package_corresponding_source.py" | tee "$RUNNER_TEMP/release-source-tooling.sha256"
       - name: Validate reviewed annotated tag before checking it out
         env:
           RELEASE_TAG: ${{ inputs.release_tag }}
@@ -76,6 +92,15 @@ jobs:
           GUIDE_JAR: ${{ runner.temp }}/guide-api-vp-fabric-2.2.6-fabric.7.jar
           GUIDE_SHA256: fff517342390d2f31b333b13502a90fc8b05141ad8e67df31e4462850c95aeef
         run: ./gradlew --no-daemon --max-workers=1 clean test build verifyClientMixinArtifact buildGuidebookIntegrationCandidate -PguideApiJar="$GUIDE_JAR" -PguideApiJarSha256="$GUIDE_SHA256" --console=plain
+      - name: Reuse the previously verified corresponding-source package when available
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        continue-on-error: true
+        with:
+          name: main-release-assets
+          run-id: 49598032547
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/release-source-cache
       - name: Assemble only the main JAR, matching source and checksums
         env:
           RELEASE_TAG: ${{ inputs.release_tag }}
@@ -91,7 +116,15 @@ jobs:
           test -f "$jar"
           cp "$jar" "$stage/$asset"
           source="vampirism-port-${version}-corresponding-source.tar.gz"
-          python3 tools/package_corresponding_source.py --revision "$EXPECTED_COMMIT" --version "$version" --output "$stage/$source"
+          packager="$RUNNER_TEMP/release-source-tooling/package_corresponding_source.py"
+          test -s "$packager"
+          cached_source="$RUNNER_TEMP/release-source-cache/$source"
+          if [[ -s "$cached_source" ]]; then
+            python3 "$packager" --revision "$EXPECTED_COMMIT" --version "$version" --dependency-archive "$cached_source" --output "$stage/$source"
+          else
+            echo "Verified source cache unavailable; using bounded HTTPS fetch retries."
+            python3 "$packager" --revision "$EXPECTED_COMMIT" --version "$version" --output "$stage/$source"
+          fi
           (cd "$stage" && sha256sum "$asset" "$source" > SHA256SUMS)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
