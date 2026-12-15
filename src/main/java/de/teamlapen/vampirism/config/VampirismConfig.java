@@ -42,10 +42,10 @@ public class VampirismConfig {
             + "# Disabling this also enables the explicit blood bottle recipe.\n"
             + "# Forge key: common-server.autoConvertGlassBottles; boolean; restart and recipe resource reload required.\n"
             + "autoConvertGlassBottles=true\n";
-    private static final List<String> DEFAULT_DBNO_IMMORTAL_DAMAGE_SOURCES = List.of(
+    static final List<String> DEFAULT_DBNO_IMMORTAL_DAMAGE_SOURCES = List.of(
             "player", "mob", "drown", "lightningBolt", "onFire", "cramming", "fall", "flyIntoWall",
-            "magic", "wither", "anvil", "falling_block", "dragon_breath", "sweetBerryBush", "trident",
-            "arrow", "fireworks", "fireBall", "witherSkull", "explosion", "explosion.player", "thrown",
+            "magic", "wither", "anvil", "fallingBlock", "dragonBreath", "sweetBerryBush", "trident",
+            "arrow", "fireworks", "fireball", "witherSkull", "explosion", "explosion.player", "thrown",
             "indirectMagic", "vampire_on_fire", "sting", "fallingStalactite", "stalagmite", "freeze");
     private static final String DEFAULT_SERVER_CONFIG = "# Vampirism server options. Edit while the server is stopped; changes load on next start.\n"
             + "# Vanilla server PvP must also be enabled for player-vs-player damage.\n"
@@ -508,6 +508,12 @@ public class VampirismConfig {
         public final ConfigValue<Boolean> vaDisguiseEnabled = new ConfigValue<>(true);
         public final ConfigValue<Integer> vaDisguiseCooldown = new ConfigValue<>(60);
         public final ConfigValue<Integer> vaDisguiseDuration = new ConfigValue<>(60);
+        public final ConfigValue<Boolean> vaDisguiseInfinite = new ConfigValue<>(false);
+        public final ConfigValue<Boolean> vaDisguiseMobsTreatAsHuman = new ConfigValue<>(true);
+        public final ConfigValue<Boolean> vaDisguiseSuppressMovementSpeed = new ConfigValue<>(true);
+        public final ConfigValue<Boolean> vaDisguiseSuppressAttackDamage = new ConfigValue<>(true);
+        public final ConfigValue<Boolean> vaDisguiseSuppressAttackSpeed = new ConfigValue<>(true);
+        public final ConfigValue<Boolean> vaDisguiseSuppressNaturalArmor = new ConfigValue<>(true);
         
         public final ConfigValue<Boolean> vaHissingEnabled = new ConfigValue<>(true);
         public final ConfigValue<Integer> vaHissingCooldown = new ConfigValue<>(60);
@@ -711,6 +717,14 @@ public class VampirismConfig {
     }
 
     public static class Server {
+        public enum FactionDisplayMode {
+            /** Preserve the existing legacy boolean and display behavior. */
+            LEGACY,
+            ALWAYS,
+            NEVER,
+            HIDE_WHEN_DISGUISED
+        }
+
         public enum IMobOptions {
             ALWAYS_IMOB,
             NEVER_IMOB,
@@ -742,6 +756,12 @@ public class VampirismConfig {
         public final ConfigValue<List<String>> immortalFromDamageSources = new ConfigValue<>(DEFAULT_DBNO_IMMORTAL_DAMAGE_SOURCES);
         public final ConfigValue<Boolean> factionColorInChat = new ConfigValue<>(true);
         public final ConfigValue<Boolean> lordPrefixInChat = new ConfigValue<>(true);
+        public final ConfigValue<FactionDisplayMode> chatFactionColorMode = new ConfigValue<>(FactionDisplayMode.LEGACY);
+        public final ConfigValue<FactionDisplayMode> chatFactionPrefixMode = new ConfigValue<>(FactionDisplayMode.NEVER);
+        public final ConfigValue<FactionDisplayMode> chatLordPrefixMode = new ConfigValue<>(FactionDisplayMode.LEGACY);
+        public final ConfigValue<FactionDisplayMode> tabFactionColorMode = new ConfigValue<>(FactionDisplayMode.NEVER);
+        public final ConfigValue<FactionDisplayMode> tabFactionPrefixMode = new ConfigValue<>(FactionDisplayMode.NEVER);
+        public final ConfigValue<FactionDisplayMode> tabLordPrefixMode = new ConfigValue<>(FactionDisplayMode.NEVER);
         public final ConfigValue<Integer> sunscreenBeaconDistance = new ConfigValue<>(32);
 
         private void resetServerSettings() {

@@ -2,7 +2,7 @@ package de.teamlapen.vampirism.mixin;
 
 import de.teamlapen.vampirism.entity.ai.goals.NearestTargetGoalModifier;
 import de.teamlapen.vampirism.api.entity.factions.IFactionEntity;
-import de.teamlapen.vampirism.util.Helper;
+import de.teamlapen.vampirism.entity.player.PlayerStealthHelper;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
@@ -35,7 +35,7 @@ public abstract class NearestAttackableTargetGoalMixin implements NearestTargetG
             return;
         }
 
-        Predicate<LivingEntity> selector = entity -> !Helper.isVampire(entity);
+        Predicate<LivingEntity> selector = entity -> !PlayerStealthHelper.isProtectedFromVampirismMobTargeting(entity);
         Predicate<LivingEntity> existingSelector =
                 ((TargetingConditionsSelectorAccessor) (Object) targetConditions).vampirism$getSelector();
         if (existingSelector != null) {

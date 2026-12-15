@@ -17,7 +17,6 @@ public final class DBNOScreen extends Screen {
     private Button resurrectButton;
     private int ticksOpen;
     private boolean giveUpRequested;
-    private boolean resurrectionRequested;
 
     public DBNOScreen() {
         super(Component.translatable("gui.vampirism.dbno.title"));
@@ -29,6 +28,13 @@ public final class DBNOScreen extends Screen {
 
     private static void updateForPlayerState(Minecraft client) {
         if (client.player == null) {
+            if (client.screen instanceof DBNOScreen) {
+                client.setScreen(null);
+            }
+            return;
+        }
+        if (!client.player.isAlive()) {
+            VampirePlayer.getOpt(client.player).ifPresent(VampirePlayer::clearClientDbnoState);
             if (client.screen instanceof DBNOScreen) {
                 client.setScreen(null);
             }
@@ -48,7 +54,6 @@ public final class DBNOScreen extends Screen {
     protected void init() {
         ticksOpen = 0;
         giveUpRequested = false;
-        resurrectionRequested = false;
         giveUpButton = addRenderableWidget(Button.builder(
                         Component.translatable("gui.vampirism.dbno.die"), button -> {
                             if (!giveUpRequested) {
@@ -62,8 +67,9 @@ public final class DBNOScreen extends Screen {
         giveUpButton.active = false;
         resurrectButton = addRenderableWidget(Button.builder(
                         Component.translatable("gui.vampirism.dbno.resurrect"), button -> {
-                            if (!resurrectionRequested && getTimer() == 0) {
-                                resurrectionRequested = true;
+                            VampirePlayer vampire = getVampirePlayer();
+                            if (vampire != null && Minecraft.getInstance().getConnection() != null
+                                    && vampire.requestDbnoResurrection()) {
                                 button.active = false;
                                 sendRequest(ServerboundSimpleInputPacket.Type.RESURRECT);
                             }
@@ -81,7 +87,8 @@ public final class DBNOScreen extends Screen {
             giveUpButton.active = ticksOpen >= 20 && !giveUpRequested;
         }
         if (resurrectButton != null) {
-            resurrectButton.active = getTimer() == 0 && !resurrectionRequested;
+            VampirePlayer vampire = getVampirePlayer();
+            resurrectButton.active = vampire != null && vampire.canRequestDbnoResurrection();
         }
     }
 
@@ -116,9 +123,9 @@ public final class DBNOScreen extends Screen {
         return super.keyPressed(keyCode, scanCode, modifiers);
     }
 
-    private int getTimer() {
+    private VampirePlayer getVampirePlayer() {
         Player player = Minecraft.getInstance().player;
-        return player == null ? -1 : VampirePlayer.getOpt(player).map(VampirePlayer::getDbnoTimer).orElse(-1);
+        return player == null ? null : VampirePlayer.getOpt(player).orElse(null);
     }
 
     private java.util.Optional<Component> getDeathMessage() {

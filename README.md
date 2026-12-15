@@ -37,6 +37,57 @@ Cardinal Components API, Trinkets and Night Config are included in the mod JAR; 
 
 Server settings are available in `serverconfig/vampirism-server.properties` within the world folder.
 
+### Disguise presets
+
+To apply a preset, stop the server, back up the world’s `serverconfig/vampirism-server.properties`, replace only matching keys in that file, then restart. Keep unrelated settings and comments; do not add duplicate keys or replace the whole file.
+
+New server configs use the Immersive behavior defaults below. Existing explicit values are preserved: a saved `false` remains `false`. Older partial config files receive `true` only for these five keys when they are first added; a complete older config that already lists them as `false` stays in Classic behavior until you change those values. The five behavior keys are independent of the six optional chat/TAB display modes.
+
+**Classic** keeps the legacy faction disguise presentation and leaves the five port-specific disguise effects off. `chatFactionColorMode=LEGACY` follows `factionColorInChat`; `chatLordPrefixMode=LEGACY` follows both `factionColorInChat` and `lordPrefixInChat`.
+
+```properties
+balance.vaDisguiseMobsTreatAsHuman=false
+balance.vaDisguiseSuppressMovementSpeed=false
+balance.vaDisguiseSuppressAttackDamage=false
+balance.vaDisguiseSuppressAttackSpeed=false
+balance.vaDisguiseSuppressNaturalArmor=false
+chatFactionColorMode=LEGACY
+chatFactionPrefixMode=NEVER
+chatLordPrefixMode=LEGACY
+tabFactionColorMode=NEVER
+tabFactionPrefixMode=NEVER
+tabLordPrefixMode=NEVER
+```
+
+**Immersive** keeps the five behavior defaults enabled and hides faction decoration while a disguise is active. When not disguised, `HIDE_WHEN_DISGUISED` shows the player’s actual faction presentation, including the configured TAB color, faction prefix and lord title. Use `NEVER` for any individual decoration you do not want.
+
+```properties
+balance.vaDisguiseMobsTreatAsHuman=true
+balance.vaDisguiseSuppressMovementSpeed=true
+balance.vaDisguiseSuppressAttackDamage=true
+balance.vaDisguiseSuppressAttackSpeed=true
+balance.vaDisguiseSuppressNaturalArmor=true
+chatFactionColorMode=HIDE_WHEN_DISGUISED
+chatFactionPrefixMode=HIDE_WHEN_DISGUISED
+chatLordPrefixMode=HIDE_WHEN_DISGUISED
+tabFactionColorMode=HIDE_WHEN_DISGUISED
+tabFactionPrefixMode=HIDE_WHEN_DISGUISED
+tabLordPrefixMode=HIDE_WHEN_DISGUISED
+```
+
+To keep all six chat and TAB decorations hidden at all times, use this optional display block instead of either preset’s six display values:
+
+```properties
+chatFactionColorMode=NEVER
+chatFactionPrefixMode=NEVER
+chatLordPrefixMode=NEVER
+tabFactionColorMode=NEVER
+tabFactionPrefixMode=NEVER
+tabLordPrefixMode=NEVER
+```
+
+Disguise availability and timing are independent of these presets: `balance.vaDisguiseEnabled` defaults to `true`; `balance.vaDisguiseDuration` defaults to 60 seconds (inclusive 1–10,000); `balance.vaDisguiseInfinite` defaults to `false`; and `balance.vaDisguiseCooldown` defaults to 60 seconds (inclusive 0–10,000, where zero disables the cooldown). Set infinite mode separately if desired; it lasts until manually toggled off or another existing cancellation condition. The mob option affects Vampirism-owned zombie, skeleton and Creeper behavior. The suppression options affect Vampirism-owned passive bonuses only. Display settings affect presentation, not faction identity or permissions, and do not prevent a modified client from inspecting information it receives. These settings do not remove worn gear, foreign modifiers or active effects.
+
 ## Support
 
 Report issues at the [issue tracker](https://github.com/sqwiziiy/Vampirism-Port/issues). Include your Minecraft and mod versions, steps to reproduce the issue, and relevant logs with personal information removed.

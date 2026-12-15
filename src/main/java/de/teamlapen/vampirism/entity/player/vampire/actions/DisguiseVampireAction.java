@@ -21,8 +21,7 @@ public class DisguiseVampireAction extends DefaultVampireAction implements ILast
 
     protected void activate(@NotNull IVampirePlayer player) {
         VampirePlayer vampire = (VampirePlayer) player;
-        vampire.getSpecialAttributes().disguised = true;
-        vampire.getSpecialAttributes().disguisedAs = null;
+        vampire.setDisguiseActive(true);
     }
 
     @Override
@@ -31,8 +30,18 @@ public class DisguiseVampireAction extends DefaultVampireAction implements ILast
     }
 
     @Override
+    public boolean permitsZeroCooldown(IVampirePlayer player) {
+        return true;
+    }
+
+    @Override
     public int getDuration(IVampirePlayer player) {
         return VampirismConfig.BALANCE.vaDisguiseDuration.get() * 20;
+    }
+
+    @Override
+    public boolean hasInfiniteDuration(IVampirePlayer player) {
+        return VampirismConfig.BALANCE.vaDisguiseInfinite.get();
     }
 
     @Override
@@ -48,8 +57,7 @@ public class DisguiseVampireAction extends DefaultVampireAction implements ILast
     @Override
     public void onDeactivated(@NotNull IVampirePlayer player) {
         VampirePlayer vampire = (VampirePlayer) player;
-        vampire.getSpecialAttributes().disguised = false;
-        vampire.getSpecialAttributes().disguisedAs = null;
+        vampire.setDisguiseActive(false);
     }
 
     @Override

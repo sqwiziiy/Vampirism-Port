@@ -17,6 +17,7 @@ import org.jetbrains.annotations.Range;
 
 import java.util.*;
 import java.util.function.Supplier;
+import java.util.function.Predicate;
 
 /**
  * Default implementation of ISkill. Handles entity modifiers and actions
@@ -136,8 +137,25 @@ public abstract class DefaultSkill<T extends IFactionPlayer<T>> implements ISkil
 
             if (instance != null) {
                 AttributeModifier attributemodifier = entry.getValue().get();
-                instance.removeModifier(attributemodifier);
-                instance.addPermanentModifier(new AttributeModifier(attributemodifier.getId(), this.getRegistryName().toString(), attributemodifier.getAmount(), attributemodifier.getOperation()));
+                instance.removeModifier(attributemodifier.getId());
+                if (!de.teamlapen.vampirism.entity.player.vampire.VampirePlayer
+                        .isDisguisePassiveAttributeSuppressed(player, entry.getKey())) {
+                    instance.addPermanentModifier(new AttributeModifier(attributemodifier.getId(), this.getRegistryName().toString(), attributemodifier.getAmount(), attributemodifier.getOperation()));
+                }
+            }
+        }
+    }
+
+    /** Rebuilds only this skill's own modifiers using current values and disguise policy. */
+    public final void refreshAttributeModifiers(@NotNull Player player, Predicate<Attribute> suppressed) {
+        for (Map.Entry<Attribute, Supplier<AttributeModifier>> entry : attributeModifierMap.entrySet()) {
+            AttributeInstance instance = player.getAttribute(entry.getKey());
+            if (instance == null) continue;
+            AttributeModifier modifier = entry.getValue().get();
+            instance.removeModifier(modifier.getId());
+            if (!suppressed.test(entry.getKey())) {
+                instance.addPermanentModifier(new AttributeModifier(modifier.getId(), getRegistryName().toString(),
+                        modifier.getAmount(), modifier.getOperation()));
             }
         }
     }

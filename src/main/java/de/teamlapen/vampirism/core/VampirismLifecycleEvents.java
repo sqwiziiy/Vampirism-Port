@@ -38,6 +38,7 @@ import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.damagesource.DamageSource;
@@ -62,10 +63,13 @@ import net.minecraft.world.entity.npc.Villager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ThrowablePotionItem;
 import net.minecraft.world.level.entity.EntityTypeTest;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket;
 import net.minecraft.core.registries.BuiltInRegistries;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -74,6 +78,11 @@ import org.jetbrains.annotations.Nullable;
 import de.teamlapen.vampirism.core.VampirismComponentKeys;
 
 import java.util.UUID;
+import java.util.EnumSet;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 
 /**
  * Registers Fabric server-side lifecycle event callbacks for Vampirism player data.
@@ -95,6 +104,7 @@ public class VampirismLifecycleEvents {
             || Boolean.getBoolean("vampirism.playerdataHardeningDebug");
     private static final boolean OIL_EFFECT_DEBUG = Boolean.getBoolean("vampirism.oilEffectDebug");
     private static final int GOLEM_ALLY_CLEAR_INTERVAL = 10;
+    private static final Map<UUID, Component> LAST_TAB_PRESENTATION = new HashMap<>();
 
     public static void registerEarlyPlayerDamageAdmissionHook() {
         ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
@@ -119,7 +129,30 @@ public class VampirismLifecycleEvents {
         registerAppliedOilRuntimeEvents();
         registerVillageCombatDamageGuard();
         registerTickEvents();
+        registerFactionTabPresentation();
         registerEntityLevelEvents();
+    }
+
+    private static void registerFactionTabPresentation() {
+        ServerTickEvents.END_SERVER_TICK.register(VampirismLifecycleEvents::refreshFactionTabPresentation);
+    }
+
+    private static void refreshFactionTabPresentation(MinecraftServer server) {
+        java.util.Set<UUID> connected = new java.util.HashSet<>();
+        for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+            UUID uuid = player.getUUID();
+            connected.add(uuid);
+            // Read the real vanilla/integration display name through the mixin so
+            // scoreboard teams and any existing custom player-list name survive.
+            Component desired = player.getTabListDisplayName();
+            if (!LAST_TAB_PRESENTATION.containsKey(uuid)
+                    || !Objects.equals(desired, LAST_TAB_PRESENTATION.get(uuid))) {
+                LAST_TAB_PRESENTATION.put(uuid, desired);
+                server.getPlayerList().broadcastAll(new ClientboundPlayerInfoUpdatePacket(
+                        EnumSet.of(ClientboundPlayerInfoUpdatePacket.Action.UPDATE_DISPLAY_NAME), List.of(player)));
+            }
+        }
+        LAST_TAB_PRESENTATION.keySet().retainAll(connected);
     }
 
     private static void registerMinionRecallLocationEvents() {
@@ -276,8 +309,10 @@ public class VampirismLifecycleEvents {
         });
         UseEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> cannotInteract(player) ? InteractionResult.FAIL : InteractionResult.PASS);
         UseItemCallback.EVENT.register((player, world, hand) -> {
-            if (cannotInteract(player)) {
-                return InteractionResultHolder.fail(player.getItemInHand(hand));
+            ItemStack stack = player.getItemInHand(hand);
+            if (cannotInteract(player)
+                    && (stack.getItem() instanceof ThrowablePotionItem || stack.getItem() instanceof CrossbowItem)) {
+                return InteractionResultHolder.success(stack);
             }
             return InteractionResultHolder.pass(ItemStack.EMPTY);
         });
@@ -597,7 +632,8 @@ public class VampirismLifecycleEvents {
 
     private static final class AvoidVampiresGoal extends AvoidEntityGoal<Player> {
         private AvoidVampiresGoal(Creeper creeper) {
-            super(creeper, Player.class, 20.0F, 1.1D, 1.3D, Helper::isVampire);
+            super(creeper, Player.class, 20.0F, 1.1D, 1.3D,
+                    de.teamlapen.vampirism.entity.player.PlayerStealthHelper::isProtectedFromVampirismMobTargeting);
         }
     }
 

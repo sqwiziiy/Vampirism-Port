@@ -4,9 +4,12 @@ import de.teamlapen.vampirism.VampirismModFabric;
 import de.teamlapen.vampirism.api.entity.player.hunter.IHunterPlayer;
 import de.teamlapen.vampirism.api.entity.player.vampire.IVampirePlayer;
 import de.teamlapen.vampirism.core.VampirismComponentKeys;
+import de.teamlapen.vampirism.config.VampirismConfig;
+import de.teamlapen.vampirism.util.Helper;
 import de.teamlapen.vampirism.entity.player.hunter.HunterPlayer;
 import de.teamlapen.vampirism.entity.player.vampire.VampirePlayer;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.NotNull;
 
@@ -51,6 +54,19 @@ public final class PlayerStealthHelper {
 
     public static boolean hasDisguiseVisual(@NotNull Player player) {
         return isVampireDisguised(player) || isHunterDisguised(player);
+    }
+
+    /** True only where Vampirism's own undead target/avoid predicates should retain vampire immunity. */
+    public static boolean isProtectedFromVampirismMobTargeting(@NotNull LivingEntity entity) {
+        if (!Helper.isVampire(entity)) {
+            return false;
+        }
+        if (entity instanceof Player player
+                && VampirismConfig.BALANCE.vaDisguiseMobsTreatAsHuman.get()
+                && isVampireDisguised(player)) {
+            return false;
+        }
+        return true;
     }
 
     private static @NotNull ResourceLocation id(@NotNull String path) {

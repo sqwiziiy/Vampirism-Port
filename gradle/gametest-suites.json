@@ -1996,5 +1996,159 @@
         "name": "tentrespawngametest.registeredbedandcoffinrespawncontrolsremainresolvable"
       }
     ]
+  },
+  {
+    "id": "dbno-core",
+    "sourceSet": "dbnoCoreGameTest",
+    "sourceRoot": "src/gametest/dbno-core",
+    "javaDir": "src/gametest/dbno-core/java",
+    "resourcesDir": "src/gametest/dbno-core/resources",
+    "modId": "vampirism_port_dbno_core_test",
+    "runConfig": "dbnoCoreGameTest",
+    "taskName": "runDbnoCoreGameTest",
+    "runRootProperty": "gameTestRunRootDbnoCore",
+    "reportFileName": "gametest-report.xml",
+    "group": "separate",
+    "classpath": "productionMain",
+    "legacyTaskNames": [],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "dbnocoregametest.dbnodamagefixturediagnosticcapturesfirstmismatch"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "dbnoresurrectiongametest.serverboundresurrectappliesonceafteractualtimerexpiry"
+      }
+    ]
+  },
+  {
+    "id": "dbno-interactions",
+    "sourceSet": "dbnoInteractionsGameTest",
+    "sourceRoot": "src/gametest/dbno-interactions",
+    "javaDir": "src/gametest/dbno-interactions/java",
+    "resourcesDir": "src/gametest/dbno-interactions/resources",
+    "modId": "vampirism_port_dbno_interactions_test",
+    "runConfig": "dbnoInteractionsGameTest",
+    "taskName": "runDbnoInteractionsGameTest",
+    "runName": "DBNO Interaction Restrictions GameTests",
+    "runRootProperty": "gameTestRunRootDbnoInteractions",
+    "reportFileName": "gametest-report.xml",
+    "group": "separate",
+    "classpath": "productionMain",
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "dbnointeractiongametest.itemusestartandselectedrightclickfollowforgerules"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "dbnointeractiongametest.downedblockuseandbreakaredeniedbutalivecontrolswork"
+      }
+    ]
+  },
+  {
+    "id": "disguise-identity",
+    "sourceSet": "disguiseIdentityGameTest",
+    "sourceRoot": "src/gametest/disguise-identity",
+    "javaDir": "src/gametest/disguise-identity/java",
+    "resourcesDir": "src/gametest/disguise-identity/resources",
+    "modId": "vampirism_port_disguise_identity_test",
+    "runConfig": "disguiseIdentityGameTest",
+    "taskName": "runDisguiseIdentityGameTest",
+    "runName": "Disguise Identity GameTests",
+    "runRootProperty": "gameTestRunRootDisguiseIdentity",
+    "reportFileName": "gametest-report.xml",
+    "group": "selected",
+    "classpath": "productionMain",
+    "legacyTaskNames": [],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "disguiseidentitygametest.registereddisguisesupportsfiniteinfiniteandzerocooldown"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "disguiseidentitygametest.configureddisguisesuppressionpreservesforeignmodifiersandgear"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "disguiseidentitygametest.zombietargetgoaltreatsonlyconfigureddisguisedvampireashuman"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "disguiseidentitygametest.skeletontargetgoaltreatsonlyconfigureddisguisedvampireashuman"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "disguiseidentitygametest.creeperavoidancerespectsconfiguredvampiredisguise"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "disguiseidentitygametest.serverdisplaymodeskeepchatandtabindependent"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "disguiseidentitygametest.creeperavoidanceeligibilityusesregisteredgoalpredicate"
+      }
+    ]
+  },
+  {
+    "id": "water-mechanics",
+    "sourceSet": "waterMechanicsGameTest",
+    "sourceRoot": "src/gametest/water-mechanics",
+    "javaDir": "src/gametest/water-mechanics/java",
+    "resourcesDir": "src/gametest/water-mechanics/resources",
+    "modId": "vampirism_port_water_mechanics_test",
+    "runConfig": "waterMechanicsGameTest",
+    "taskName": "runWaterMechanicsGameTest",
+    "runName": "Water Mechanics GameTests",
+    "runRootProperty": "gameTestRunRootWaterMechanics",
+    "reportFileName": "gametest-report.xml",
+    "group": "separate",
+    "classpath": "productionMain",
+    "legacyTaskNames": [],
+    "expectedTestcases": [
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "watermechanicsgametest.flowingwateratfeetusesvampirelevelandrefreshesair"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "watermechanicsgametest.flowingwaterabovefeettriggersweakness"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "watermechanicsgametest.stillwaterdryandraincontrols"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "watermechanicsgametest.waterresistanceskillisrestoredandsuppressesweakness"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "watermechanicsgametest.creativehumanandforeignweaknesscontrols"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "watermechanicsgametest.registeredvampireminionandconvertedcreaturekeepforgewaterrules"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "watermechanicsgametest.dryvampireairrefreshandhumancontrol"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "watermechanicsgametest.waterresistanceskillpersistencedoesnotrequirewater"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "watermechanicsgametest.dryrainandhumancontrolsdonotdependonwaterfixture"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "watermechanicsgametest.expiredweaknessisreappliedbynextqualifyingwatertick"
+      }
+    ]
   }
 ]

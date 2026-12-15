@@ -28,6 +28,33 @@ class DbnoDamagePolicyTest {
     }
 
     @Test
+    void canonicalVanillaMessageIdsAreDownable() {
+        List<String> canonical = List.of("fallingBlock", "dragonBreath", "fireball");
+        assertFalse(DbnoDamagePolicy.canKillVampires(false, "fallingBlock", canonical, false, false));
+        assertFalse(DbnoDamagePolicy.canKillVampires(false, "dragonBreath", canonical, false, false));
+        assertFalse(DbnoDamagePolicy.canKillVampires(false, "fireball", canonical, false, false));
+    }
+
+    @Test
+    void legacyConfiguredSpellingsRemainDownableWithoutMigration() {
+        List<String> legacy = List.of("falling_block", "dragon_breath", "fireBall");
+        assertFalse(DbnoDamagePolicy.canKillVampires(false, "fallingBlock", legacy, false, false));
+        assertFalse(DbnoDamagePolicy.canKillVampires(false, "dragonBreath", legacy, false, false));
+        assertFalse(DbnoDamagePolicy.canKillVampires(false, "fireball", legacy, false, false));
+    }
+
+    @Test
+    void customExclusionsAndUnrelatedIdsRemainExact() {
+        List<String> exclusions = List.of("player", "modded:falling_block", "Fireball");
+        assertTrue(DbnoDamagePolicy.canKillVampires(false, "fallingBlock", exclusions, false, false));
+        assertTrue(DbnoDamagePolicy.canKillVampires(false, "dragonBreath", exclusions, false, false));
+        assertTrue(DbnoDamagePolicy.canKillVampires(false, "fireball", exclusions, false, false));
+        assertFalse(DbnoDamagePolicy.canKillVampires(false, "modded:falling_block", exclusions, false, false));
+        assertTrue(DbnoDamagePolicy.canKillVampires(false, "modded:fallingBlock", exclusions, false, false));
+        assertTrue(DbnoDamagePolicy.canKillVampires(false, "fireBall", exclusions, false, false));
+    }
+
+    @Test
     void directHunterOrStakeAttackerRemainsLethal() {
         assertTrue(DbnoDamagePolicy.canKillVampires(false, "player", DOWNABLE_SOURCES, true, false));
         assertTrue(DbnoDamagePolicy.canKillVampires(false, "mob", DOWNABLE_SOURCES, true, false));

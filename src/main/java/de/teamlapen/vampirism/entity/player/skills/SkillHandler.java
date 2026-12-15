@@ -320,6 +320,18 @@ public class SkillHandler<T extends IFactionPlayer<T>> implements ISkillHandler<
         return enabledSkills.contains(skill);
     }
 
+    public void refreshDisguisePassiveModifiers() {
+        if (player.isRemote()) return;
+        for (ISkill<T> skill : enabledSkills) {
+            if (skill instanceof de.teamlapen.vampirism.api.entity.player.skills.DefaultSkill<?> defaultSkill) {
+                defaultSkill.refreshAttributeModifiers(player.getRepresentingPlayer(), attribute ->
+                        de.teamlapen.vampirism.entity.player.vampire.VampirePlayer
+                                .isDisguisePassiveAttributeSuppressed(player.getRepresentingPlayer(), attribute));
+            }
+        }
+        rebuildActiveRefinements();
+    }
+
     @Override
     public void resetRefinements() {
         // Ensure any applied modifiers are removed before clearing items
@@ -506,7 +518,9 @@ public class SkillHandler<T extends IFactionPlayer<T>> implements ISkillHandler<
             activeRefinements.add(refinement);
 
             // Server-side attribute application
-            if (!player.isRemote() && refinement.getAttribute() != null) {
+            if (!player.isRemote() && refinement.getAttribute() != null
+                    && !de.teamlapen.vampirism.entity.player.vampire.VampirePlayer
+                    .isDisguisePassiveAttributeSuppressed(player.getRepresentingPlayer(), refinement.getAttribute())) {
                 AttributeInstance attributeInstance = player.getRepresentingPlayer().getAttribute(refinement.getAttribute());
                 if (attributeInstance != null) {
                     double value = refinement.getModifierValue();

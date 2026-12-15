@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "vampirism_port_dbno_core_test",
+  "version": "1.0.0",
+  "name": "Vampirism Port DBNO Core GameTests",
+  "environment": "server",
+  "entrypoints": {
+    "fabric-gametest": [
+      "de.teamlapen.vampirism.gametest.DbnoCoreGameTest",
+      "de.teamlapen.vampirism.network.DbnoResurrectionGameTest"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.15.6",
+    "vampirism_port": "*"
+  }
+}

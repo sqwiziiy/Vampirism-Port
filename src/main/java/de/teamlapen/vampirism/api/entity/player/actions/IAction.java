@@ -28,6 +28,11 @@ public interface IAction<T extends IFactionPlayer<T>> {
      */
     int getCooldown(T player);
 
+    /** Whether a configured zero cooldown is meaningful for this specific action. */
+    default boolean permitsZeroCooldown(T player) {
+        return false;
+    }
+
     /**
      * @return the faction, which players can use this action
      */

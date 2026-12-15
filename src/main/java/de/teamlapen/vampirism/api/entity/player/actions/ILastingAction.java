@@ -13,6 +13,11 @@ public interface ILastingAction<T extends IFactionPlayer<T>> extends IAction<T> 
      */
     int getDuration(T player);
 
+    /** True duration-free state; implementations must not encode this as a large timer. */
+    default boolean hasInfiniteDuration(T player) {
+        return false;
+    }
+
     /**
      * Called on the server after the action was activated on server side.
      * This means it is also called when the server reactivated the action, e.g. on world join

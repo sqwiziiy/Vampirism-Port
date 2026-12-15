@@ -75,10 +75,12 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.tags.DamageTypeTags;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -96,6 +98,7 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.AABB;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -193,6 +196,8 @@ public class VampirePlayer implements IVampirePlayer, AutoSyncedComponent, IPlay
     private boolean wasDBNO = false;
     private @Nullable Component dbnoMessage;
     private boolean forcingDbnoDeath;
+    private long dbnoOwnerSyncSequence;
+    private final DbnoResurrectionReadiness dbnoResurrectionReadiness = new DbnoResurrectionReadiness();
 
     // Bite/feed state (runtime, NOT persisted — cleared on endFeeding)
     private static final int FEED_TIMER = 20;
@@ -281,6 +286,26 @@ public class VampirePlayer implements IVampirePlayer, AutoSyncedComponent, IPlay
     }
     @Override public boolean isDisguised() { return specialAttributes.disguised; }
     @Override public boolean isRemote() { return player.level().isClientSide(); }
+
+    public void setDisguiseActive(boolean active) {
+        specialAttributes.disguised = active;
+        specialAttributes.disguisedAs = null;
+        if (!player.level().isClientSide()) {
+            skillHandler.refreshDisguisePassiveModifiers();
+            applyLevelModifiersA(getLevel());
+            updateNaturalArmor(getLevel());
+        }
+    }
+
+    public static boolean isDisguisePassiveAttributeSuppressed(Player player, Attribute attribute) {
+        IVampirePlayer vampire = VampirismComponentKeys.VAMPIRE_PLAYER.getNullable(player);
+        if (vampire == null || !vampire.isDisguised()) return false;
+        return attribute == Attributes.MOVEMENT_SPEED && VampirismConfig.BALANCE.vaDisguiseSuppressMovementSpeed.get()
+                || attribute == Attributes.ATTACK_DAMAGE && VampirismConfig.BALANCE.vaDisguiseSuppressAttackDamage.get()
+                || attribute == Attributes.ATTACK_SPEED && VampirismConfig.BALANCE.vaDisguiseSuppressAttackSpeed.get()
+                || (attribute == Attributes.ARMOR || attribute == Attributes.ARMOR_TOUGHNESS)
+                && VampirismConfig.BALANCE.vaDisguiseSuppressNaturalArmor.get();
+    }
 
     @Override
     public void onLevelChanged(int newLevel, int oldLevel) {
@@ -625,6 +650,28 @@ public class VampirePlayer implements IVampirePlayer, AutoSyncedComponent, IPlay
         return dbnoTimer;
     }
 
+    /** Client UI readiness comes only from a sequenced owner snapshot, never the predicted timer. */
+    public boolean isDbnoResurrectionReady() {
+        return isRemote() && dbnoResurrectionReadiness.isReady();
+    }
+
+    /** Whether the last authoritative owner snapshot permits one unsent revive request. */
+    public boolean canRequestDbnoResurrection() {
+        return isRemote() && dbnoResurrectionReadiness.canRequest();
+    }
+
+    /** Marks one user-initiated request after checking the last authoritative owner snapshot. */
+    public boolean requestDbnoResurrection() {
+        return isRemote() && dbnoResurrectionReadiness.tryMarkRequestPending();
+    }
+
+    /** Clears transient presentation state when the local player dies or disconnects. */
+    public void clearClientDbnoState() {
+        if (isRemote()) {
+            dbnoResurrectionReadiness.clearForDeath();
+        }
+    }
+
     public int getDbnoDuration() {
         AttributeInstance duration = player.getAttribute(ModAttributes.DBNO_DURATION);
         return duration == null ? 0 : (int) duration.getValue();
@@ -937,6 +984,24 @@ public class VampirePlayer implements IVampirePlayer, AutoSyncedComponent, IPlay
         
         Level world = player.level();
         int tick = player.tickCount;
+        if (player.isAlive()) {
+            player.setAirSupply(300);
+            if (tick % 16 == 4 && !specialAttributes.waterResistance
+                    && !player.getAbilities().instabuild && player.isInWater()) {
+                BlockPos feetPos = player.blockPosition();
+                BlockPos upperPos = feetPos.above();
+                FluidState feetFluid = world.getFluidState(feetPos);
+                FluidState upperFluid = world.getFluidState(upperPos);
+                boolean flowingWaterAtFeet = feetFluid.is(FluidTags.WATER)
+                        && feetFluid.getFlow(world, feetPos).lengthSqr() > 0.0D;
+                boolean flowingWaterAbove = upperFluid.is(FluidTags.WATER)
+                        && upperFluid.getFlow(world, upperPos).lengthSqr() > 0.0D;
+                if (flowingWaterAtFeet || flowingWaterAbove) {
+                    player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80,
+                            (int) (level / (float) getMaxLevel() * 3)));
+                }
+            }
+        }
         int oldTicksInSun = ticksInSun;
         if (tick % REFRESH_SUNDAMAGE_TICKS == 0) {
             isGettingSundamage(world, true);
@@ -1087,8 +1152,9 @@ public class VampirePlayer implements IVampirePlayer, AutoSyncedComponent, IPlay
         naturalArmor *= 1 - 0.75 * armorRegenerationModifier;
         double naturalToughness = (level / (double) REFERENCE.HIGHEST_VAMPIRE_LEVEL)
                 * naturalArmorToughnessIncrease;
-        double targetArmor = Math.max(0, naturalArmor - armorFromItems);
-        double targetToughness = Math.max(0, naturalToughness - toughnessFromItems);
+        boolean suppressNaturalArmor = isDisguisePassiveAttributeSuppressed(player, Attributes.ARMOR);
+        double targetArmor = suppressNaturalArmor ? 0 : Math.max(0, naturalArmor - armorFromItems);
+        double targetToughness = suppressNaturalArmor ? 0 : Math.max(0, naturalToughness - toughnessFromItems);
 
         setNaturalArmorModifier(armorAttribute, targetArmor, "Natural Vampire Armor");
         setNaturalArmorModifier(toughnessAttribute, targetToughness, "Natural Vampire Armor Toughness");
@@ -1256,6 +1322,7 @@ public class VampirePlayer implements IVampirePlayer, AutoSyncedComponent, IPlay
         CompoundTag data = new CompoundTag();
         if (player.getUUID().equals(recipient.getUUID())) {
             writeToNbt(data);
+            data.putLong("dbno_owner_sync_sequence", ++dbnoOwnerSyncSequence);
             PlayerComponentSyncPayload.write(buf, "owner", data);
         } else {
             writePublicSyncData(data);
@@ -1274,7 +1341,17 @@ public class VampirePlayer implements IVampirePlayer, AutoSyncedComponent, IPlay
     void applySyncPayload(@Nullable PlayerComponentSyncPayload.Decoded decoded) {
         if (decoded == null) return;
         switch (decoded.kind()) {
-            case "owner" -> readFromNbt(decoded.data());
+            case "owner" -> {
+                CompoundTag data = decoded.data();
+                long sequence = data.contains("dbno_owner_sync_sequence")
+                        ? data.getLong("dbno_owner_sync_sequence")
+                        : dbnoResurrectionReadiness.nextLegacySequence();
+                if (data.contains(KEY_DBNO)
+                        && dbnoResurrectionReadiness.applyOwnerSnapshot(
+                        sequence, data.getInt(KEY_DBNO) >= 0, data.getInt(KEY_DBNO), player.isAlive())) {
+                    readFromNbt(data);
+                }
+            }
             case "public" -> applyPublicSyncData(decoded.data());
             case "blood_view" -> bloodStats.loadUpdate(decoded.data());
             default -> { /* Unknown schema kind is ignored without mutating state. */ }
@@ -2015,7 +2092,7 @@ public class VampirePlayer implements IVampirePlayer, AutoSyncedComponent, IPlay
         if (attribute != null) {
             attribute.removeModifier(LEVEL_DAMAGE_UUID);
             int damage = level >= 7 ? (level >= 14 ? 2 : 1) : 0;
-            if (damage > 0) {
+            if (damage > 0 && !isDisguisePassiveAttributeSuppressed(player, Attributes.ATTACK_DAMAGE)) {
                 attribute.addPermanentModifier(
                     new AttributeModifier(LEVEL_DAMAGE_UUID, "Vampire Level Damage", damage, AttributeModifier.Operation.ADDITION)
                 );
@@ -2041,7 +2118,7 @@ public class VampirePlayer implements IVampirePlayer, AutoSyncedComponent, IPlay
             player,
             Attributes.MOVEMENT_SPEED,
             "Vampire",
-            level,
+            isDisguisePassiveAttributeSuppressed(player, Attributes.MOVEMENT_SPEED) ? 0 : level,
             getMaxLevel(),
             VampirismConfig.BALANCE.vpSpeedMaxMod.get() * armorPenalty,
             0.5,
@@ -2053,7 +2130,7 @@ public class VampirePlayer implements IVampirePlayer, AutoSyncedComponent, IPlay
             player,
             Attributes.ATTACK_SPEED,
             "Vampire",
-            level,
+            isDisguisePassiveAttributeSuppressed(player, Attributes.ATTACK_SPEED) ? 0 : level,
             getMaxLevel(),
             VampirismConfig.BALANCE.vpAttackSpeedMaxMod.get() * armorPenalty,
             0.5,

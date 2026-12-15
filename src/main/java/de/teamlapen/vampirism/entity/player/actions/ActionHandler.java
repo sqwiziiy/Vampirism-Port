@@ -34,6 +34,7 @@ import java.util.Optional;
 public class ActionHandler<T extends IFactionPlayer<T>> implements IActionHandler<T> {
     private static final Logger LOGGER = LogManager.getLogger(ActionHandler.class);
     private static final String KEY_SELECTED_ACTION = "selected_action";
+    private static final String KEY_UNBOUNDED_ACTIONS = "actions_unbounded";
     public static final String ACTION_DEBUG_PREFIX = "[VAMPIRISM ACTION DEBUG]";
     private static final boolean ACTION_DEBUG = Boolean.getBoolean("vampirism.actionDebug");
 
@@ -43,6 +44,7 @@ public class ActionHandler<T extends IFactionPlayer<T>> implements IActionHandle
     private final Map<ResourceLocation, Integer> activeTimers = new HashMap<>();
     private final Map<ResourceLocation, Integer> expectedCooldownTimes = new HashMap<>();
     private final Map<ResourceLocation, Integer> expectedDurations = new HashMap<>();
+    private final java.util.Set<ResourceLocation> unboundedActions = new java.util.HashSet<>();
     private @Nullable ResourceLocation selectedAction;
     private boolean dirty = false;
 
@@ -158,7 +160,10 @@ public class ActionHandler<T extends IFactionPlayer<T>> implements IActionHandle
         cooldownTimers.clear();
         expectedCooldownTimes.clear();
         expectedDurations.clear();
+        unboundedActions.clear();
         if (nbt.contains("actions_active")) loadTimerMapFromNBT(nbt.getCompound("actions_active"), activeTimers);
+        if (nbt.contains(KEY_UNBOUNDED_ACTIONS)) loadActionSetFromNBT(nbt.getCompound(KEY_UNBOUNDED_ACTIONS), unboundedActions);
+        unboundedActions.retainAll(activeTimers.keySet());
         if (nbt.contains("actions_cooldown")) loadTimerMapFromNBT(nbt.getCompound("actions_cooldown"), cooldownTimers);
         if (nbt.contains("actions_cooldown_expected")) loadTimerMapFromNBT(nbt.getCompound("actions_cooldown_expected"), expectedCooldownTimes);
         if (nbt.contains("actions_duration_expected")) loadTimerMapFromNBT(nbt.getCompound("actions_duration_expected"), expectedDurations);
@@ -177,6 +182,12 @@ public class ActionHandler<T extends IFactionPlayer<T>> implements IActionHandle
         String expectedDurationBefore = formatTimerMap(expectedDurations);
         String expectedCooldownBefore = formatTimerMap(expectedCooldownTimes);
         ResourceLocation selectedBefore = selectedAction;
+        if (nbt.contains(KEY_UNBOUNDED_ACTIONS)) {
+            unboundedActions.clear();
+            loadActionSetFromNBT(nbt.getCompound(KEY_UNBOUNDED_ACTIONS), unboundedActions);
+        } else {
+            unboundedActions.clear();
+        }
         if (ACTION_DEBUG) {
             LOGGER.info(
                     "{} side=CLIENT_SYNC event=read_start player={} keys={} actions_active={} actions_duration_expected={} actions_cooldown={} actions_cooldown_expected={} selected_before={} activeTimers_before={} expectedDurations_before={} cooldownTimers_before={} expectedCooldowns_before={}",
@@ -244,6 +255,7 @@ public class ActionHandler<T extends IFactionPlayer<T>> implements IActionHandle
             expectedDurations.clear();
             loadTimerMapFromNBT(nbt.getCompound("actions_duration_expected"), expectedDurations);
         }
+        unboundedActions.retainAll(activeTimers.keySet());
         if (nbt.contains(KEY_SELECTED_ACTION)) {
             ResourceLocation id = ResourceLocation.tryParse(nbt.getString(KEY_SELECTED_ACTION));
             selectedAction = id != null && RegUtil.getAction(id) != null ? id : null;
@@ -260,14 +272,26 @@ public class ActionHandler<T extends IFactionPlayer<T>> implements IActionHandle
     }
 
     public void reactivateActiveActions() {
-        for (ResourceLocation id : activeTimers.keySet()) {
+        boolean migrated = false;
+        for (ResourceLocation id : new ArrayList<>(activeTimers.keySet())) {
             IAction<?> action = RegUtil.getAction(id);
             if (action instanceof ILastingAction<?> lasting) {
                 @SuppressWarnings("unchecked")
                 ILastingAction<T> typed = (ILastingAction<T>) lasting;
+                if (typed.hasInfiniteDuration(player)) {
+                    migrated |= unboundedActions.add(id) || activeTimers.get(id) != 0 || expectedDurations.containsKey(id);
+                    activeTimers.put(id, 0);
+                    expectedDurations.remove(id);
+                } else if (unboundedActions.remove(id)) {
+                    int duration = Math.max(1, typed.getDuration(player));
+                    activeTimers.put(id, duration);
+                    expectedDurations.put(id, duration);
+                    migrated = true;
+                }
                 typed.onReActivated(player);
             }
         }
+        if (migrated) dirty = true;
     }
 
     @Override
@@ -287,6 +311,7 @@ public class ActionHandler<T extends IFactionPlayer<T>> implements IActionHandle
     @Override
     public void resetTimers() {
         deactivateAllActions();
+        unboundedActions.clear();
         cooldownTimers.clear();
         expectedCooldownTimes.clear();
         expectedDurations.clear();
@@ -310,6 +335,7 @@ public class ActionHandler<T extends IFactionPlayer<T>> implements IActionHandle
         nbt.put("actions_cooldown", writeTimersToNBT(cooldownTimers));
         nbt.put("actions_cooldown_expected", writeTimersToNBT(expectedCooldownTimes));
         nbt.put("actions_duration_expected", writeTimersToNBT(expectedDurations));
+        nbt.put(KEY_UNBOUNDED_ACTIONS, writeActionSetToNBT(unboundedActions));
         if (selectedAction != null) {
             nbt.putString(KEY_SELECTED_ACTION, selectedAction.toString());
         } else {
@@ -365,12 +391,19 @@ public class ActionHandler<T extends IFactionPlayer<T>> implements IActionHandle
             }
             boolean cooldownStartedImmediately = false;
             if (action.onActivated(player, context)) {
-                int cooldown = Math.max(1, action.getCooldown(player));
+                int cooldown = normalizedCooldown(action);
                 expectedCooldownTimes.put(id, cooldown);
                 if (action instanceof ILastingAction<T> lasting) {
-                    int duration = Math.max(1, lasting.getDuration(player));
-                    activeTimers.put(id, duration);
-                    expectedDurations.put(id, duration);
+                    if (lasting.hasInfiniteDuration(player)) {
+                        activeTimers.put(id, 0);
+                        unboundedActions.add(id);
+                        expectedDurations.remove(id);
+                    } else {
+                        int duration = Math.max(1, lasting.getDuration(player));
+                        activeTimers.put(id, duration);
+                        unboundedActions.remove(id);
+                        expectedDurations.put(id, duration);
+                    }
                 } else {
                     cooldownTimers.put(id, cooldown);
                     cooldownStartedImmediately = true;
@@ -415,18 +448,24 @@ public class ActionHandler<T extends IFactionPlayer<T>> implements IActionHandle
         }
         ResourceLocation id = RegUtil.id(action);
         if (!activeTimers.containsKey(id)) return;
-        int cooldown = expectedCooldownTimes.getOrDefault(id, Math.max(1, action.getCooldown(player)));
+        int cooldown = expectedCooldownTimes.getOrDefault(id, normalizedCooldown(action));
         int leftTime = activeTimers.getOrDefault(id, 0);
         int duration = Math.max(1, expectedDurations.getOrDefault(id, leftTime));
         if (!ignoreCooldown) {
             int appliedCooldown = fullCooldown ? cooldown
                     : cooldown - (int) (cooldown * (leftTime / (float) duration / 2F));
-            cooldownTimers.put(id, Math.max(1, appliedCooldown));
-            if (fullCooldown) {
-                expectedCooldownTimes.put(id, Math.max(1, cooldown));
+            if (appliedCooldown > 0) {
+                cooldownTimers.put(id, appliedCooldown);
+            } else {
+                cooldownTimers.remove(id);
+                expectedCooldownTimes.remove(id);
+            }
+            if (fullCooldown && cooldown > 0) {
+                expectedCooldownTimes.put(id, cooldown);
             }
         }
         activeTimers.remove(id);
+        unboundedActions.remove(id);
         expectedDurations.remove(id);
         action.onDeactivated(player);
         dirty = true;
@@ -472,8 +511,9 @@ public class ActionHandler<T extends IFactionPlayer<T>> implements IActionHandle
             ResourceLocation id = entry.getKey();
             int activeBefore = entry.getValue();
             int newTimer = entry.getValue() - 1;
+            boolean unbounded = unboundedActions.contains(id);
             boolean onUpdateResult = false;
-            if (newTimer == 0) {
+            if (!unbounded && newTimer == 0) {
                 toDeactivate.add(entry.getKey());
                 debugActionTick(id, activeBefore, newTimer, onUpdateResult, true, false, 0);
                 continue;
@@ -485,7 +525,8 @@ public class ActionHandler<T extends IFactionPlayer<T>> implements IActionHandle
                 onUpdateResult = typed.onUpdate(player);
                 if (onUpdateResult) {
                     entry.setValue(1);
-                } else {
+                    if (unbounded) toDeactivate.add(id);
+                } else if (!unbounded) {
                     entry.setValue(newTimer);
                 }
                 debugActionTick(id, activeBefore, entry.getValue(), onUpdateResult, false, false, 0);
@@ -497,8 +538,13 @@ public class ActionHandler<T extends IFactionPlayer<T>> implements IActionHandle
                 @SuppressWarnings("unchecked")
                 ILastingAction<T> typed = (ILastingAction<T>) lasting;
                 deactivateAction(typed, true);
-                int cooldown = Math.max(1, expectedCooldownTimes.getOrDefault(id, typed.getCooldown(player)));
-                cooldownTimers.put(id, cooldown);
+                int cooldown = expectedCooldownTimes.getOrDefault(id, normalizedCooldown(typed));
+                if (cooldown > 0) {
+                    cooldownTimers.put(id, cooldown);
+                } else {
+                    cooldownTimers.remove(id);
+                    expectedCooldownTimes.remove(id);
+                }
                 dirty = true;
                 debugActionTick(id, 0, 0, false, true, true, cooldown);
             } else {
@@ -540,6 +586,13 @@ public class ActionHandler<T extends IFactionPlayer<T>> implements IActionHandle
             if (duration != null) publicDurations.put(id, duration);
         }
         nbt.put("actions_duration_expected", writeTimersToNBT(publicDurations));
+        java.util.Set<ResourceLocation> publicUnbounded = new java.util.HashSet<>(unboundedActions);
+        publicUnbounded.retainAll(activeTimers.keySet());
+        // Keep the established observer projection byte/schema-minimal for ordinary actions.
+        // The extra marker is sent only while an actual public action needs unbounded presentation.
+        if (!publicUnbounded.isEmpty()) {
+            nbt.put(KEY_UNBOUNDED_ACTIONS, writeActionSetToNBT(publicUnbounded));
+        }
     }
 
     /** Applies a complete public active-action snapshot and drops observer-side private timers. */
@@ -547,6 +600,7 @@ public class ActionHandler<T extends IFactionPlayer<T>> implements IActionHandle
         CompoundTag publicUpdate = new CompoundTag();
         publicUpdate.put("actions_active", nbt.getCompound("actions_active"));
         publicUpdate.put("actions_duration_expected", nbt.getCompound("actions_duration_expected"));
+        publicUpdate.put(KEY_UNBOUNDED_ACTIONS, nbt.getCompound(KEY_UNBOUNDED_ACTIONS));
         publicUpdate.put("actions_cooldown", new CompoundTag());
         publicUpdate.put("actions_cooldown_expected", new CompoundTag());
         publicUpdate.putString(KEY_SELECTED_ACTION, "");
@@ -578,9 +632,10 @@ public class ActionHandler<T extends IFactionPlayer<T>> implements IActionHandle
             ResourceLocation id = entry.getKey();
             int activeBefore = entry.getValue();
             int newTimer = activeBefore - 1;
+            boolean unbounded = unboundedActions.contains(id);
             IAction<?> action = RegUtil.getAction(id);
             boolean onUpdateResult = false;
-            if (newTimer <= 0) {
+            if (!unbounded && newTimer <= 0) {
                 toDeactivate.add(id);
                 continue;
             }
@@ -588,7 +643,12 @@ public class ActionHandler<T extends IFactionPlayer<T>> implements IActionHandle
                 @SuppressWarnings("unchecked")
                 ILastingAction<T> typed = (ILastingAction<T>) lasting;
                 onUpdateResult = typed.onUpdate(player);
-                entry.setValue(onUpdateResult ? 1 : newTimer);
+                if (onUpdateResult) {
+                    entry.setValue(1);
+                    if (unbounded) toDeactivate.add(id);
+                } else if (!unbounded) {
+                    entry.setValue(newTimer);
+                }
             } else {
                 entry.setValue(newTimer);
             }
@@ -604,6 +664,7 @@ public class ActionHandler<T extends IFactionPlayer<T>> implements IActionHandle
             IAction<?> action = RegUtil.getAction(id);
             activeTimers.remove(id);
             expectedDurations.remove(id);
+            unboundedActions.remove(id);
             if (action instanceof ILastingAction<?> lasting) {
                 @SuppressWarnings("unchecked")
                 ILastingAction<T> typed = (ILastingAction<T>) lasting;
@@ -640,6 +701,26 @@ public class ActionHandler<T extends IFactionPlayer<T>> implements IActionHandle
                 map.put(id, nbt.getInt(key));
             }
         }
+    }
+
+    private void loadActionSetFromNBT(@NotNull CompoundTag nbt, @NotNull java.util.Set<ResourceLocation> set) {
+        for (String key : nbt.getAllKeys()) {
+            ResourceLocation id = ResourceLocation.tryParse(key);
+            if (id != null && nbt.getBoolean(key) && RegUtil.getAction(id) instanceof ILastingAction<?>) {
+                set.add(id);
+            }
+        }
+    }
+
+    private static CompoundTag writeActionSetToNBT(@NotNull java.util.Set<ResourceLocation> set) {
+        CompoundTag nbt = new CompoundTag();
+        for (ResourceLocation id : set) nbt.putBoolean(id.toString(), true);
+        return nbt;
+    }
+
+    private int normalizedCooldown(IAction<T> action) {
+        int cooldown = action.getCooldown(player);
+        return cooldown <= 0 && action.permitsZeroCooldown(player) ? 0 : Math.max(1, cooldown);
     }
 
     private @NotNull CompoundTag writeTimersToNBT(@NotNull Map<ResourceLocation, Integer> map) {

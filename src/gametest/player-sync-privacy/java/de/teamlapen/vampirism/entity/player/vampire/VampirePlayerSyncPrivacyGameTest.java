@@ -52,6 +52,7 @@ public final class VampirePlayerSyncPrivacyGameTest {
         helper.assertTrue(persistentBeforeSync.equals(persistentAfterSync),
                 "serializing owner/public snapshots must not mutate the persistent component NBT");
         helper.assertTrue("owner".equals(ownerCapture.payload().kind())
+                        && ownerCapture.payload().data().getLong("dbno_owner_sync_sequence") > 0
                         && ownerCapture.payload().data().getInt("bloodLevel") == 12
                         && ownerCapture.payload().data().getInt("maxBlood") == 31
                         && ownerCapture.payload().data().getInt("skill_points") == 73
@@ -63,6 +64,7 @@ public final class VampirePlayerSyncPrivacyGameTest {
         Set<String> publicKeys = Set.of("actions_active", "actions_duration_expected", "eye_type", "fang_type",
                 "glowing_eyes", "feed_victim", "dbno", "bat", "invisible", "disguised");
         helper.assertTrue("public".equals(observerCapture.payload().kind())
+                        && !observerCapture.payload().data().contains("dbno_owner_sync_sequence")
                         && observerCapture.payload().data().getAllKeys().equals(publicKeys)
                         && !observerCapture.payload().data().contains("bloodLevel")
                         && !observerCapture.payload().data().contains("maxBlood")
