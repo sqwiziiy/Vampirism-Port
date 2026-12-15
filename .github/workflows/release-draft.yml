@@ -144,6 +144,10 @@ jobs:
         run: |
           set -euo pipefail
           stage="$RUNNER_TEMP/main-release"
+          version="${RELEASE_TAG#v}"
+          notes_file="docs/releases/$version.md"
+          test -s "$notes_file"
+          grep -q '[^[:space:]]' "$notes_file"
           (cd "$stage" && sha256sum --check SHA256SUMS)
           existing="$(gh release list --limit 1000 --json tagName --jq '.[].tagName')"
           if grep -Fxq "$RELEASE_TAG" <<< "$existing"; then
