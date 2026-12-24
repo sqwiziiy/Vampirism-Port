@@ -21,6 +21,9 @@ import de.teamlapen.vampirism.items.RefinementItem;
 import de.teamlapen.vampirism.items.RefinementItemColor;
 import de.teamlapen.vampirism.items.VampirismVampireSwordItem;
 import de.teamlapen.vampirism.util.RegUtil;
+import dev.emi.trinkets.TrinketSlot;
+import dev.emi.trinkets.api.SlotReference;
+import dev.emi.trinkets.api.TrinketsApi;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import net.minecraft.gametest.framework.GameTest;
@@ -62,6 +65,41 @@ import java.util.stream.StreamSupport;
 /** Focused source-parity tests for registered Vampirism refinements and their real owners. */
 public final class RefinementParityGameTest {
     private static final ResourceLocation TEST_SET = new ResourceLocation("vampirism", "freeze_duration");
+
+    /** A test-only peer assigns all three shared slots to armor stands. No player slots are injected. */
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE, timeoutTicks = 100)
+    public void peerTrinketSlotsKeepTheirIconsAndSavedRings(GameTestHelper helper) {
+        var stand = EntityType.ARMOR_STAND.create(helper.getLevel());
+        var component = TrinketsApi.getTrinketComponent(stand).orElseThrow();
+        var inventory = component.getInventory();
+        for (String path : new String[]{"chest/necklace", "hand/ring", "legs/belt"}) {
+            String[] parts = path.split("/");
+            var slot = inventory.get(parts[0]).get(parts[1]);
+            var icon = new ResourceLocation("trinkets", "textures/gui/slots/" + parts[1] + ".png");
+            helper.assertTrue(icon.equals(slot.getSlotType().getIcon()), path + " should keep the native empty icon");
+        }
+        var rings = inventory.get("hand").get("ring");
+        helper.assertTrue(rings.getContainerSize() == 2, "RC.4 second ring must remain addressable");
+        var ref = new SlotReference(rings, 1);
+        helper.assertTrue(TrinketSlot.canInsert(new ItemStack(Items.STICK), ref, stand), "peer-tagged items still fit");
+        helper.assertTrue(!TrinketSlot.canInsert(new ItemStack(ModItems.RING), ref, stand),
+                "the port should not advertise faction refinements as shared equipment by default");
+        var legacy = createAccessory(helper, ModItems.RING, new ResourceLocation("vampirism", "armor1"));
+        legacy.setHoverName(Component.literal("legacy RC.4 ring"));
+        legacy.setDamageValue(37);
+        rings.setItem(0, new ItemStack(Items.STICK));
+        rings.setItem(1, legacy.copy());
+        CompoundTag stored = new CompoundTag();
+        component.writeToNbt(stored);
+        var restored = TrinketsApi.getTrinketComponent(EntityType.ARMOR_STAND.create(helper.getLevel())).orElseThrow();
+        restored.readFromNbt(stored);
+        var restoredRings = restored.getInventory().get("hand").get("ring");
+        helper.assertTrue(restoredRings.getItem(0).is(Items.STICK), "existing peer equipment must survive");
+        helper.assertTrue(ItemStack.matches(legacy, restoredRings.getItem(1)), "the existing second stack, damage and NBT must survive");
+        helper.assertTrue(TrinketsApi.getTrinket(ModItems.RING).canUnequip(restoredRings.getItem(1),
+                new SlotReference(restoredRings, 1), restored.getEntity()), "a legacy unbound ring must remain removable");
+        helper.succeed();
+    }
 
     @GameTest(template = FabricGameTest.EMPTY_STRUCTURE, timeoutTicks = 100)
     public void registeredAccessoriesHaveForgeDurability(GameTestHelper helper) {

@@ -45,10 +45,9 @@ import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
 /**
- * Phase 25K: Refinement items with full Trinkets API integration.
- *
- * These items extend TrinketItem and can be equipped in trinket slots (necklace, ring, belt).
- * They apply attribute modifiers from their refinement sets when equipped.
+ * Refines a faction slot via the skill handler, as in Forge 1.10.15.
+ * TrinketItem is retained for existing external equipment and packs that explicitly opt in;
+ * this mod does not assign items or icons to shared Trinkets inventory slots.
  */
 public class RefinementItem extends TrinketItem implements IRefinementItem, ModDisplayItemGenerator.CreativeTabItemProvider {
 
@@ -89,8 +88,6 @@ public class RefinementItem extends TrinketItem implements IRefinementItem, ModD
         IFactionPlayer<?> factionPlayer = FactionPlayerHandler.getCurrentFactionPlayer(player).orElse(null);
         IFaction<?> playerFaction = factionPlayer != null ? factionPlayer.getFaction() : null;
         itemDebug("amulet_start");
-        itemDebug("amulet_failed reason=duplicate_trinkets_slots");
-        itemDebug("amulet_player_json_restore expectedSlots=[]");
         itemDebug("amulet_use_start player={} faction={} hand={} item={} count={} side={}",
                 player.getName().getString(), factionId(playerFaction), handName(hand), itemId(held), held.getCount(), level.isClientSide() ? "client" : "server");
 
@@ -279,32 +276,6 @@ public class RefinementItem extends TrinketItem implements IRefinementItem, ModD
             return super.getName(stack);
         }
         return Component.translatable(this.getDescriptionId()).append(" ").append(set.getName()).withStyle(set.getRarity().color);
-    }
-    
-    /**
-     * Called when the trinket is equipped.
-     * Notifies the player's skill handler to recalculate refinement bonuses.
-     */
-    @Override
-    public void onEquip(ItemStack stack, SlotReference slot, LivingEntity entity) {
-        super.onEquip(stack, slot, entity);
-        
-        // The SkillHandler will detect the equipped refinement item
-        // and recalculate active refinement sets automatically
-        // through its existing refinement tracking system
-    }
-    
-    /**
-     * Called when the trinket is unequipped.
-     * Notifies the player's skill handler to recalculate refinement bonuses.
-     */
-    @Override
-    public void onUnequip(ItemStack stack, SlotReference slot, LivingEntity entity) {
-        super.onUnequip(stack, slot, entity);
-        
-        // The SkillHandler will detect the removed refinement item
-        // and recalculate active refinement sets automatically
-        // through its existing refinement tracking system
     }
     
     @Override

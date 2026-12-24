@@ -8,7 +8,8 @@
     "fabric-gametest": [
       "de.teamlapen.vampirism.entity.factions.FactionHandlerSyncPrivacyGameTest",
       "de.teamlapen.vampirism.entity.player.hunter.HunterPlayerSyncPrivacyGameTest",
-      "de.teamlapen.vampirism.entity.player.vampire.VampirePlayerSyncPrivacyGameTest"
+      "de.teamlapen.vampirism.entity.player.vampire.VampirePlayerSyncPrivacyGameTest",
+      "de.teamlapen.vampirism.entity.player.vampire.VampireCloakGameTest"
     ]
   },
   "depends": {

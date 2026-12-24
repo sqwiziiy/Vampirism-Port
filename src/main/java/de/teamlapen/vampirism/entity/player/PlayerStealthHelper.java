@@ -7,7 +7,7 @@ import de.teamlapen.vampirism.core.VampirismComponentKeys;
 import de.teamlapen.vampirism.config.VampirismConfig;
 import de.teamlapen.vampirism.util.Helper;
 import de.teamlapen.vampirism.entity.player.hunter.HunterPlayer;
-import de.teamlapen.vampirism.entity.player.vampire.VampirePlayer;
+import dev.onyxstudios.cca.api.v3.component.ComponentProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -25,13 +25,13 @@ public final class PlayerStealthHelper {
     }
 
     public static boolean isVampireInvisible(@NotNull Player player) {
+        // Entity.isInvisible() can be queried even during construction. CCA's getNullable()
+        // accepts a provider without this component, but not a null component container.
+        if (((ComponentProvider) player).getComponentContainer() == null) return false;
         IVampirePlayer vampire = VampirismComponentKeys.VAMPIRE_PLAYER.getNullable(player);
-        if (vampire == null) {
-            return false;
-        }
-        boolean actionActive = vampire.getActionHandler().isActionActive(VAMPIRE_INVISIBILITY_ID);
-        boolean specialInvisible = vampire instanceof VampirePlayer vampirePlayer && vampirePlayer.getSpecialAttributes().invisible;
-        return actionActive || specialInvisible;
+        // Owner and observer snapshots both include the active actions. The legacy visual
+        // boolean may be stale in old player data and must not grant invisibility on its own.
+        return vampire != null && vampire.getActionHandler().isActionActive(VAMPIRE_INVISIBILITY_ID);
     }
 
     public static boolean isVampireDisguised(@NotNull Player player) {

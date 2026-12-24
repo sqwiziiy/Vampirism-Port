@@ -25,7 +25,6 @@ public class InvisibilityVampireAction extends DefaultVampireAction implements I
     }
 
     protected void activate(@NotNull IVampirePlayer player) {
-        player.getRepresentingPlayer().setInvisible(true);
         if (player instanceof VampirePlayer vampire) {
             vampire.getSpecialAttributes().invisible = true;
         }
@@ -53,7 +52,6 @@ public class InvisibilityVampireAction extends DefaultVampireAction implements I
 
     @Override
     public void onDeactivated(@NotNull IVampirePlayer vampire) {
-        vampire.getRepresentingPlayer().setInvisible(false);
         ((VampirePlayer) vampire).getSpecialAttributes().invisible = false;
     }
 
@@ -64,12 +62,8 @@ public class InvisibilityVampireAction extends DefaultVampireAction implements I
 
     @Override
     public boolean onUpdate(@NotNull IVampirePlayer vampire) {
-        if (!vampire.getRepresentingPlayer().isInvisible()) {
-            vampire.getRepresentingPlayer().setInvisible(true);
-        }
-        if (vampire instanceof VampirePlayer vampirePlayer && !vampirePlayer.getSpecialAttributes().invisible) {
-            vampirePlayer.getSpecialAttributes().invisible = true;
-        }
+        // Never toggle the shared entity flag: vanilla effects and spectator mode own it.
+        // The active action is composed with that flag in EntityVampireInvisibilityMixin.
         return false;
     }
 

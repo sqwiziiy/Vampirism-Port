@@ -6,7 +6,8 @@
   "environment": "server",
   "entrypoints": {
     "fabric-gametest": [
-      "de.teamlapen.vampirism.world.gen.WorldgenParityGameTest"
+      "de.teamlapen.vampirism.world.gen.WorldgenParityGameTest",
+      "de.teamlapen.vampirism.world.gen.VillageTotemCollectorGameTest"
     ]
   },
   "depends": {

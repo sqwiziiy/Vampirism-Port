@@ -11,7 +11,6 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.PackType;
 import org.apache.logging.log4j.LogManager;
@@ -50,8 +49,7 @@ public class GeneralEventHandler {
             boolean adminLikePlayer = !server.isDedicatedServer() || player.hasPermissions(2);
             if (adminLikePlayer && !FabricLoader.getInstance().isModLoaded("guideapi_vp")
                     && VampirismConfig.consumeGuideApiNotice()) {
-                player.sendSystemMessage(Component.translatable("text.vampirism.guideapi_available.first"));
-                player.sendSystemMessage(Component.translatable("text.vampirism.guideapi_available.download"));
+                GuideApiNotice.messages().forEach(message -> player.sendSystemMessage(message));
             }
             
             // Send skill tree to joining player

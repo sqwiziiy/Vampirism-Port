@@ -1,0 +1,4 @@
+{
+  "entities": ["minecraft:armor_stand"],
+  "slots": ["hand/ring", "chest/necklace", "legs/belt"]
+}

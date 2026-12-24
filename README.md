@@ -31,7 +31,7 @@ An unofficial Fabric port of [Vampirism](https://github.com/TeamLapen/Vampirism)
 2. Install [Fabric API](https://modrinth.com/mod/fabric-api) and [TerraBlender](https://modrinth.com/mod/terrablender).
 3. Download Vampirism Port from [GitHub Releases](https://github.com/sqwiziiy/Vampirism-Port/releases) and place the JAR in your `mods` folder.
 
-Cardinal Components API, Trinkets and Night Config are included in the mod JAR; do not install separate copies for this mod. The in-game guidebook is optional and requires the separate [Guide-API VP Fabric](https://github.com/sqwiziiy/Guide-API-VP-Fabric/releases) JAR.
+Cardinal Components API, Trinkets and Night Config are included in the mod JAR; do not install separate copies for this mod. The in-game guidebook is optional and requires the separate Guide-API VP Fabric JAR ([Modrinth project](https://modrinth.com/mod/guide-api-vp-fabric), [GitHub fallback](https://github.com/sqwiziiy/Guide-API-VP-Fabric/releases/tag/v2.2.6-fabric.7)).
 
 ## Configuration
 

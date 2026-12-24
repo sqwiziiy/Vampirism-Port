@@ -1213,6 +1213,18 @@
       {
         "classname": "fabric-gametest-api-v1:empty",
         "name": "vampireplayersyncprivacygametest.vampireownerandobserversnapshotsseparateprivatestatefrompresentation"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "vampirecloakgametest.cloaksurviveseffectrefreshandpreservespotion"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "vampirecloakgametest.trackingsnapshotsandsavedtimersareauthoritative"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "vampirecloakgametest.cloakusesvanilladetectionrange"
       }
     ]
   },
@@ -1617,6 +1629,10 @@
     "expectedTestcases": [
       {
         "classname": "fabric-gametest-api-v1:empty",
+        "name": "refinementparitygametest.peertrinketslotskeeptheiriconsandsavedrings"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
         "name": "refinementparitygametest.registeredaccessorieshaveforgedurability"
       },
       {
@@ -1851,6 +1867,14 @@
       {
         "classname": "fabric-gametest-api-v1:empty",
         "name": "worldgenparitygametest.vampirehutforgebloodcontainersloadandpersisttemplatefluid"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "villagetotemcollectorgametest.sevensubmittedtotemsbecomeoneperstart"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "villagetotemcollectorgametest.generatedtotemisanindependentleaf"
       }
     ]
   },

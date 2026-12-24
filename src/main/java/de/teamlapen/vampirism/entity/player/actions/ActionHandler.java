@@ -198,7 +198,9 @@ public class ActionHandler<T extends IFactionPlayer<T>> implements IActionHandle
             );
         }
         if (nbt.contains("actions_active")) {
-            CompoundTag active = nbt.getCompound("actions_active");
+            // Reconciliation removes already-present keys below. Never mutate the caller's
+            // snapshot: reapplying a public sync must not toggle off an active action.
+            CompoundTag active = nbt.getCompound("actions_active").copy();
             List<ResourceLocation> toRemove = new ArrayList<>();
             for (Map.Entry<ResourceLocation, Integer> clientActive : activeTimers.entrySet()) {
                 String key = clientActive.getKey().toString();

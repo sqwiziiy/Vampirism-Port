@@ -7,7 +7,6 @@ import de.teamlapen.vampirism.client.renderer.BloodVisionRenderer;
 import de.teamlapen.vampirism.entity.player.PlayerStealthHelper;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.core.BlockPos;
@@ -15,28 +14,18 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.BlockState;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * Phase 21Y: Mixin to handle Vampirism invisibility rendering.
- * Phase 25R: Added failsafe to prevent canceling inventory/GUI renders.
  * Cancels rendering of the player model, armor and held-item layers when Vampirism invisibility is active.
  */
 @Environment(EnvType.CLIENT)
 @Mixin(LivingEntityRenderer.class)
 public class LivingEntityRendererMixin {
-    @Unique
-    private static final Logger LOGGER = LogManager.getLogger();
-    
-    @Unique
-    private boolean vampirism$wasInvisibleLastFrame = false;
-
     @Inject(
             method = "render(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
             at = @At("HEAD"),
@@ -63,27 +52,9 @@ public class LivingEntityRendererMixin {
             poseStack.scale(0.8F, 0.95F, 0.8F);
         }
         
-        // Phase 25R FAILSAFE: Never cancel inventory/GUI renders
-        // Check if this is the local player being rendered in inventory screen
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.player != null && player == mc.player && mc.screen != null) {
-            // Player is being rendered in a GUI (inventory, etc.) - NEVER cancel
-            return;
-        }
-        
-        boolean isInvisible = PlayerStealthHelper.isVampireInvisible(player);
-        
-        // Debug logging (only log state changes to avoid spam)
-        if (isInvisible != vampirism$wasInvisibleLastFrame) {
-            if (isInvisible) {
-                LOGGER.debug("Vampirism: Cancelling render for invisible player: {}", player.getName().getString());
-            } else {
-                LOGGER.debug("Vampirism: Player no longer invisible: {}", player.getName().getString());
-            }
-            vampirism$wasInvisibleLastFrame = isInvisible;
-        }
-        
-        if (isInvisible) {
+        // As with upstream RenderPlayerEvent.Pre, the active ability hides all layers.
+        // mc.screen != null is not a GUI-render test: the 3D world also renders behind chat.
+        if (PlayerStealthHelper.isVampireInvisible(player)) {
             ci.cancel();
         }
     }

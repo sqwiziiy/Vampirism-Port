@@ -1,3 +1,18 @@
+# Vampirism Port 1.10.15-rc.5
+
+Bug fixes for Minecraft 1.20.1 on Fabric.
+
+- Prevent duplicate generated village totems within a structure start, including the Lithostitched alternate jigsaw path; preserve existing worlds.
+- Correct vampire invisibility synchronization, rendering and entity visibility checks.
+- Remove legacy slot artwork, assignments and tags from the shared Trinkets inventory; keep faction equipment and slots supplied by other mods.
+- Add clickable Guide-API VP Fabric download links to the optional library notice.
+
+See [full release notes](docs/releases/1.10.15-rc.5.md) and [refinement compatibility notes](docs/trinkets-compatibility.md).
+
+# Vampirism Port 1.10.15-rc.4
+
+See the [RC.4 release notes](docs/releases/1.10.15-rc.4.md).
+
 # Vampirism Port 1.10.15-rc.3
 
 First public beta for Minecraft 1.20.1 on Fabric.

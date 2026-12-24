@@ -2,7 +2,6 @@ package de.teamlapen.vampirism.mixin;
 
 import de.teamlapen.vampirism.config.VampirismConfig;
 import de.teamlapen.vampirism.entity.player.hunter.HunterPlayer;
-import de.teamlapen.vampirism.entity.player.PlayerStealthHelper;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -24,10 +23,8 @@ public abstract class LivingEntityDisguiseVisibilityMixin {
         if (!(self instanceof Player player)) {
             return;
         }
-        if (PlayerStealthHelper.isVampireInvisible(player)) {
-            cir.setReturnValue(0.0D);
-            return;
-        }
+        // Forge's event modifies hunter disguise only. Vanilla already factors real
+        // invisibility, armor and proximity into the vampire's detection range.
         if (!(VampirismComponentKeys.HUNTER_PLAYER.getNullable(player) instanceof HunterPlayer hunter)
                 || !hunter.getSpecialAttributes().isDisguised()) {
             return;

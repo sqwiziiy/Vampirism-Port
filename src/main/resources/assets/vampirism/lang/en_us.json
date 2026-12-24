@@ -682,7 +682,6 @@
   "text.vampirism.update_message.changelog": "Changelog",
   "text.vampirism.update_message.modpage": "Mod Page",
   "text.vampirism.guideapi_available.first": "Install the optional Guide-API VP Fabric library to use the Vampirism guidebook.",
-  "text.vampirism.guideapi_available.download": "The library is not installed; no verified download link is available yet.",
   "text.vampirism.integrations_available.first": "There is an integrations mod for Vampirism that adds enhanced compatibility for the following installed mods:",
   "text.vampirism.integrations_available.download": "Click here to go to the mod page",
   "__comment": "blocks",

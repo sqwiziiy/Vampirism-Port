@@ -652,7 +652,6 @@
   "text.vampirism.update_message.changelog": "Список изменений",
   "text.vampirism.update_message.modpage": "Страница модификаций",
   "text.vampirism.guideapi_available.first": "Для книги Vampirism установите дополнительную библиотеку Guide-API VP Fabric.",
-  "text.vampirism.guideapi_available.download": "Библиотека не установлена; проверенной ссылки для загрузки пока нет.",
   "text.vampirism.integrations_available.first": "Существует мод интеграции для вампиризма, который добавляет улучшенную совместимость для следующих установленных модов:",
   "text.vampirism.integrations_available.download": "Нажмите здесь, чтобы перейти на страницу мода",
   "block.vampirism.castle_block_dark_stone": "Темный камень",
