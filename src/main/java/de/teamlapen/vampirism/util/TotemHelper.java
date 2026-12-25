@@ -11,6 +11,7 @@ import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.world.entity.ai.village.poi.PoiRecord;
 import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.AABB;
@@ -84,6 +85,13 @@ public final class TotemHelper {
             }
         }
         return Optional.empty();
+    }
+
+    /** Resolve the struck bell's registered village, not a remote player's nearest village. */
+    public static void ringBell(@NotNull ServerLevel world, @NotNull BlockPos bellPosition, @NotNull Player player) {
+        getTotemNearPosForCommand(world, bellPosition, true)
+                .filter(totem -> totem.getVillageArea().contains(Vec3.atCenterOf(bellPosition)))
+                .ifPresent(totem -> totem.ringBell(player));
     }
 
     /** Forces village ownership as a developer test operation; it does not start a raid. */

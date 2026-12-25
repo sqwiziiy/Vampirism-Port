@@ -36,6 +36,7 @@ import org.jetbrains.annotations.Nullable;
 import org.lwjgl.system.NonnullDefault;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -181,31 +182,46 @@ public class SkillsScreen extends Screen {
             this.minecraft.setScreen(null);
         }).bounds(doneButtonX, guiTop + 194, doneWidth, 20).build());
         
-        FactionPlayerHandler.getOpt(minecraft.player).ifPresent(fph -> {
-            fph.getCurrentFactionPlayer().ifPresent(factionPlayer -> {
+        this.resetSkills = null;
+        if (hasResetButton) {
+            resetSkills = this.addRenderableWidget(Button.builder(resetLabel, context -> {
+                VampirismModFabric.dispatcher.sendToServer(
+                        new ServerboundSimpleInputPacket(ServerboundSimpleInputPacket.Type.RESET_SKILLS));
+                // No optimistic inventory or skill changes: the server owns both.
+                context.active = false;
+            }).bounds(resetButtonX, guiTop + 194, resetWidth, 20).build());
+            updateResetButton();
+        }
+    }
 
-                boolean test = false;
+    @Override
+    public void tick() {
+        super.tick();
+        updateResetButton();
+    }
 
-                resetSkills = this.addRenderableWidget(Button.builder(resetLabel, (context) -> {
-                    // Phase 22E: Use VampirismModFabric.dispatcher instead of direct Fabric API
-                    VampirismModFabric.dispatcher.sendToServer(
-                        new ServerboundSimpleInputPacket(ServerboundSimpleInputPacket.Type.RESET_SKILLS)
-                    );
-                    // Item removal handled server-side
-                    if ((factionPlayer.getLevel() < 2 || minecraft.player.getInventory().countItem(ModItems.OBLIVION_POTION) <= 1) && !test) {
-                        context.active = false;
-                    }
-                }).bounds(resetButtonX, guiTop + 194, resetWidth, 20).build());
-                
-                if ((factionPlayer.getLevel() < 2 || minecraft.player.getInventory().countItem(ModItems.OBLIVION_POTION) <= 0) && !test) {
-                    resetSkills.active = false;
-                    resetSkills.setTooltip(Tooltip.create(Component.translatable("text.vampirism.skills.reset_consume", ModItems.OBLIVION_POTION.getDescription())));
-                } else {
-                    resetSkills.setTooltip(Tooltip.create(Component.translatable("text.vampirism.skills.reset_req", ModItems.OBLIVION_POTION.getDescription())));
-                }
-            });
-
-        });
+    private void updateResetButton() {
+        if (resetSkills == null || minecraft == null || minecraft.player == null) {
+            return;
+        }
+        boolean resetting = minecraft.player.hasEffect(ModEffects.OBLIVION.get());
+        boolean hasPotion = minecraft.player.getInventory().countItem(ModItems.OBLIVION_POTION) > 0;
+        SkillTree tree = SkillTreeHolder.getClientTree();
+        boolean canResetSkills = tree != null && FactionPlayerHandler.getOpt(minecraft.player)
+                .flatMap(FactionPlayerHandler::getCurrentFactionPlayer)
+                .filter(factionPlayer -> factionPlayer.getLevel() >= 2)
+                .map(factionPlayer -> tree.getRootNodes().stream()
+                        .filter(root -> root.getFaction().equals(factionPlayer.getFaction()))
+                        .flatMap(root -> root.getChildren().stream())
+                        .flatMap(node -> Arrays.stream(node.getElements()))
+                        .anyMatch(factionPlayer.getSkillHandler()::isSkillEnabled))
+                .orElse(false);
+        resetSkills.active = !resetting && hasPotion && canResetSkills;
+        Component tooltip = resetting ? Component.translatable("text.vampirism.skills.reset_in_progress")
+                : !hasPotion ? Component.translatable("text.vampirism.skills.reset_req", ModItems.OBLIVION_POTION.getDescription())
+                : !canResetSkills ? Component.translatable("text.vampirism.skills.reset_nothing")
+                : Component.translatable("text.vampirism.skills.reset_consume", ModItems.OBLIVION_POTION.getDescription());
+        resetSkills.setTooltip(Tooltip.create(tooltip));
     }
 
     @Override

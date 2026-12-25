@@ -801,6 +801,18 @@
       },
       {
         "classname": "fabric-gametest-api-v1:empty",
+        "name": "bloodfeedingfluidgametest.overflowconvertsglassbottlesanywhereinmaininventory"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "bloodfeedingfluidgametest.overflowpreservesexistingbottleandhotbarpriority"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "bloodfeedingfluidgametest.overflowconversionrespectsconfigandbloodbarpriority"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
         "name": "bloodfeedingfluidgametest.glassbottlecannotturnimpurecontainerbloodintocleanbloodbottle"
       },
       {
@@ -1743,6 +1755,22 @@
       {
         "classname": "fabric-gametest-api-v1:empty",
         "name": "balanceparitygametest.oilapplicabilitysettingscontrolproductionpredicates"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "skillresetgametest.countguiresetisprogressiveandreturnsallthirtypoints"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "skillresetgametest.bothpathspreserveconfiguredandextraawards"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "skillresetgametest.invalidguirequestscannotconsumeorstartreset"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "skillresetgametest.loginrepairspreviouslytruncatedlordpoolwithoutsecondpotion"
       }
     ]
   },

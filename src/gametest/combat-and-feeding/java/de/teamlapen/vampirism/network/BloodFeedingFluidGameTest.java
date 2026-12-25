@@ -14,6 +14,7 @@ import de.teamlapen.vampirism.effects.SanguinareEffect;
 import de.teamlapen.vampirism.entity.ExtendedCreature;
 import de.teamlapen.vampirism.entity.factions.FactionPlayerHandler;
 import de.teamlapen.vampirism.entity.player.vampire.VampirePlayer;
+import de.teamlapen.vampirism.entity.vampire.DrinkBloodContext;
 import de.teamlapen.vampirism.fluids.VampirismFluidStorage;
 import de.teamlapen.vampirism.items.BloodBottleItem;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
@@ -32,6 +33,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -40,6 +42,106 @@ import net.minecraft.world.phys.Vec3;
 
 /** Focused server-path checks for blood transfer and feeding contracts. */
 public final class BloodFeedingFluidGameTest {
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE, timeoutTicks = 120)
+    public void overflowConvertsGlassBottlesAnywhereInMainInventory(GameTestHelper helper) {
+        boolean previous = VampirismConfig.COMMON.autoConvertGlassBottles.get();
+        try {
+            VampirismConfig.COMMON.autoConvertGlassBottles.set(true);
+            ServerPlayer player = helper.makeMockServerPlayerInLevel();
+            VampirePlayer vampire = fullVampire(helper, player);
+            Inventory inventory = player.getInventory();
+            // One unchanged hotbar control and both backpack boundaries, no other vessels.
+            for (int slot : new int[]{0, Inventory.getSelectionSize(), Inventory.getSelectionSize() * 4 - 1}) {
+                inventory.clearContent();
+                inventory.setItem(slot, new ItemStack(Items.GLASS_BOTTLE, 2));
+                vampire.drinkBlood(2, 0.3F, true, DrinkBloodContext.none());
+                helper.assertTrue(inventory.countItem(Items.GLASS_BOTTLE) == 1
+                                && inventory.countItem(ModItems.BLOOD_BOTTLE) == 1
+                                && storedBottleUnits(inventory) == 2,
+                        "Overflow must consume exactly one empty bottle and store two blood units at source slot " + slot);
+                helper.assertTrue(vampire.getBloodLevel() == vampire.getBloodStats().getMaxBlood(),
+                        "The full blood bar must remain full");
+            }
+        } finally {
+            VampirismConfig.COMMON.autoConvertGlassBottles.set(previous);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE, timeoutTicks = 120)
+    public void overflowPreservesExistingBottleAndHotbarPriority(GameTestHelper helper) {
+        boolean previous = VampirismConfig.COMMON.autoConvertGlassBottles.get();
+        try {
+            VampirismConfig.COMMON.autoConvertGlassBottles.set(true);
+            ServerPlayer player = helper.makeMockServerPlayerInLevel();
+            VampirePlayer vampire = fullVampire(helper, player);
+            Inventory inventory = player.getInventory();
+            inventory.setItem(0, new ItemStack(Items.GLASS_BOTTLE));
+            inventory.setItem(9, new ItemStack(Items.GLASS_BOTTLE));
+            inventory.setItem(35, BloodBottleItem.getStackWithDamage(BloodBottleItem.AMOUNT - 1));
+            vampire.drinkBlood(3, 0.3F, true, DrinkBloodContext.none());
+            helper.assertTrue(BloodBottleItem.getBloodUnits(inventory.getItem(35)) == BloodBottleItem.AMOUNT
+                            && inventory.getItem(9).is(Items.GLASS_BOTTLE)
+                            && inventory.countItem(Items.GLASS_BOTTLE) == 1
+                            && inventory.countItem(ModItems.BLOOD_BOTTLE) == 2
+                            && storedBottleUnits(inventory) == BloodBottleItem.AMOUNT + 2,
+                    "Existing blood bottle must fill first; the hotbar glass bottle is converted before the backpack glass bottle");
+        } finally {
+            VampirismConfig.COMMON.autoConvertGlassBottles.set(previous);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = FabricGameTest.EMPTY_STRUCTURE, timeoutTicks = 120)
+    public void overflowConversionRespectsConfigAndBloodBarPriority(GameTestHelper helper) {
+        boolean previous = VampirismConfig.COMMON.autoConvertGlassBottles.get();
+        try {
+            ServerPlayer player = helper.makeMockServerPlayerInLevel();
+            VampirePlayer vampire = fullVampire(helper, player);
+            Inventory inventory = player.getInventory();
+            inventory.setItem(9, new ItemStack(Items.GLASS_BOTTLE));
+            VampirismConfig.COMMON.autoConvertGlassBottles.set(false);
+            vampire.drinkBlood(2, 0.3F, true, DrinkBloodContext.none());
+            helper.assertTrue(inventory.getItem(9).is(Items.GLASS_BOTTLE) && inventory.countItem(ModItems.BLOOD_BOTTLE) == 0,
+                    "Disabled auto-conversion must leave the empty bottle unchanged");
+            VampirismConfig.COMMON.autoConvertGlassBottles.set(true);
+            helper.assertTrue(vampire.useBlood(3, true), "Fixture must have 3 blood units of space");
+            vampire.drinkBlood(2, 0.3F, true, DrinkBloodContext.none());
+            helper.assertTrue(inventory.getItem(9).is(Items.GLASS_BOTTLE) && inventory.countItem(ModItems.BLOOD_BOTTLE) == 0
+                            && vampire.getBloodLevel() == vampire.getBloodStats().getMaxBlood() - 1,
+                    "Blood bar must fill before a glass bottle converts");
+            vampire.drinkBlood(3, 0.3F, true, DrinkBloodContext.none());
+            helper.assertTrue(vampire.getBloodLevel() == vampire.getBloodStats().getMaxBlood()
+                            && inventory.countItem(Items.GLASS_BOTTLE) == 0 && storedBottleUnits(inventory) == 2,
+                    "Only the two overflow units may enter the converted bottle");
+        } finally {
+            VampirismConfig.COMMON.autoConvertGlassBottles.set(previous);
+        }
+        helper.succeed();
+    }
+
+    private static VampirePlayer fullVampire(GameTestHelper helper, ServerPlayer player) {
+        player.getAbilities().instabuild = false;
+        player.getInventory().clearContent();
+        helper.assertTrue(FactionPlayerHandler.getOpt(player).orElseThrow().setFactionAndLevel(VReference.VAMPIRE_FACTION, 1),
+                "Fixture must be a vampire");
+        VampirePlayer vampire = (VampirePlayer) VampirismComponentKeys.VAMPIRE_PLAYER.get(player);
+        vampire.drinkBlood(vampire.getBloodStats().getMaxBlood(), 0.3F, false, DrinkBloodContext.none());
+        helper.assertTrue(vampire.getBloodLevel() == vampire.getBloodStats().getMaxBlood(), "Fixture blood bar must be full");
+        return vampire;
+    }
+
+    private static int storedBottleUnits(Inventory inventory) {
+        int result = 0;
+        for (int slot = 0; slot < Inventory.getSelectionSize() * 4; slot++) {
+            ItemStack stack = inventory.getItem(slot);
+            if (stack.is(ModItems.BLOOD_BOTTLE)) {
+                result += BloodBottleItem.getBloodUnits(stack) * stack.getCount();
+            }
+        }
+        return result;
+    }
 
     @GameTest(template = FabricGameTest.EMPTY_STRUCTURE, timeoutTicks = 180)
     public void impureBloodCannotBeDrunkFromContainer(GameTestHelper helper) {

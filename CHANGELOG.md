@@ -1,3 +1,14 @@
+# Vampirism Port 1.10.15-rc.6
+
+Bug fixes for Minecraft 1.20.1 on Fabric.
+
+- Restore progressive skill resets from the GUI while preserving earned skill points, including lord-level awards.
+- Remove stale village raid bossbars when players leave, die, respawn or the raid unloads or ends.
+- Restore raid bell glowing and show the remaining opposing faction count to each side during the final-phase notification.
+- Convert empty glass bottles anywhere in the main inventory when collecting overflow blood, preserving hotbar priority and the auto-conversion setting.
+
+See the [full release notes](docs/releases/1.10.15-rc.6.md).
+
 # Vampirism Port 1.10.15-rc.5
 
 Bug fixes for Minecraft 1.20.1 on Fabric.

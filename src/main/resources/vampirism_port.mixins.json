@@ -13,6 +13,7 @@
     "JigsawPlacementPlacerMixin",
     "SinglePoolElementTemplateAccessor",
     "VillageTotemCollectorMixin",
+    "BellBlockRaidMixin",
     "MixinMobEffectInstance",
     "MixinPlayerEntity",
     "PlayerDisplayNameMixin",

@@ -115,6 +115,10 @@ public class TotemBlockEntity extends BlockEntity implements ITotem, ICaptureAtt
             Component.translatable("text.vampirism.village.bossinfo.capture"),
             BossEvent.BossBarColor.WHITE,
             BossEvent.BossBarOverlay.PROGRESS);
+    private static final RaidBarAudience<ServerLevel, TotemBlockEntity, ServerPlayer> RAID_HUD =
+            new RaidBarAudience<>(t -> t.captureInfo.getPlayers(),
+                    (t, p) -> t.captureInfo.addPlayer(p), (t, p) -> t.captureInfo.removePlayer(p));
+
     private boolean complete;
     private boolean insideVillage;
     private boolean isDisabled;
@@ -558,6 +562,30 @@ public class TotemBlockEntity extends BlockEntity implements ITotem, ICaptureAtt
         }
     }
 
+    /** Same six-second glowing effect as the original's player-rung raid bell. */
+    public void ringBell(@NotNull Player player) {
+        if (!(level instanceof ServerLevel serverLevel) || player.level() != serverLevel
+                || capturingFaction == null || !isEligibleBadOmenTarget() || !player.isAlive()
+                || player.isSpectator()) {
+            return;
+        }
+        VillageRaidFeedbackPolicy.Side viewer = raidSide(VampirismAPI.factionRegistry().getFaction(player));
+        for (LivingEntity entity : serverLevel.getEntitiesOfClass(LivingEntity.class, villageArea)) {
+            if (!entity.isAlive() || entity instanceof ICaptureIgnore || entity.isSpectator()) {
+                continue;
+            }
+            IFaction<?> faction = VampirismAPI.factionRegistry().getFaction(entity);
+            if (VillageRaidFeedbackPolicy.shouldGlow(viewer, raidSide(faction))) {
+                entity.addEffect(new MobEffectInstance(MobEffects.GLOWING, 120));
+            }
+        }
+    }
+
+    private VillageRaidFeedbackPolicy.Side raidSide(@Nullable IFaction<?> faction) {
+        return VillageRaidFeedbackPolicy.side(sameFaction(faction, capturingFaction),
+                sameFaction(faction, controllingFaction));
+    }
+
     public void onRemovedNotDueToChunkUnload() {
         clearArtificialVampireFogArea();
         if (level instanceof ServerLevel serverLevel) {
@@ -568,6 +596,9 @@ public class TotemBlockEntity extends BlockEntity implements ITotem, ICaptureAtt
 
     @Override
     public void setRemoved() {
+        // Chunk unload also disposes this particular ServerBossEvent. Remove
+        // its packet ID from clients, without aborting the saved raid.
+        clearBossbarPlayers("totem unloaded or removed");
         clearArtificialVampireFogArea();
         super.setRemoved();
     }
@@ -827,13 +858,28 @@ public class TotemBlockEntity extends BlockEntity implements ITotem, ICaptureAtt
         return true;
     }
 
-    public boolean removeBossbarPlayer(@NotNull ServerPlayer player, @NotNull String reason) {
-        if (!captureInfo.getPlayers().contains(player)) {
-            return false;
+    public static void removeRaidHudViewer(ServerLevel level, ServerPlayer player) {
+        RAID_HUD.removeIf(level, (totem, viewer) -> viewer == player);
+    }
+
+    public static void clearRaidHudInWorld(ServerLevel level) {
+        RAID_HUD.removeIf(level, (totem, viewer) -> true);
+    }
+
+    public static void pruneRaidHudInWorld(ServerLevel level) {
+        // Even a still-loaded totem may have stopped ticking at the simulation
+        // boundary. A viewer who leaves must not depend on its next block tick.
+        if (level.getGameTime() % 10 == 0) {
+            RAID_HUD.removeIf(level, (totem, viewer) -> !totem.isRaidViewer(level, viewer));
         }
-        captureInfo.removePlayer(player);
-        debug("bossbar remove player={} pos={} reason={}", player.getGameProfile().getName(), worldPosition, reason);
-        return true;
+    }
+
+    private boolean isRaidViewer(ServerLevel serverLevel, ServerPlayer player) {
+        return !isRemoved() && capturingFaction != null && level == serverLevel
+                && player.serverLevel() == serverLevel && !player.isRemoved() && player.isAlive()
+                && !player.isSpectator() && player.connection != null
+                && serverLevel.getServer().getPlayerList().getPlayer(player.getUUID()) == player
+                && villageArea.inflate(16.0D).intersects(player.getBoundingBox());
     }
 
     private void applyVictoryBonus(boolean attackWin) {
@@ -1018,19 +1064,9 @@ public class TotemBlockEntity extends BlockEntity implements ITotem, ICaptureAtt
                 capturingFaction.getName().plainCopy().withStyle(style -> style.withColor(capturingFaction.getChatColor()))));
 
         AABB bossArea = villageArea.inflate(16.0D);
-        java.util.List<ServerPlayer> nearbyPlayers = serverLevel.getEntitiesOfClass(ServerPlayer.class, bossArea);
-        for (ServerPlayer tracked : new ArrayList<>(captureInfo.getPlayers())) {
-            if (!nearbyPlayers.contains(tracked)) {
-                debug("bossbar remove player={} pos={}", tracked.getGameProfile().getName(), worldPosition);
-                captureInfo.removePlayer(tracked);
-            }
-        }
-        for (ServerPlayer player : nearbyPlayers) {
-            if (!captureInfo.getPlayers().contains(player)) {
-                debug("bossbar add player={} pos={} title={}", player.getGameProfile().getName(), worldPosition, captureInfo.getName().getString());
-            }
-            captureInfo.addPlayer(player);
-        }
+        List<ServerPlayer> nearbyPlayers = serverLevel.getEntitiesOfClass(ServerPlayer.class, bossArea,
+                player -> isRaidViewer(serverLevel, player));
+        RAID_HUD.update(serverLevel, this, nearbyPlayers);
     }
 
     private CaptureStats assignVillageRolesAndCount(@NotNull List<LivingEntity> entities) {
@@ -1072,7 +1108,7 @@ public class TotemBlockEntity extends BlockEntity implements ITotem, ICaptureAtt
     private void tickOppositePhase(@NotNull ServerLevel serverLevel, @NotNull CaptureStats stats) {
         if (captureTimer >= VampirismConfig.BALANCE.viPhase1Duration.get()) {
             setupPhase2();
-            notifyNearbyPlayers(Component.translatable("text.vampirism.village.almost_captured", stats.currentDefender));
+            notifyFinalPhaseParticipants(stats);
             return;
         }
         if (captureTimer % 2 == 0) {
@@ -1081,6 +1117,25 @@ public class TotemBlockEntity extends BlockEntity implements ITotem, ICaptureAtt
                 spawnCaptureMob(serverLevel, capturingFaction, true);
             } else if (stats.defenderStrength / total <= 1.0F - strengthRatio) {
                 spawnCaptureMob(serverLevel, controllingFaction, false);
+            }
+        }
+    }
+
+    private void notifyFinalPhaseParticipants(@NotNull CaptureStats stats) {
+        if (!(level instanceof ServerLevel serverLevel)) {
+            return;
+        }
+        // Keep the original one-shot notification radius and phase timing. Only its per-viewer text changes.
+        for (ServerPlayer player : serverLevel.players()) {
+            if (player.distanceToSqr(worldPosition.getX(), worldPosition.getY(), worldPosition.getZ())
+                    <= VampirismConfig.BALANCE.viNotifyDistanceSQ.get()) {
+                VillageRaidFeedbackPolicy.Side viewer = raidSide(VampirismAPI.factionRegistry().getFaction(player));
+                VillageRaidFeedbackPolicy.PhaseNotice notice = VillageRaidFeedbackPolicy.finalPhaseNotice(
+                        viewer, stats.currentAttacker, stats.currentDefender);
+                Component message = notice.remaining() == null
+                        ? Component.translatable(notice.translationKey())
+                        : Component.translatable(notice.translationKey(), notice.remaining());
+                player.displayClientMessage(message, true);
             }
         }
     }
@@ -1366,7 +1421,9 @@ public class TotemBlockEntity extends BlockEntity implements ITotem, ICaptureAtt
         if (VILLAGE_DEBUG && !captureInfo.getPlayers().isEmpty()) {
             debug("bossbar clear reason={} pos={} players={}", reason, worldPosition, captureInfo.getPlayers().size());
         }
-        captureInfo.removeAllPlayers();
+        if (level instanceof ServerLevel serverLevel && !captureInfo.getPlayers().isEmpty()) {
+            RAID_HUD.close(serverLevel, this);
+        }
     }
 
     private @Nullable IFaction<?> factionFromTag(@NotNull CompoundTag tag, @NotNull String key) {

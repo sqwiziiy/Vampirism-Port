@@ -47,10 +47,18 @@ public class BloodHelper {
      * Returns the first glass bottle stack on the players hotbar
      */
     public static @NotNull ItemStack getGlassBottleInHotbar(@NotNull Inventory inventory) {
-        int hotbarSize = Inventory.getSelectionSize();
-        for (int i = 0; i < hotbarSize; i++) {
+        return getGlassBottleInRange(inventory, Inventory.getSelectionSize());
+    }
+
+    /** Hotbar first, then the ordinary 27 backpack slots; no equipment/offhand slots. */
+    private static @NotNull ItemStack getGlassBottleInInventory(@NotNull Inventory inventory) {
+        return getGlassBottleInRange(inventory, Math.min(Inventory.getSelectionSize() * 4, inventory.getContainerSize()));
+    }
+
+    private static @NotNull ItemStack getGlassBottleInRange(@NotNull Inventory inventory, int endExclusive) {
+        for (int i = 0; i < endExclusive; i++) {
             ItemStack itemStack = inventory.getItem(i);
-            if (!itemStack.isEmpty() && itemStack.getItem().equals(Items.GLASS_BOTTLE)) {
+            if (itemStack.is(Items.GLASS_BOTTLE)) {
                 return itemStack;
             }
         }
@@ -164,7 +172,7 @@ public class BloodHelper {
         }
 
         // Step 2: Convert glass bottles to blood bottles if config allows
-        ItemStack glass = getGlassBottleInHotbar(player.getInventory());
+        ItemStack glass = getGlassBottleInInventory(inventory);
         if (!glass.isEmpty() && VampirismConfig.COMMON.autoConvertGlassBottles.get()) {
             ItemStack bloodBottle = new ItemStack(ModItems.BLOOD_BOTTLE, 1);
             int filled = fill(bloodBottle, amt);

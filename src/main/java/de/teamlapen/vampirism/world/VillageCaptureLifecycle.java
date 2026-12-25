@@ -83,23 +83,12 @@ public final class VillageCaptureLifecycle {
     }
 
     private static void cleanupBossbars(@NotNull ServerPlayer player, @NotNull String reason) {
-        int removed = 0;
+        // A village entry may no longer be loaded; use the actual subscribing
+        // boss events, never a saved-data scan or a block lookup.
         for (ServerLevel level : player.server.getAllLevels()) {
-            FactionVillageData data = FactionVillageData.get(level);
-            for (FactionVillageData.VillageEntry entry : data.getEntriesSnapshot()) {
-                BlockPos pos = entry.getPos();
-                if (!level.isLoaded(pos)) {
-                    continue;
-                }
-                BlockEntity blockEntity = level.getBlockEntity(pos);
-                if (blockEntity instanceof TotemBlockEntity totem && totem.removeBossbarPlayer(player, reason)) {
-                    removed++;
-                }
-            }
+            TotemBlockEntity.removeRaidHudViewer(level, player);
         }
-        if (removed > 0) {
-            debug("bossbar cleanup player={} reason={} removed={}", player.getGameProfile().getName(), reason, removed);
-        }
+        debug("bossbar cleanup player={} reason={}", player.getGameProfile().getName(), reason);
     }
 
     private static void debug(@NotNull String message, Object... args) {

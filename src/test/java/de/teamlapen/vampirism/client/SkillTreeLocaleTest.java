@@ -45,7 +45,9 @@ class SkillTreeLocaleTest {
             "text.vampirism.cant_fly_day",
             "text.vampirism.cant_fly_garlic",
             "text.vampirism.minion.reset_already_base",
-            "text.vampirism.minion.reset_req"
+            "text.vampirism.minion.reset_req",
+            "text.vampirism.skills.reset_in_progress",
+            "text.vampirism.skills.reset_nothing"
     };
 
     @Test

@@ -5,6 +5,7 @@ import de.teamlapen.vampirism.entity.factions.FactionPlayerHandler;
 import de.teamlapen.vampirism.entity.player.vampire.VampirePlayer;
 import de.teamlapen.vampirism.inventory.HunterBasicMenu;
 import de.teamlapen.vampirism.inventory.HunterTrainerMenu;
+import de.teamlapen.vampirism.items.OblivionPotionItem;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -55,33 +56,7 @@ public record ServerboundSimpleInputPacket(Type type) implements IMessage.IServe
             }
             case RESURRECT -> VampirePlayer.getOpt(player).ifPresent(VampirePlayer::tryResurrect);
             case GIVE_UP -> VampirePlayer.getOpt(player).ifPresent(VampirePlayer::giveUpDBNO);
-            case RESET_SKILLS -> {
-                // Phase 25H: Reset skills via GUI button (consumes Potion of Oblivion)
-                FactionPlayerHandler.getOpt(player).ifPresent(handler -> {
-                    handler.getCurrentFactionPlayer().ifPresent(factionPlayer -> {
-                        // Check if player has Potion of Oblivion
-                        if (player.getInventory().contains(new net.minecraft.world.item.ItemStack(de.teamlapen.vampirism.core.ModItems.OBLIVION_POTION))) {
-                            // Consume one potion
-                            player.getInventory().clearOrCountMatchingItems(
-                                stack -> stack.is(de.teamlapen.vampirism.core.ModItems.OBLIVION_POTION),
-                                1,
-                                player.inventoryMenu.getCraftSlots()
-                            );
-                            
-                            // Reset skills and recalculate points
-                            factionPlayer.getSkillHandler().resetSkills();
-                            int currentLevel = factionPlayer.getLevel();
-                            int targetSkillPoints = currentLevel * 2;
-                            int currentSkillPoints = factionPlayer.getSkillHandler().getMaxSkillPoints();
-                            int pointsToAdd = targetSkillPoints - currentSkillPoints;
-                            
-                            if (pointsToAdd != 0) {
-                                factionPlayer.getSkillHandler().addSkillPoints(pointsToAdd);
-                            }
-                        }
-                    });
-                });
-            }
+            case RESET_SKILLS -> OblivionPotionItem.resetFromInventory(player);
             case SHOW_MINION_CALL_SELECTION -> {
                 player.displayClientMessage(Component.translatable("text.vampirism.minion.command.deferred", Component.translatable("text.vampirism.minion.call_single")), true);
                 debug("call_single_reject reason=legacy_simple_input_without_selection player={}", player.getGameProfile().getName());

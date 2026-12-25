@@ -6,6 +6,7 @@ import de.teamlapen.vampirism.api.entity.IExtendedCreatureVampirism;
 import de.teamlapen.vampirism.api.entity.factions.IFaction;
 import de.teamlapen.vampirism.api.items.oil.IWeaponOil;
 import de.teamlapen.vampirism.config.VampirismConfig;
+import de.teamlapen.vampirism.blockentity.TotemBlockEntity;
 import de.teamlapen.vampirism.entity.ai.goals.GolemTargetNonVillageFactionGoal;
 import de.teamlapen.vampirism.entity.ai.goals.NearestTargetGoalModifier;
 import de.teamlapen.vampirism.entity.factions.FactionPlayerHandler;
@@ -30,6 +31,7 @@ import net.fabricmc.fabric.api.entity.event.v1.ServerEntityWorldChangeEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerWorldEvents;
 import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
@@ -254,6 +256,7 @@ public class VampirismLifecycleEvents {
     private static void registerDimensionChangeEvents() {
         ServerEntityWorldChangeEvents.AFTER_PLAYER_CHANGE_WORLD.register(
                 (player, origin, destination) -> {
+                    TotemBlockEntity.removeRaidHudViewer(origin, player);
                     // Sync all CCA components to the player after dimension change
                     VampirismComponentKeys.FACTION_HANDLER.maybeGet(player)
                             .ifPresent(h -> VampirismComponentKeys.FACTION_HANDLER.sync(player));
@@ -470,7 +473,9 @@ public class VampirismLifecycleEvents {
      *   world's tick cycle, matching the Forge LivingUpdateEvent ordering.
      */
     private static void registerTickEvents() {
+        ServerWorldEvents.UNLOAD.register((server, world) -> TotemBlockEntity.clearRaidHudInWorld(world));
         ServerTickEvents.END_WORLD_TICK.register(world -> {
+            TotemBlockEntity.pruneRaidHudInWorld(world);
             for (ServerPlayer player : world.players()) {
                 VampirismComponentKeys.VAMPIRE_PLAYER.maybeGet(player).ifPresent(vamp -> {
                     if (vamp instanceof VampirePlayer vp) {
