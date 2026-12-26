@@ -31,9 +31,9 @@ import java.util.Properties;
 public class VampirismConfig {
 
     private static final Logger LOGGER = LogManager.getLogger(VampirismConfig.class);
-    private static final String SERVER_CONFIG_FILE = "vampirism-server.properties";
-    private static final String CLIENT_CONFIG_FILE = "vampirism-client.properties";
-    private static final String COMMON_CONFIG_FILE = "vampirism-common.properties";
+    static final String SERVER_CONFIG_FILE = "vampirism-server.properties";
+    static final String CLIENT_CONFIG_FILE = "vampirism-client.properties";
+    static final String COMMON_CONFIG_FILE = "vampirism-common.properties";
     private static final String DEFAULT_COMMON_CONFIG = "# Vampirism common options. Edit while Minecraft is stopped; changes load on next restart.\n"
             + "# Adds the craftable umbrella recipe; existing umbrellas remain usable when disabled.\n"
             + "# Forge key: common-server.umbrella; boolean; restart and recipe resource reload required.\n"
@@ -88,6 +88,7 @@ public class VampirismConfig {
             + "balance.hsMajorAttackSpeedModifier=0.4\n"
             + "balance.vsSmallAttackSpeedModifier=0.15\n"
             + "# Action cooldowns/durations are seconds.\n"
+            + "# Player Dark Blood Projectile cooldown accepts decimal seconds (minimum 0.05, one tick).\n"
             + "balance.vaDarkBloodProjectileCooldownSeconds=4\n"
             + "balance.vaHissingCooldownSeconds=60\n"
             + "balance.vaJumpBoostCooldownSeconds=0\n"
@@ -116,7 +117,9 @@ public class VampirismConfig {
     public static final Client CLIENT = new Client();
     public static final Common COMMON = new Common();
     private static boolean serverLifecycleRegistered;
-    private static Path activeServerConfigPath;
+    private static volatile Path activeServerConfigPath;
+    // Identity, not a save name: a stopped/replaced world cannot reuse an editor session.
+    private static volatile MinecraftServer activeConfigServer;
 
     public static synchronized void init() {
         if (serverLifecycleRegistered) {
@@ -125,7 +128,17 @@ public class VampirismConfig {
         serverLifecycleRegistered = true;
         loadCommonSettings(FabricLoader.getInstance().getConfigDir());
         VampirismRecipeConditions.register();
-        ServerLifecycleEvents.SERVER_STARTING.register(server -> loadServerSettings(server.getWorldPath(LevelResource.ROOT)));
+        ServerLifecycleEvents.SERVER_STARTING.register(server -> {
+            synchronized (VampirismConfig.class) {
+                loadServerSettings(server.getWorldPath(LevelResource.ROOT));
+                activeConfigServer = server;
+            }
+        });
+        ServerLifecycleEvents.SERVER_STOPPING.register(server -> {
+            synchronized (VampirismConfig.class) {
+                if (activeConfigServer == server) activeConfigServer = null;
+            }
+        });
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> resetServerSettings());
     }
 
@@ -195,7 +208,7 @@ public class VampirismConfig {
         return fallback;
     }
 
-    private static double defaultFireVulnerabilityMod() {
+    static double defaultFireVulnerabilityMod() {
         return FabricLoader.getInstance().isModLoaded("iceandfire") ? 1.5D : 3.0D;
     }
 
@@ -248,7 +261,7 @@ public class VampirismConfig {
             double hunterSmallAttackSpeed = readServerDouble(properties, "balance.hsSmallAttackSpeedModifier", configPath, 0.2, 0, 3);
             double hunterMajorAttackSpeed = readServerDouble(properties, "balance.hsMajorAttackSpeedModifier", configPath, 0.4, 0, 3);
             double vampireSmallAttackSpeed = readServerDouble(properties, "balance.vsSmallAttackSpeedModifier", configPath, 0.15, 0, 3);
-            int darkBloodCooldown = readServerInteger(properties, "balance.vaDarkBloodProjectileCooldownSeconds", configPath, 4, 1, 1000);
+            double darkBloodCooldown = readServerDouble(properties, "balance.vaDarkBloodProjectileCooldownSeconds", configPath, 4.0, 0.05, 1000);
             int hissingCooldown = readServerInteger(properties, "balance.vaHissingCooldownSeconds", configPath, 60, 0, 10000);
             int jumpCooldown = readServerInteger(properties, "balance.vaJumpBoostCooldownSeconds", configPath, 0, 0, 10000);
             int jumpDuration = readServerInteger(properties, "balance.vaJumpBoostDurationSeconds", configPath, Integer.MAX_VALUE, 10, Integer.MAX_VALUE);
@@ -449,12 +462,19 @@ public class VampirismConfig {
         return fallback;
     }
 
-    static void resetServerSettings() {
+    static synchronized boolean isActiveConfigWorld(MinecraftServer server) {
+        return server != null && activeConfigServer == server && activeServerConfigPath != null
+                && activeServerConfigPath.toAbsolutePath().normalize().equals(server.getWorldPath(LevelResource.ROOT)
+                .resolve("serverconfig").resolve(SERVER_CONFIG_FILE).toAbsolutePath().normalize());
+    }
+
+    static synchronized void resetServerSettings() {
         SERVER.resetServerSettings();
         BALANCE.resetServerBalanceSettings();
         VampirismConfigSettings.server().forEach(ConfigSetting::reset);
         VampirismConfigSettings.serverBalance().forEach(ConfigSetting::reset);
         activeServerConfigPath = null;
+        activeConfigServer = null;
     }
 
     public static class Balance {
@@ -539,7 +559,7 @@ public class VampirismConfig {
         public final ConfigValue<Integer> vaRegenDuration = new ConfigValue<>(20);
         
         public final ConfigValue<Boolean> vaDarkBloodProjectileEnabled = new ConfigValue<>(true);
-        public final ConfigValue<Integer> vaDarkBloodProjectileCooldown = new ConfigValue<>(4);
+        public final ConfigValue<Double> vaDarkBloodProjectileCooldown = new ConfigValue<>(4.0);
         public final ConfigValue<Double> vaDarkBloodProjectileDamage = new ConfigValue<>(6.0);
         
         public final ConfigValue<Boolean> vaSummonBatsEnabled = new ConfigValue<>(true);
@@ -742,6 +762,7 @@ public class VampirismConfig {
         public final ConfigValue<Boolean> creeperIgnoreVampire = new ConfigValue<>(true);
         public final ConfigValue<Boolean> golemAttackNonVillageFaction = new ConfigValue<>(true);
         public final ConfigValue<Boolean> factionAllyAssist = new ConfigValue<>(true);
+        public final ConfigValue<Boolean> experimentalWeakHumanHeartLoot = new ConfigValue<>(true);
         public final ConfigValue<Boolean> infoAboutGuideAPI = new ConfigValue<>(true);
         public final ConfigValue<Boolean> pvpOnlyBetweenFactions = new ConfigValue<>(false);
         public final ConfigValue<Boolean> pvpOnlyBetweenFactionsIncludeHumans = new ConfigValue<>(false);

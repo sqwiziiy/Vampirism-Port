@@ -37,6 +37,22 @@ Cardinal Components API, Trinkets and Night Config are included in the mod JAR; 
 
 Server settings are available in `serverconfig/vampirism-server.properties` within the world folder.
 
+### Configuration menu and HUD
+
+Install [Mod Menu 7.2.2](https://modrinth.com/mod/modmenu/version/lEkperf6) to open the Vampirism configuration hub from the mod list. Install [Cloth Config 11.1.118](https://modrinth.com/mod/cloth-config/version/J3FLptsi) as well to edit client, global common, and world settings through the interface. Neither is required to run Vampirism. Current-world settings can only be edited from a private local single-player world. The new-world defaults section is a separate template for future local worlds; it never replaces existing world settings. Dedicated and remote servers are still configured directly.
+
+Use **HUD Editor** in the hub to reposition and resize Vampirism's own HUD, including the faction-level indicator, without moving other mods' displays. The editor supports presets and saves a client-only layout. Without Mod Menu, assign **Open HUD Editor** in Controls (unbound by default); Cloth Config is not needed to use the HUD Editor. See the [RC.8 release notes](docs/releases/1.10.15-rc.8.md) for all changes.
+
+### Optional shader fog compatibility
+
+Vampirism's own fog works without shaders. The RC.8 adapter targets Iris 1.7.6 for Minecraft 1.20.1. Stock BSL computes its own fog and does not consume Vampirism's custom range automatically. For BSL 10.1.10, there is an explicit opt-in route using a new private shader-pack copy generated from the exact [original BSL archive](https://modrinth.com/shader/bsl-shaders/version/7va59jcf):
+
+```sh
+python3 tools/make_private_bsl_fog.py "/path/to/original-BSL.zip" "./BSL-10.1.10-Vampirism-RC8-private.zip"
+```
+
+Run the script from the source checkout or matching source archive, place the generated ZIP in your local `shaderpacks` folder, and select it through Iris. It verifies the original archive's SHA-256, never edits the input, and refuses to overwrite an existing destination. The private copy is not included in the mod and must not be redistributed. Other Iris versions and shader packs are not automatically supported. See the [tested version combination and verification guide](docs/RC8_SHADER_FOG.ru.md).
+
 ### Disguise presets
 
 To apply a preset, stop the server, back up the world’s `serverconfig/vampirism-server.properties`, replace only matching keys in that file, then restart. Keep unrelated settings and comments; do not add duplicate keys or replace the whole file.

@@ -4,6 +4,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BedBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+
+import static net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING;
 import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.Nullable;
 
@@ -49,6 +56,47 @@ public record CoffinSleepPlacement(BlockPos head, Pose pose, double x, double y,
             return null;
         }
         return atHead(sleeping.head() ? sleepingPos : otherPos, sleeping.vertical(), sleeping.facing());
+    }
+
+    /**
+     * Resolve only an actual, nearby bed-sleeping player in a loaded, occupied and
+     * closed coffin pair. DBNO is a pose without sleepingPos and must never match.
+     * Common to the existing owner-client alignment and the ordinary travel guard.
+     */
+    @Nullable
+    public static CoffinSleepPlacement occupiedFor(Player player) {
+        if (!player.isAlive() || player.isRemoved() || player.isSpectator() || player.isPassenger()
+                || !player.isSleeping()) return null;
+        BlockPos sleepingPos = player.getSleepingPos().orElse(null);
+        if (sleepingPos == null) return null;
+        Level level = player.level();
+        CoffinSleepPlacement placement = resolveOccupiedPair(sleepingPos, pos -> loadedHalf(level, pos));
+        return placement != null && placement.withinLocalCorrectionRange(player.getX(), player.getY(), player.getZ())
+                ? placement : null;
+    }
+
+    @Nullable
+    private static Half loadedHalf(Level level, BlockPos pos) {
+        if (!level.hasChunkAt(pos)) return null;
+        BlockState state = level.getBlockState(pos);
+        if (!(state.getBlock() instanceof CoffinBlock coffin)) return null;
+        return new Half(coffin,
+                state.getValue(CoffinBlock.PART) == CoffinBlock.CoffinPart.HEAD,
+                state.getValue(CoffinBlock.VERTICAL), state.getValue(HORIZONTAL_FACING),
+                state.getValue(BedBlock.OCCUPIED), state.getValue(CoffinBlock.CLOSED));
+    }
+
+    /**
+     * Sleeping in a coffin is anchored, not a short fall that is repeated and
+     * corrected each tick. Clear stale movement and fall accounting only while
+     * the same strict occupied-coffin predicate holds; do not set a gravity flag
+     * or teleport. The caller skips this one ordinary travel invocation.
+     */
+    public static boolean suspendOrdinaryTravel(Player player) {
+        if (occupiedFor(player) == null) return false;
+        player.setDeltaMovement(Vec3.ZERO);
+        player.resetFallDistance();
+        return true;
     }
 
     /** Snapshot of one loaded coffin block; identity is the actual registered block variant. */

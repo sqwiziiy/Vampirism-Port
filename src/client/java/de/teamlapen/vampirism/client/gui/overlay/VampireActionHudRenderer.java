@@ -1,5 +1,8 @@
 package de.teamlapen.vampirism.client.gui.overlay;
 
+import de.teamlapen.vampirism.client.gui.hud.HudArt;
+import de.teamlapen.vampirism.client.gui.hud.HudConfig;
+import de.teamlapen.vampirism.client.gui.hud.HudElement;
 import de.teamlapen.vampirism.api.entity.player.actions.IAction;
 import de.teamlapen.vampirism.api.entity.player.actions.IActionHandler;
 import de.teamlapen.vampirism.entity.factions.FactionPlayerHandler;
@@ -16,12 +19,12 @@ import java.util.List;
 
 @Environment(EnvType.CLIENT)
 public final class VampireActionHudRenderer {
-    private static final int ICON_SIZE = 16;
     private static final int SPACING = 20;
 
     private VampireActionHudRenderer() {}
 
     public static void register() {
+        HudConfig.initialize();
         HudRenderCallback.EVENT.register((graphics, tickDelta) -> render(graphics));
     }
 
@@ -37,12 +40,22 @@ public final class VampireActionHudRenderer {
                 return;
             }
 
-            int x = minecraft.getWindow().getGuiScaledWidth() - 24;
-            int y = minecraft.getWindow().getGuiScaledHeight() - 58;
-            for (IAction<?> action : actions) {
-                drawAction(graphics, actionHandler, action, x, y, action.equals(actionHandler.getSelectedAction()));
-                x -= SPACING;
-            }
+            int width = minecraft.getWindow().getGuiScaledWidth();
+            int height = minecraft.getWindow().getGuiScaledHeight();
+            IAction<?> selected = actionHandler.getSelectedAction();
+            var draw = HudArt.begin(graphics, HudElement.ACTIONS, HudConfig.edit().layout(), width, height,
+                    HudArt.actionBounds(width, height, actions.size(), selected != null));
+            if (draw == HudArt.Draw.SKIP) return;
+            try {
+                int x = width - 24;
+                for (IAction<?> action : actions) {
+                    ResourceLocation id = RegUtil.id(action);
+                    ResourceLocation texture = new ResourceLocation(id.getNamespace(), "textures/actions/" + id.getPath() + ".png");
+                    HudArt.actionIcon(graphics, texture, x, height - 58,
+                            getPercentage(actionHandler, action), action.equals(selected));
+                    x -= SPACING;
+                }
+            } finally { draw.end(graphics); }
         });
     }
 
@@ -61,24 +74,6 @@ public final class VampireActionHudRenderer {
             }
         }
         return actions;
-    }
-
-    private static void drawAction(GuiGraphics graphics, IActionHandler<?> actionHandler, IAction<?> action, int x, int y, boolean selected) {
-        ResourceLocation id = RegUtil.id(action);
-        ResourceLocation texture = new ResourceLocation(id.getNamespace(), "textures/actions/" + id.getPath() + ".png");
-        if (selected) {
-            graphics.fill(x - 2, y - 2, x + ICON_SIZE + 2, y + ICON_SIZE + 2, 0xAA3FA1BF);
-        }
-        graphics.blit(texture, x, y, 0, 0, 0, ICON_SIZE, ICON_SIZE, ICON_SIZE, ICON_SIZE);
-
-        float percentage = getPercentage(actionHandler, action);
-        if (percentage < 0F) {
-            int height = Math.round(ICON_SIZE * Math.min(1F, -percentage));
-            graphics.fill(x, y, x + ICON_SIZE, y + height, 0xAA202020);
-        } else if (percentage > 0F) {
-            int height = Math.round(ICON_SIZE * Math.min(1F, percentage));
-            graphics.fill(x, y + ICON_SIZE - height, x + ICON_SIZE, y + ICON_SIZE, 0x6600FF55);
-        }
     }
 
     @SuppressWarnings({"rawtypes", "unchecked"})

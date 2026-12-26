@@ -6,7 +6,8 @@
   "environment": "server",
   "entrypoints": {
     "fabric-gametest": [
-      "de.teamlapen.vampirism.gametest.TentRespawnGameTest"
+      "de.teamlapen.vampirism.gametest.TentRespawnGameTest",
+      "de.teamlapen.vampirism.gametest.CoffinSleepTravelGameTest"
     ]
   },
   "depends": {

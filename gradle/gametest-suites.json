@@ -2114,6 +2114,10 @@
       {
         "classname": "fabric-gametest-api-v1:empty",
         "name": "tentrespawngametest.registeredbedandcoffinrespawncontrolsremainresolvable"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "coffinsleeptravelgametest.occupiedcoffinignoresordinarytravelbutwakerestoresphysics"
       }
     ]
   },
@@ -2135,6 +2139,10 @@
       {
         "classname": "fabric-gametest-api-v1:empty",
         "name": "dbnocoregametest.dbnodamagefixturediagnosticcapturesfirstmismatch"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "dbnoposegametest.sleepinggeometrysurvivesposeselectionuntilrevival"
       },
       {
         "classname": "fabric-gametest-api-v1:empty",

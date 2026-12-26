@@ -10,6 +10,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
 /** Fabric port of Forge's Dark Blood projectile action and its refinement effects. */
 public class DarkBloodProjectileAction extends DefaultVampireAction {
 
@@ -19,8 +22,13 @@ public class DarkBloodProjectileAction extends DefaultVampireAction {
 
     @Override
     public int getCooldown(@NotNull IVampirePlayer player) {
-        int cooldown = VampirismConfig.BALANCE.vaDarkBloodProjectileCooldown.get() * 20;
+        // Round base decimal seconds upward to the next tick, without a binary floating-point
+        // multiplication rounding an exact 0.05-second boundary up by an extra tick.
+        int cooldown = BigDecimal.valueOf(VampirismConfig.BALANCE.vaDarkBloodProjectileCooldown.get())
+                .multiply(BigDecimal.valueOf(20)).setScale(0, RoundingMode.CEILING).intValueExact();
         if (player.getSkillHandler().isRefinementEquipped(ModRefinements.DARK_BLOOD_PROJECTILE_AOE.get())) {
+            // Keep the existing refinement multiplication and narrowing to integer ticks so
+            // previously valid whole-second settings retain exactly the same cooldown.
             cooldown *= VampirismConfig.BALANCE.vrDarkBloodProjectileAOECooldownMod.get();
         }
         return cooldown;

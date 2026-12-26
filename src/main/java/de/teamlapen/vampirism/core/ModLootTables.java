@@ -1,11 +1,13 @@
 package de.teamlapen.vampirism.core;
 
+import de.teamlapen.vampirism.world.loot.conditions.WeakHumanHeartLootCondition;
 import net.fabricmc.fabric.api.loot.v2.LootTableEvents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.entries.EmptyLootItem;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.SetItemDamageFunction;
+import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
@@ -79,16 +81,39 @@ public final class ModLootTables {
 
             String ns = id.getNamespace();
             String path = id.getPath();
-            if (!"minecraft".equals(ns)) return;
+            if ("minecraft".equals(ns)) {
+                switch (path) {
+                    case "chests/abandoned_mineshaft" -> tableBuilder.withPool(buildMineshaftPool());
+                    case "chests/jungle_temple" -> tableBuilder.withPool(buildJungleTemplePool());
+                    case "chests/simple_dungeon" -> tableBuilder.withPool(buildDesertPyramidPool());
+                    case "chests/stronghold_corridor" -> tableBuilder.withPool(buildStrongholdCorridorPool());
+                    case "chests/stronghold_library" -> tableBuilder.withPool(buildStrongholdLibraryPool());
+                }
+            }
 
-            switch (path) {
-                case "chests/abandoned_mineshaft" -> tableBuilder.withPool(buildMineshaftPool());
-                case "chests/jungle_temple" -> tableBuilder.withPool(buildJungleTemplePool());
-                case "chests/simple_dungeon" -> tableBuilder.withPool(buildDesertPyramidPool());
-                case "chests/stronghold_corridor" -> tableBuilder.withPool(buildStrongholdCorridorPool());
-                case "chests/stronghold_library" -> tableBuilder.withPool(buildStrongholdLibraryPool());
+            // Prior pools remain in their exact order and retain their original probabilities.
+            // These are new weak-only themed chest opportunities, not replacements of normal hearts.
+            if (isWeakHeartChest(id)) {
+                tableBuilder.withPool(buildWeakHeartChestPool());
             }
         });
+    }
+
+    public static boolean isWeakHeartChest(ResourceLocation id) {
+        return CHEST_VAMPIRE_DUNGEON.equals(id)
+                || CHEST_CRYPT.equals(id)
+                || CHEST_VAMPIRE_HUT.equals(id)
+                || new ResourceLocation("minecraft", "chests/simple_dungeon").equals(id)
+                || new ResourceLocation("minecraft", "chests/abandoned_mineshaft").equals(id);
+    }
+
+    private static LootPool.Builder buildWeakHeartChestPool() {
+        return LootPool.lootPool()
+                .setRolls(ConstantValue.exactly(1))
+                // Disabled means no random roll; condition order is intentional.
+                .when(WeakHumanHeartLootCondition.builder())
+                .when(LootItemRandomChanceCondition.randomChance(0.20F))
+                .add(LootItem.lootTableItem(ModItems.WEAK_HUMAN_HEART));
     }
 
     // ── Vanilla inject pool builders ──────────────────────────────────────────

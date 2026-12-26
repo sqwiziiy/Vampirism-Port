@@ -7,6 +7,7 @@
   "entrypoints": {
     "fabric-gametest": [
       "de.teamlapen.vampirism.gametest.DbnoCoreGameTest",
+      "de.teamlapen.vampirism.gametest.DbnoPoseGameTest",
       "de.teamlapen.vampirism.network.DbnoResurrectionGameTest"
     ]
   },

@@ -1,6 +1,7 @@
 package de.teamlapen.vampirism.client.gui;
 
 import de.teamlapen.vampirism.REFERENCE;
+import de.teamlapen.vampirism.client.gui.hud.HudEditorAccess;
 import de.teamlapen.vampirism.VampirismModFabric;
 import de.teamlapen.vampirism.entity.factions.FactionPlayerHandler;
 import de.teamlapen.vampirism.network.ServerboundSimpleInputPacket;
@@ -39,6 +40,7 @@ public class ScreenEventHandler {
      * Called from VampirismModFabricClient.onInitializeClient()
      */
     public static void init() {
+        HudEditorAccess.registerShortcut();
         // Register AFTER_INIT event for InventoryScreen
         ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
             if (screen instanceof InventoryScreen inventoryScreen) {

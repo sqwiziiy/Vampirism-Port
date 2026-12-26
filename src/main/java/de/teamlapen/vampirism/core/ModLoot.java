@@ -3,6 +3,7 @@ package de.teamlapen.vampirism.core;
 import de.teamlapen.vampirism.world.loot.conditions.StakeCondition;
 import de.teamlapen.vampirism.world.loot.conditions.AdjustableLevelCondition;
 import de.teamlapen.vampirism.world.loot.conditions.TentSpawnerCondition;
+import de.teamlapen.vampirism.world.loot.conditions.WeakHumanHeartLootCondition;
 import de.teamlapen.vampirism.world.loot.functions.AddBookNbtFunction;
 import de.teamlapen.vampirism.world.loot.functions.RefinementSetFunction;
 import de.teamlapen.vampirism.world.loot.functions.SetItemBloodChargeFunction;
@@ -52,6 +53,8 @@ public final class ModLoot {
     public static LootItemFunctionType SET_OIL;
     /** Condition type ID {@code vampirism:is_tent_spawner}. Set after {@link #register()}. */
     public static LootItemConditionType IS_TENT_SPAWNER;
+    /** Runtime per-world condition for experimental weak-human-heart loot. */
+    public static LootItemConditionType WEAK_HUMAN_HEART_LOOT_ENABLED;
 
     private ModLoot() {}
 
@@ -90,5 +93,10 @@ public final class ModLoot {
                 BuiltInRegistries.LOOT_CONDITION_TYPE,
                 new ResourceLocation("vampirism", "is_tent_spawner"),
                 new LootItemConditionType(new TentSpawnerCondition.Serializer()));
+
+        WEAK_HUMAN_HEART_LOOT_ENABLED = Registry.register(
+                BuiltInRegistries.LOOT_CONDITION_TYPE,
+                new ResourceLocation("vampirism", "weak_human_heart_loot_enabled"),
+                new LootItemConditionType(new WeakHumanHeartLootCondition.LootSerializer()));
     }
 }

@@ -8,7 +8,9 @@
   "dependencies": [
     {"project_id": "P7dR8mSH", "dependency_type": "required"},
     {"project_id": "kkmrDlKT", "dependency_type": "required"},
-    {"project_id": "dEn7TIxw", "dependency_type": "optional"}
+    {"project_id": "dEn7TIxw", "dependency_type": "optional"},
+    {"project_id": "mOgUt4GM", "dependency_type": "optional"},
+    {"project_id": "9s6osm5g", "dependency_type": "optional"}
   ],
   "allow_auto_channel": true,
   "versions_that_must_already_exist": ["1.10.15-rc.3"]

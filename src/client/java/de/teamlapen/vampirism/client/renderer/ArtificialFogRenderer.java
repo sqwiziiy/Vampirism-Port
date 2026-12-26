@@ -13,7 +13,10 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.FogRenderer;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.Mth;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.material.FogType;
+import org.joml.Vector3f;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 
@@ -21,10 +24,10 @@ import net.minecraft.world.entity.player.Player;
 public final class ArtificialFogRenderer {
 
     private static final boolean FOG_DIFFUSER_DEBUG = Boolean.getBoolean("vampirism.fogDiffuserDebug");
-    private static final int VAMPIRE_FOG_FADE_TICKS = 60;
-
-    private static int vampireFogTicks = 0;
-    private static boolean insideFog = false;
+    private static final VampireFogState state = new VampireFogState();
+    // Iris copies uniform values on upload; these are sampled on the render thread only.
+    private static final Vector3f packRange = new Vector3f();
+    private static final Vector3f packColor = new Vector3f();
     private static boolean hookAuditLogged = false;
     private static boolean activeFogLogged = false;
     private static boolean inactiveFogLogged = false;
@@ -53,12 +56,9 @@ public final class ArtificialFogRenderer {
 
     private static void onClientTick(Minecraft minecraft) {
         Player player = minecraft.player;
-        if (minecraft.level == null || player == null || !player.isAlive()) {
-            insideFog = false;
-            vampireFogTicks = Math.max(0, vampireFogTicks - 1);
-            return;
-        }
-        if (player.tickCount % 10 == 0) {
+        boolean changed = state.scope(minecraft.level, player != null && player.isAlive() ? player : null);
+        if (!state.hasScope()) return;
+        if (changed || player.tickCount % 10 == 0) {
             BlockPos fogPos = BlockPos.containing(player.getX(), player.getY() + 1.0D, player.getZ());
             boolean artificialFog = VampirismAPI.getVampirismWorld(minecraft.level)
                     .map(world -> world.isInsideArtificialVampireFogArea(fogPos))
@@ -66,14 +66,14 @@ public final class ArtificialFogRenderer {
             boolean vampireBiomeFog = ServerVisualConfig.shouldRenderVampireForestFog(
                     VampirismConfig.CLIENT.renderVampireForestFog.get())
                     && minecraft.level.getBiome(fogPos).is(ModTags.Biomes.IS_VAMPIRE_BIOME);
-            insideFog = artificialFog || vampireBiomeFog;
+            state.setSources(artificialFog, vampireBiomeFog);
             if (FOG_DIFFUSER_DEBUG && artificialFog && !activeFogLogged) {
                 VampirismModFabric.LOGGER.info("[VAMPIRISM FOG DIFFUSER DEBUG] fog_diffuser_regression_guard case={} result={}",
                         "active_fog", "pass");
                 VampirismModFabric.LOGGER.info("[VAMPIRISM FOG DIFFUSER DEBUG] fog_diffuser_regression_guard case={} result={}",
                         "active_fog_hook", "pass");
                 activeFogLogged = true;
-            } else if (FOG_DIFFUSER_DEBUG && !insideFog && activeFogLogged && !inactiveFogLogged) {
+            } else if (FOG_DIFFUSER_DEBUG && !state.inside() && activeFogLogged && !inactiveFogLogged) {
                 VampirismModFabric.LOGGER.info("[VAMPIRISM FOG DIFFUSER DEBUG] fog_diffuser_regression_guard case={} result={}",
                         "cleanup", "pass");
                 VampirismModFabric.LOGGER.info("[VAMPIRISM FOG DIFFUSER DEBUG] fog_diffuser_regression_guard case={} result={}",
@@ -81,11 +81,7 @@ public final class ArtificialFogRenderer {
                 inactiveFogLogged = true;
             }
         }
-        if (insideFog) {
-            vampireFogTicks = Math.min(VAMPIRE_FOG_FADE_TICKS, vampireFogTicks + 1);
-        } else {
-            vampireFogTicks = Math.max(0, vampireFogTicks - 1);
-        }
+        state.tick();
     }
 
     public static void recordMixinApplyProbe(String hook, FogRenderer.FogMode mode) {
@@ -99,23 +95,37 @@ public final class ArtificialFogRenderer {
     }
 
     public static void applyFog(Camera camera, FogRenderer.FogMode mode, float vanillaFarPlaneDistance) {
-        if (vampireFogTicks <= 0 || camera.getEntity() == null) {
-            return;
-        }
-        float multiplier = getFogDistanceMultiplier(camera.getEntity());
-        float fade = ((float) VAMPIRE_FOG_FADE_TICKS) / (float) vampireFogTicks / 1.5F;
-        fade *= multiplier;
-        float near = switch (mode) {
-            case FOG_TERRAIN -> Math.min(vanillaFarPlaneDistance * 0.75F, 6.0F * fade);
-            case FOG_SKY -> 0.0F;
-        };
-        float far = Math.min(vanillaFarPlaneDistance, 50.0F * fade);
-        RenderSystem.setShaderFogStart(near);
-        RenderSystem.setShaderFogEnd(far);
-        if (FOG_DIFFUSER_DEBUG) {
-            VampirismModFabric.LOGGER.debug("[VAMPIRISM FOG DIFFUSER DEBUG] fog_diffuser_active_fog_render_apply mode={} ticks={} near={} far={} multiplier={}",
-                    mode, vampireFogTicks, near, far, multiplier);
-        }
+        if (!applies(camera)) return;
+        float fade = state.fade(getFogDistanceMultiplier(camera.getEntity()));
+        RenderSystem.setShaderFogStart(mode == FogRenderer.FogMode.FOG_SKY ? 0F : VampireFogState.near(vanillaFarPlaneDistance, fade));
+        RenderSystem.setShaderFogEnd(VampireFogState.far(vanillaFarPlaneDistance, fade));
+    }
+
+    private static boolean applies(Camera camera) {
+        Minecraft mc = Minecraft.getInstance();
+        if (state.ticks() == 0 || !state.owns(mc.level, mc.player) || !mc.player.isAlive()
+                || camera == null || camera.getEntity() == null) return false;
+        Entity view = camera.getEntity();
+        // Vanilla chooses medium/effect fog before ordinary air, also for spectators.
+        return VampireFogState.airAllowed(camera.getFluidInCamera() == FogType.NONE,
+                view instanceof LivingEntity living && (living.hasEffect(MobEffects.BLINDNESS) || living.hasEffect(MobEffects.DARKNESS)));
+    }
+
+    /** Terrain range in blocks; all-zero is disabled. Read live state so a shader reload cannot inherit the last draw. */
+    public static Vector3f packTerrainRange() {
+        Minecraft mc = Minecraft.getInstance();
+        Camera camera = mc.gameRenderer.getMainCamera();
+        if (!applies(camera)) return packRange.zero();
+        // LevelRenderer#renderLevel passes max(renderDistance, 32) to setupFog(FOG_TERRAIN).
+        float distance = Math.max(mc.gameRenderer.getRenderDistance(), 32F);
+        float fade = state.fade(getFogDistanceMultiplier(camera.getEntity()));
+        return packRange.set(VampireFogState.near(distance, fade), VampireFogState.far(distance, fade),
+                RenderSystem.getShaderFogShape().getIndex());
+    }
+
+    public static Vector3f packTerrainColor() {
+        float[] c = RenderSystem.getShaderFogColor();
+        return packColor.set(c[0], c[1], c[2]);
     }
 
     private static float getFogDistanceMultiplier(Entity entity) {
@@ -135,10 +145,10 @@ public final class ArtificialFogRenderer {
     }
 
     public static boolean isInsideFogForDebug() {
-        return insideFog;
+        return state.inside();
     }
 
     public static int getVampireFogTicksForDebug() {
-        return Mth.clamp(vampireFogTicks, 0, VAMPIRE_FOG_FADE_TICKS);
+        return state.ticks();
     }
 }

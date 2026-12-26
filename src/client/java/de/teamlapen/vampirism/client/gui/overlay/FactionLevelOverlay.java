@@ -1,8 +1,9 @@
 package de.teamlapen.vampirism.client.gui.overlay;
 
+import de.teamlapen.vampirism.client.gui.hud.HudArt;
+import de.teamlapen.vampirism.client.gui.hud.HudConfig;
 import de.teamlapen.vampirism.api.entity.factions.IPlayableFaction;
 import de.teamlapen.vampirism.entity.factions.FactionPlayerHandler;
-import de.teamlapen.vampirism.config.VampirismConfig;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
@@ -57,18 +58,8 @@ public final class FactionLevelOverlay {
                 text = String.valueOf(handler.getCurrentLevel());
             }
 
-            int x = (mc.getWindow().getGuiScaledWidth() - mc.font.width(text)) / 2
-                    + VampirismConfig.CLIENT.guiLevelOffsetX.get();
-            int y = mc.getWindow().getGuiScaledHeight() - VampirismConfig.CLIENT.guiLevelOffsetY.get();
-            int color = faction.getColor();
-
-            // 4-directional black outline
-            graphics.drawString(mc.font, text, x + 1, y, 0, false);
-            graphics.drawString(mc.font, text, x - 1, y, 0, false);
-            graphics.drawString(mc.font, text, x, y + 1, 0, false);
-            graphics.drawString(mc.font, text, x, y - 1, 0, false);
-            // Main text in faction colour
-            graphics.drawString(mc.font, text, x, y, color, false);
+            HudArt.level(graphics, HudConfig.edit().layout(), mc.getWindow().getGuiScaledWidth(),
+                    mc.getWindow().getGuiScaledHeight(), text, faction.getColor());
         });
     }
 }

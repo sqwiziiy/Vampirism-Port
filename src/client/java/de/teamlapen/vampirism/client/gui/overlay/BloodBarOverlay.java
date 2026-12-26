@@ -1,12 +1,13 @@
 package de.teamlapen.vampirism.client.gui.overlay;
 
+import de.teamlapen.vampirism.client.gui.hud.HudArt;
+import de.teamlapen.vampirism.client.gui.hud.HudConfig;
 import de.teamlapen.vampirism.entity.player.vampire.VampirePlayer;
 import de.teamlapen.vampirism.util.Helper;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.NotNull;
 
 /**
@@ -28,9 +29,6 @@ import org.jetbrains.annotations.NotNull;
 @Environment(EnvType.CLIENT)
 public final class BloodBarOverlay {
 
-    private static final ResourceLocation ICONS =
-            new ResourceLocation("vampirism", "textures/gui/icons.png");
-
     private BloodBarOverlay() {}
 
     /**
@@ -46,36 +44,8 @@ public final class BloodBarOverlay {
         if (!Helper.isVampire(mc.player)) return;
         if (!mc.gameMode.canHurtPlayer()) return;
 
-        VampirePlayer.getOpt(mc.player).map(VampirePlayer::getBloodStats).ifPresent(stats -> {
-            int blood    = stats.getBloodLevel();
-            int maxBlood = stats.getMaxBlood();
-
-            // Extended blood (above-20 overflow row)
-            int blood2    = blood    - 20;
-            int maxBlood2 = maxBlood - 20;
-
-            int left = mc.getWindow().getGuiScaledWidth() / 2 + 91;
-
-            for (int i = 0; i < 10; ++i) {
-                int idx = i * 2 + 1;
-                int x   = left - i * 8 - 9;
-
-                // Background (empty container)
-                graphics.blit(ICONS, x, top, 0, idx <= maxBlood2 ? 9 : 0, 9, 9);
-
-                // Foreground (filled drops)
-                if (idx < blood) {
-                    // Full drop
-                    graphics.blit(ICONS, x, top, 9, idx < blood2 ? 9 : 0, 9, 9);
-                    if (idx == blood2) {
-                        // Half-extended drop on boundary
-                        graphics.blit(ICONS, x, top, 18, 9, 9, 9);
-                    }
-                } else if (idx == blood) {
-                    // Half drop
-                    graphics.blit(ICONS, x, top, 18, 0, 9, 9);
-                }
-            }
-        });
+        VampirePlayer.getOpt(mc.player).map(VampirePlayer::getBloodStats).ifPresent(stats ->
+                HudArt.blood(graphics, HudConfig.edit().layout(), mc.getWindow().getGuiScaledWidth(),
+                        mc.getWindow().getGuiScaledHeight(), top, stats.getBloodLevel(), stats.getMaxBlood()));
     }
 }

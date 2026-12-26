@@ -13,6 +13,13 @@ import java.util.function.Supplier;
 
 /** A typed, source-documented setting backed by an existing Vampirism config value. */
 public final class ConfigSetting<T> {
+    /** Editor types reflect the on-disk parser, not necessarily the runtime holder's Java type. */
+    public enum Kind { BOOLEAN, INTEGER, DECIMAL, ENUM, TEXT }
+
+    private final Kind kind;
+    private final double minimum;
+    private final double maximum;
+    private final List<String> choices;
     private final String key;
     private final String group;
     private final String forgeKey;
@@ -27,13 +34,15 @@ public final class ConfigSetting<T> {
 
     private ConfigSetting(String key, String group, String forgeKey, String description, String range,
                           String restartScope, VampirismConfig.ConfigValue<T> value,
+                          Kind kind, double minimum, double maximum, List<String> choices,
                           Function<String, T> parser, Predicate<T> validator, Function<T, String> formatter) {
         this(key, group, forgeKey, description, range, restartScope, value, value::defaultValue,
-                parser, validator, formatter);
+                kind, minimum, maximum, choices, parser, validator, formatter);
     }
 
     private ConfigSetting(String key, String group, String forgeKey, String description, String range,
                           String restartScope, VampirismConfig.ConfigValue<T> value, Supplier<T> defaultSupplier,
+                          Kind kind, double minimum, double maximum, List<String> choices,
                           Function<String, T> parser, Predicate<T> validator, Function<T, String> formatter) {
         this.key = key;
         this.group = group;
@@ -43,6 +52,10 @@ public final class ConfigSetting<T> {
         this.restartScope = restartScope;
         this.value = value;
         this.defaultSupplier = defaultSupplier;
+        this.kind = kind;
+        this.minimum = minimum;
+        this.maximum = maximum;
+        this.choices = List.copyOf(choices);
         this.parser = parser;
         this.validator = validator;
         this.formatter = formatter;
@@ -51,7 +64,7 @@ public final class ConfigSetting<T> {
     public static ConfigSetting<Boolean> bool(String key, String group, String forgeKey, String description,
                                                String restartScope, VampirismConfig.ConfigValue<Boolean> value) {
         return new ConfigSetting<>(key, group, forgeKey, description, "true or false", restartScope, value,
-                raw -> {
+                Kind.BOOLEAN, Double.NaN, Double.NaN, List.of(), raw -> {
                     String normalized = raw.trim().toLowerCase(Locale.ROOT);
                     if (normalized.equals("true")) return true;
                     if (normalized.equals("false")) return false;
@@ -64,7 +77,7 @@ public final class ConfigSetting<T> {
                                                           VampirismConfig.ConfigValue<Boolean> value,
                                                           Supplier<Boolean> defaultSupplier) {
         return new ConfigSetting<>(key, group, forgeKey, description, "true or false", restartScope, value,
-                defaultSupplier, raw -> {
+                defaultSupplier, Kind.BOOLEAN, Double.NaN, Double.NaN, List.of(), raw -> {
                     String normalized = raw.trim().toLowerCase(Locale.ROOT);
                     if (normalized.equals("true")) return true;
                     if (normalized.equals("false")) return false;
@@ -76,15 +89,36 @@ public final class ConfigSetting<T> {
                                                  String range, String restartScope,
                                                  VampirismConfig.ConfigValue<Integer> value, int minimum, int maximum) {
         return new ConfigSetting<>(key, group, forgeKey, description, range, restartScope, value,
-                raw -> Integer.parseInt(raw.trim()), parsed -> parsed >= minimum && parsed <= maximum, String::valueOf);
+                Kind.INTEGER, minimum, maximum, List.of(), raw -> Integer.parseInt(raw.trim()), parsed -> parsed >= minimum && parsed <= maximum, String::valueOf);
     }
 
     public static ConfigSetting<Double> decimal(String key, String group, String forgeKey, String description,
                                                 String range, String restartScope,
                                                 VampirismConfig.ConfigValue<Double> value, double minimum, double maximum) {
-        return new ConfigSetting<>(key, group, forgeKey, description, range, restartScope, value,
-                raw -> Double.parseDouble(raw.trim()),
+        return decimalWithDefault(key, group, forgeKey, description, range, restartScope, value,
+                minimum, maximum, value::defaultValue);
+    }
+
+    public static ConfigSetting<Double> decimalWithDefault(String key, String group, String forgeKey, String description,
+                                                            String range, String restartScope,
+                                                            VampirismConfig.ConfigValue<Double> value, double minimum,
+                                                            double maximum, Supplier<Double> defaultSupplier) {
+        return new ConfigSetting<>(key, group, forgeKey, description, range, restartScope, value, defaultSupplier,
+                Kind.DECIMAL, minimum, maximum, List.of(), raw -> Double.parseDouble(raw.trim()),
                 parsed -> Double.isFinite(parsed) && parsed >= minimum && parsed <= maximum, String::valueOf);
+    }
+
+    /** An existing integer-seconds file key extended to accept fractional seconds.
+     * Keep integral values serialized without a fractional suffix for compatibility
+     * with readers from before the extension. Other decimal settings are unchanged.
+     */
+    public static ConfigSetting<Double> fractionalSeconds(String key, String group, String forgeKey, String description,
+                                                          String range, String restartScope,
+                                                          VampirismConfig.ConfigValue<Double> value, double minimum, double maximum) {
+        return new ConfigSetting<>(key, group, forgeKey, description, range, restartScope, value,
+                Kind.DECIMAL, minimum, maximum, List.of(), raw -> Double.parseDouble(raw.trim()),
+                parsed -> Double.isFinite(parsed) && parsed >= minimum && parsed <= maximum,
+                parsed -> java.math.BigDecimal.valueOf(parsed).stripTrailingZeros().toPlainString());
     }
 
     /** Forge exposes this option as an integer, while existing Fabric callers use a double holder. */
@@ -92,7 +126,7 @@ public final class ConfigSetting<T> {
                                                           String range, String restartScope,
                                                           VampirismConfig.ConfigValue<Double> value, int minimum, int maximum) {
         return new ConfigSetting<>(key, group, forgeKey, description, range, restartScope, value,
-                raw -> (double) Integer.parseInt(raw.trim()),
+                Kind.INTEGER, minimum, maximum, List.of(), raw -> (double) Integer.parseInt(raw.trim()),
                 parsed -> Double.isFinite(parsed) && parsed >= minimum && parsed <= maximum
                         && parsed == Math.rint(parsed), integerValue -> Integer.toString(integerValue.intValue()));
     }
@@ -102,7 +136,7 @@ public final class ConfigSetting<T> {
                                                        String range, String restartScope,
                                                        VampirismConfig.ConfigValue<Float> value, double minimum, double maximum) {
         return new ConfigSetting<>(key, group, forgeKey, description, range, restartScope, value,
-                raw -> {
+                Kind.DECIMAL, minimum, maximum, List.of(), raw -> {
                     double parsed = Double.parseDouble(raw.trim());
                     if (!Double.isFinite(parsed) || parsed < minimum || parsed > maximum || !Float.isFinite((float) parsed)) {
                         throw new IllegalArgumentException("outside finite float range");
@@ -118,7 +152,7 @@ public final class ConfigSetting<T> {
                                                                     Class<E> enumType) {
         List<String> accepted = Arrays.stream(enumType.getEnumConstants()).map(Enum::name).toList();
         return new ConfigSetting<>(key, group, forgeKey, description, choices, restartScope, value,
-                raw -> Enum.valueOf(enumType, raw.trim().toUpperCase(Locale.ROOT)),
+                Kind.ENUM, Double.NaN, Double.NaN, accepted, raw -> Enum.valueOf(enumType, raw.trim().toUpperCase(Locale.ROOT)),
                 parsed -> accepted.contains(parsed.name()),
                 Enum::name);
     }
@@ -128,9 +162,29 @@ public final class ConfigSetting<T> {
                                                               VampirismConfig.ConfigValue<List<String>> value) {
         return new ConfigSetting<>(key, group, forgeKey, description,
                 "comma-separated Minecraft resource identifiers", restartScope, value,
-                ConfigSetting::parseResourceIds,
+                Kind.TEXT, Double.NaN, Double.NaN, List.of(), ConfigSetting::parseResourceIds,
                 ids -> ids != null && ids.stream().allMatch(ConfigSetting::isResourceId),
                 ids -> String.join(",", ids));
+    }
+
+    /** Legacy DBNO damage message IDs are not namespaced resource IDs and the list cannot be empty. */
+    public static ConfigSetting<List<String>> damageMessageIdList(String key, String group, String forgeKey,
+                                                                 String description, String restartScope,
+                                                                 VampirismConfig.ConfigValue<List<String>> value) {
+        return new ConfigSetting<>(key, group, forgeKey, description,
+                "nonempty comma-separated damage message IDs (letters, digits, _, ., -)", restartScope, value,
+                Kind.TEXT, Double.NaN, Double.NaN, List.of(), raw -> {
+                    List<String> ids = Arrays.stream(raw.split(",", -1)).map(String::trim).toList();
+                    if (ids.stream().anyMatch(id -> !isDamageMessageId(id))) {
+                        throw new IllegalArgumentException("expected nonempty damage message IDs");
+                    }
+                    return ids.stream().distinct().toList();
+                }, ids -> ids != null && !ids.isEmpty() && ids.stream().allMatch(ConfigSetting::isDamageMessageId),
+                ids -> String.join(",", ids));
+    }
+
+    private static boolean isDamageMessageId(String value) {
+        return value.matches("[A-Za-z0-9_.-]+");
     }
 
     private static List<String> parseResourceIds(String raw) {
@@ -150,15 +204,31 @@ public final class ConfigSetting<T> {
         String raw = properties.getProperty(key);
         if (raw == null) return;
         try {
-            T parsed = parser.apply(raw);
-            if (!validator.test(parsed)) throw new IllegalArgumentException("outside " + range);
-            value.set(parsed);
+            value.set(parseValidated(raw));
         } catch (RuntimeException exception) {
             logger.warn("Invalid value for {} in {}; using default {} ({})", key, file,
                     formatDefault(), exception.getMessage());
             value.reset();
         }
     }
+
+    private T parseValidated(String raw) {
+        if (raw == null) throw new IllegalArgumentException("missing value");
+        T parsed = parser.apply(raw);
+        if (!validator.test(parsed)) throw new IllegalArgumentException("outside " + range);
+        return parsed;
+    }
+
+    /** Validate and canonicalize an editor value without touching runtime state. */
+    public String normalize(String raw) {
+        return formatter.apply(parseValidated(raw));
+    }
+
+    public Kind kind() { return kind; }
+    public double min() { return minimum; }
+    public double max() { return maximum; }
+    public List<String> choices() { return choices; }
+    public String formatCurrent() { return formatter.apply(value.get()); }
 
     public void reset() {
         value.set(defaultSupplier.get());

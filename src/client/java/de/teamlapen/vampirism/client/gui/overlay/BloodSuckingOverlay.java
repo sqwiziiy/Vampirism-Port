@@ -1,5 +1,7 @@
 package de.teamlapen.vampirism.client.gui.overlay;
 
+import de.teamlapen.vampirism.client.gui.hud.HudArt;
+import de.teamlapen.vampirism.client.gui.hud.HudConfig;
 import java.lang.ref.WeakReference;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -20,7 +22,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.player.Player;
@@ -114,7 +115,7 @@ public final class BloodSuckingOverlay {
         int height = minecraft.getWindow().getGuiScaledHeight();
         if (ServerVisualConfig.showFeedingTargetBloodAmount()) {
             BloodTargetInfo targetInfo = getTargetInfo(player, vampire.getFeedingTargetId());
-            if (targetInfo != null) renderBloodAmount(graphics, minecraft, width, height, targetInfo);
+            if (targetInfo != null) renderBloodAmount(graphics, width, height, targetInfo);
         }
         renderFeedProgress(graphics, width, height);
     }
@@ -137,26 +138,14 @@ public final class BloodSuckingOverlay {
     }
 
     private static void renderFeedProgress(@NotNull GuiGraphics graphics, int width, int height) {
-        int x = width / 2 - 8;
-        int y = height / 2 + 12;
         int progressWidth = (int) ((feedTicks / (float) FEED_TIMER) * 14.0F) + 2;
-        graphics.blit(ICONS, x, y, 0, 19, 16, 2);
-        graphics.blit(ICONS, x, y, 16, 19, progressWidth, 2);
+        HudArt.progress(graphics, HudConfig.edit().layout(), width, height, progressWidth);
     }
 
-    private static void renderBloodAmount(@NotNull GuiGraphics graphics, @NotNull Minecraft minecraft,
-                                          int width, int height, @NotNull BloodTargetInfo info) {
-        int barWidth = 36;
-        int x = width / 2 - barWidth / 2;
-        int y = height / 2 + 17;
-        int filled = Math.round((barWidth - 2) * Mth.clamp(info.relative, 0F, 1F));
-        int fillColor = info.color == 0x099022 ? 0xCC229933 : 0xCCAA1111;
-        graphics.fill(x, y, x + barWidth, y + 5, 0x99000000);
-        graphics.fill(x + 1, y + 1, x + 1 + filled, y + 4, fillColor);
-        if (info.current >= 0 && info.max > 0) {
-            String text = info.current + "/" + info.max;
-            graphics.drawString(minecraft.font, text, width / 2 - minecraft.font.width(text) / 2, y + 7, 0xFFE6E6E6, true);
-        }
+    private static void renderBloodAmount(@NotNull GuiGraphics graphics, int width, int height,
+                                          @NotNull BloodTargetInfo info) {
+        String text = info.current >= 0 && info.max > 0 ? info.current + "/" + info.max : null;
+        HudArt.target(graphics, HudConfig.edit().layout(), width, height, info.relative, info.color, text);
     }
 
     private static @Nullable BloodTargetInfo getTargetInfo(@NotNull LocalPlayer player, int targetId) {

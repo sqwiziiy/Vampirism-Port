@@ -43,6 +43,9 @@
     "terrablender": [
       "de.teamlapen.vampirism.world.VampirismTerraBlenderPlugin"
     ],
+    "modmenu": [
+      "de.teamlapen.vampirism.client.compat.modmenu.VampirismModMenu"
+    ],
     "jei_mod_plugin": [
       "de.teamlapen.vampirism.client.compat.jei.VampirismJeiPlugin"
     ],
