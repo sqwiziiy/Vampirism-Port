@@ -10,6 +10,7 @@
       "de.teamlapen.vampirism.network.MinionNamePersistenceGameTest",
       "de.teamlapen.vampirism.network.VampireRageRefinementGameTest",
       "de.teamlapen.vampirism.network.BloodFeedingFluidGameTest",
+      "de.teamlapen.vampirism.network.AdvancedBiterGameTest",
       "de.teamlapen.vampirism.entity.player.vampire.FeedingPermissionGameTest",
       "de.teamlapen.vampirism.network.Rc1GameplayHotfixGameTest",
       "de.teamlapen.vampirism.gametest.BloodContainerItemModelStateGameTest",

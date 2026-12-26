@@ -7,6 +7,7 @@ import de.teamlapen.vampirism.VampirismModFabric;
 import de.teamlapen.vampirism.api.entity.IBiteableEntity;
 import de.teamlapen.vampirism.api.entity.IExtendedCreatureVampirism;
 import de.teamlapen.vampirism.client.core.ModKeys;
+import de.teamlapen.vampirism.client.renderer.ServerVisualConfig;
 import de.teamlapen.vampirism.core.VampirismComponents;
 import de.teamlapen.vampirism.entity.player.vampire.VampirePlayer;
 import de.teamlapen.vampirism.network.ServerboundSimpleInputPacket;
@@ -109,12 +110,11 @@ public final class BloodSuckingOverlay {
             return;
         }
 
-        BloodTargetInfo targetInfo = getTargetInfo(player, vampire.getFeedingTargetId());
-
         int width = minecraft.getWindow().getGuiScaledWidth();
         int height = minecraft.getWindow().getGuiScaledHeight();
-        if (targetInfo != null) {
-            renderBloodAmount(graphics, minecraft, width, height, targetInfo);
+        if (ServerVisualConfig.showFeedingTargetBloodAmount()) {
+            BloodTargetInfo targetInfo = getTargetInfo(player, vampire.getFeedingTargetId());
+            if (targetInfo != null) renderBloodAmount(graphics, minecraft, width, height, targetInfo);
         }
         renderFeedProgress(graphics, width, height);
     }

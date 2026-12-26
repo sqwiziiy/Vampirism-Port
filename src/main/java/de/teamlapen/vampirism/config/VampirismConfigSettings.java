@@ -186,8 +186,14 @@ final class VampirismConfigSettings {
 
     static List<ConfigSetting<?>> server() {
         return List.of(
+                ConfigSetting.bool("factionAllyAssist", "combat", "port-specific",
+                        "Nearby idle hunters and vampires defend attacked allies; false restores original Forge retaliation",
+                        WORLD_RESTART, VampirismConfig.SERVER.factionAllyAssist),
                 ConfigSetting.bool("factionColorInChat", "display", "server.factionColorInChat",
                         "Color player names by faction in chat", WORLD_RESTART, VampirismConfig.SERVER.factionColorInChat),
+                ConfigSetting.bool("showFeedingTargetBloodAmount", "display", "port-specific",
+                        "Show the extra target blood bar and current/max while feeding; does not change bite progress",
+                        WORLD_RESTART, VampirismConfig.SERVER.showFeedingTargetBloodAmount),
                 ConfigSetting.bool("lordPrefixInChat", "display", "server.lordPrefixInChat",
                         "Show the lord title before a faction player's name", WORLD_RESTART, VampirismConfig.SERVER.lordPrefixInChat),
                 ConfigSetting.bool("infoAboutGuideAPI", "integrations", "server.infoAboutGuideAPI",

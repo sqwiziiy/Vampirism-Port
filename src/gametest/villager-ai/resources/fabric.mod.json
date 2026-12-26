@@ -10,7 +10,8 @@
       "de.teamlapen.vampirism.blockentity.HunterCapturePopulationGameTest",
       "de.teamlapen.vampirism.gametest.ConvertedVillagerHostilesGameTest",
       "de.teamlapen.vampirism.gametest.ConvertedVillagerScheduleGameTest",
-      "de.teamlapen.vampirism.entity.hunter.FactionTargetingParityGameTest"
+      "de.teamlapen.vampirism.entity.hunter.FactionTargetingParityGameTest",
+      "de.teamlapen.vampirism.entity.FactionAllyAssistGameTest"
     ]
   },
   "depends": {

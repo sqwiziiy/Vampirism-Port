@@ -114,7 +114,7 @@ public class ExtendedCreature implements IExtendedCreatureVampirism, AutoSyncedC
         int amt = Math.max(1, maxBlood / divisor);
         if (amt >= blood) {
             if (blood > 1 && biter.isAdvancedBiter()) {
-                amt = blood - 1; // leave 1 so advanced biter can keep sucking
+                amt = blood - 1; // leave 1 so the current feeding session stops without killing the creature
             } else {
                 amt = blood;
             }

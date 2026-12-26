@@ -619,7 +619,7 @@ public class VampirePlayer implements IVampirePlayer, AutoSyncedComponent, IPlay
     }
 
     @Override public int getTicksInSun() { return ticksInSun; }
-    @Override public boolean isAdvancedBiter() { return false; /* Phase 6+: skill */ }
+    @Override public boolean isAdvancedBiter() { return getSpecialAttributes().advanced_biter; }
     @Override public boolean isAutoFillEnabled() { return false; /* Phase 6+: config */ }
     @Override public boolean isDBNO() { return dbnoTimer >= 0; }
     @Override

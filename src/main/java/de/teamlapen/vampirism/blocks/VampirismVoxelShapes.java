@@ -7,7 +7,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.stream.Stream;
 
-/** Pinned Forge voxel geometry used by the bounded RC2-A5 parity fixes. */
+/** Pinned Forge voxel geometry for the decorative blocks. */
 public final class VampirismVoxelShapes {
     public static final VoxelShape VAMPIRE_RACK = Block.box(3, 0, 0, 13, 15.55, 3.23);
 
@@ -21,6 +21,23 @@ public final class VampirismVoxelShapes {
             Block.box(2, 10, 6, 7, 12, 8), Block.box(7, 10, 2, 9, 12, 16), Block.box(9, 10, 12, 14, 12, 14),
             Block.box(2, 10, 12, 7, 12, 14), Block.box(11, 4, 0, 14, 6, 2), Block.box(2, 4, 0, 5, 6, 2),
             Block.box(7, 4, 0, 9, 6, 2));
+
+    public static final VoxelShape TOMBSTONE1 = union(
+            Block.box(2, 0, 2, 14, 1, 7), Block.box(3, 1, 3, 13, 9, 6),
+            Block.box(4, 9, 3, 12, 10, 6), Block.box(6, 10, 3, 10, 11, 6));
+
+    public static final VoxelShape TOMBSTONE2 = union(
+            Block.box(2, 0, 2, 14, 2, 7), Block.box(3, 2, 3, 13, 14, 6),
+            Block.box(4, 14, 3, 12, 15, 6), Block.box(6, 15, 3, 10, 16, 6));
+
+    public static final VoxelShape TOMBSTONE3 = union(
+            Block.box(2, 0, 2, 14, 2, 10), Block.box(4, 2, 4, 12, 14, 8),
+            Block.box(0, 14, 4, 16, 18, 8), Block.box(5, 18, 4, 11, 20, 8),
+            Block.box(4, 20, 4, 12, 26, 8), Block.box(5, 26, 4, 11, 27, 8));
+
+    public static final VoxelShape TOMBSTONE3_MAIN = Shapes.join(TOMBSTONE3, Shapes.block(), BooleanOp.AND);
+    public static final VoxelShape TOMBSTONE3_SUB = Shapes.join(TOMBSTONE3,
+            Shapes.block().move(0, 1, 0), BooleanOp.AND).move(0, -1, 0);
 
     public static final VoxelShape CROSS_MAIN = union(
             Block.box(1, 0, 1, 15, 2, 15), Block.box(3, 2, 3, 13, 3, 13), Block.box(6, 3, 6, 10, 16, 10));

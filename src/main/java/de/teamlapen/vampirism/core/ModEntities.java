@@ -316,7 +316,9 @@ public final class ModEntities {
         CROSSBOW_ARROW = register("crossbow_arrow",
                 FabricEntityTypeBuilder.<CrossbowArrowEntity>create(MobCategory.MISC, CrossbowArrowEntity::new)
                         .dimensions(EntityDimensions.fixed(0.5F, 0.5F))
-                        .trackable(4, 20, true)
+                        .trackRangeChunks(4) // vanilla arrow tracking distance; trackable(...) takes blocks
+                        .trackedUpdateRate(20)
+                        .forceTrackedVelocityUpdates(true)
                         .build());
 
         SOUL_ORB = register("soul_orb",

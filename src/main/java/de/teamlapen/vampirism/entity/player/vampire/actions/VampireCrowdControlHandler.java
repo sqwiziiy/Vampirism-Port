@@ -57,6 +57,13 @@ public final class VampireCrowdControlHandler {
         knockAway(mob, source, 1.5D);
     }
 
+    /** New group-defense goals must not reacquire the source of active fear. */
+    public static boolean isFearedOf(@NotNull Mob mob, @NotNull LivingEntity source) {
+        FearedMob state = FEARED_MOBS.get(mob.getUUID());
+        return state != null && state.dimension.equals(mob.level().dimension())
+                && state.source.equals(source.getUUID());
+    }
+
     public static void tick(@NotNull ServerLevel level) {
         tickFrozen(level);
         tickFeared(level);

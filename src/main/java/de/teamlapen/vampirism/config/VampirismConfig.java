@@ -741,6 +741,7 @@ public class VampirismConfig {
         public final ConfigValue<Boolean> skeletonIgnoreVampire = new ConfigValue<>(true);
         public final ConfigValue<Boolean> creeperIgnoreVampire = new ConfigValue<>(true);
         public final ConfigValue<Boolean> golemAttackNonVillageFaction = new ConfigValue<>(true);
+        public final ConfigValue<Boolean> factionAllyAssist = new ConfigValue<>(true);
         public final ConfigValue<Boolean> infoAboutGuideAPI = new ConfigValue<>(true);
         public final ConfigValue<Boolean> pvpOnlyBetweenFactions = new ConfigValue<>(false);
         public final ConfigValue<Boolean> pvpOnlyBetweenFactionsIncludeHumans = new ConfigValue<>(false);
@@ -754,6 +755,7 @@ public class VampirismConfig {
         public final ConfigValue<Double> vpFireVulnerabilityMod = new ConfigValue<>(3.0);
         public final ConfigValue<Integer> vpDbnoDurationSeconds = new ConfigValue<>(60);
         public final ConfigValue<List<String>> immortalFromDamageSources = new ConfigValue<>(DEFAULT_DBNO_IMMORTAL_DAMAGE_SOURCES);
+        public final ConfigValue<Boolean> showFeedingTargetBloodAmount = new ConfigValue<>(true);
         public final ConfigValue<Boolean> factionColorInChat = new ConfigValue<>(true);
         public final ConfigValue<Boolean> lordPrefixInChat = new ConfigValue<>(true);
         public final ConfigValue<FactionDisplayMode> chatFactionColorMode = new ConfigValue<>(FactionDisplayMode.LEGACY);

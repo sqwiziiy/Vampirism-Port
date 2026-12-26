@@ -530,6 +530,7 @@ public class BasicVampireEntity extends VampireBaseEntity implements IBasicVampi
         this.targetSelector.addGoal(3, new HurtByTargetGoal(this));
         this.targetSelector.addGoal(4, new AttackVillageGoal<>(this));
         this.targetSelector.addGoal(4, new DefendVillageGoal<>(this));
+        this.registerFactionAllyAssistGoal(5);
         this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(this, Player.class, 5, true, false,
                 VampirismAPI.factionRegistry().getPredicate(getFaction(), true, false, true, false, null)));
         Predicate<LivingEntity> mobPredicate = VampirismAPI.factionRegistry()

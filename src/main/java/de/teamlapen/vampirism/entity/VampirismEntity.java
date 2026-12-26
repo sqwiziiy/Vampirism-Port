@@ -81,6 +81,11 @@ public abstract class VampirismEntity extends PathfinderMob implements IEntityWi
     private boolean moveTowardsRestrictionAdded = false;
     private int moveTowardsRestrictionPrio = -1;
     private boolean doImobConversion;
+    // Mob invokes registerGoals from its constructor, so don't reset this field
+    // with an explicit initializer after the subclass has installed the goal.
+    @Nullable
+    private FactionAllyAssistGoal factionAllyAssistGoal;
+
     /**
      * Counter which reaches zero every 70 to 120 ticks.
      */
@@ -89,6 +94,37 @@ public abstract class VampirismEntity extends PathfinderMob implements IEntityWi
     protected VampirismEntity(@NotNull EntityType<? extends VampirismEntity> type, @NotNull Level world) {
         super(type, world);
         this.moveTowardsRestriction = new MoveTowardsRestrictionGoal(this, 1.0F);
+    }
+
+    protected final void registerFactionAllyAssistGoal(int priority) {
+        if (FactionAllyAssistGoal.isCombatNpc(this)) {
+            this.factionAllyAssistGoal = new FactionAllyAssistGoal(this);
+            this.targetSelector.addGoal(priority, this.factionAllyAssistGoal);
+        }
+    }
+
+    @Nullable
+    FactionAllyAssistGoal getFactionAllyAssistGoal() {
+        return this.factionAllyAssistGoal;
+    }
+
+    @Override
+    public boolean hurt(@NotNull DamageSource source, float amount) {
+        // Only the four ordinary combat-NPC families install this goal.
+        boolean observe = amount > 0 && factionAllyAssistGoal != null
+                && VampirismConfig.SERVER.factionAllyAssist.get()
+                && this.level() instanceof ServerLevel
+                && source.getEntity() instanceof LivingEntity;
+        float healthBefore = observe ? this.getHealth() : 0;
+        float absorptionBefore = observe ? this.getAbsorptionAmount() : 0;
+        boolean hurt = super.hurt(source, amount);
+        // React after successful vanilla/Fabric admission and actual loss
+        // (including lethal hits and absorption), never a blocked/zero hit.
+        if (observe && hurt && (this.getHealth() < healthBefore || this.getAbsorptionAmount() < absorptionBefore)
+                && source.getEntity() instanceof LivingEntity attacker) {
+            factionAllyAssistGoal.alertNearby(attacker);
+        }
+        return hurt;
     }
 
     @Override

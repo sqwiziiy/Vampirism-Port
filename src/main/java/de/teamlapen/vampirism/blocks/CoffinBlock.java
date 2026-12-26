@@ -38,7 +38,6 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.pathfinder.PathComputationType;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.BooleanOp;
@@ -349,23 +348,19 @@ public class CoffinBlock extends BaseEntityBlock {
      */
     public static void setCoffinSleepPosition(@NotNull Player player, @NotNull BlockPos blockPos,
                                                @NotNull BlockState state) {
-        if (state.getValue(VERTICAL)) {
+        CoffinSleepPlacement placement = CoffinSleepPlacement.atHead(blockPos,
+                state.getValue(VERTICAL), state.getValue(HORIZONTAL_FACING));
+        if (placement == null) {
+            return;
+        }
+        if (placement.vertical()) {
             player.setPose(Pose.STANDING);
-            double x, z;
-            switch (state.getValue(HORIZONTAL_FACING)) {
-                case NORTH -> { x = 0.5; z = 0.3; player.yBodyRot = player.yHeadRot = 0;   }
-                case EAST  -> { x = 0.7; z = 0.5; player.yBodyRot = player.yHeadRot = 90;  }
-                case SOUTH -> { x = 0.5; z = 0.7; player.yBodyRot = player.yHeadRot = 180; }
-                case WEST  -> { x = 0.3; z = 0.5; player.yBodyRot = player.yHeadRot = 270; }
-                default    -> { return; }
-            }
-            player.setPos(blockPos.getX() + x, blockPos.getY() - 0.05, blockPos.getZ() + z);
-            player.setBoundingBox(new AABB(
-                    blockPos.getX() + x - 0.2, blockPos.getY() + 0.15, blockPos.getZ() + z - 0.2,
-                    blockPos.getX() + x + 0.2, blockPos.getY() + 1.3,  blockPos.getZ() + z + 0.2));
+            player.yBodyRot = player.yHeadRot = placement.bodyYaw();
+            player.setPos(placement.x(), placement.y(), placement.z());
+            player.setBoundingBox(placement.verticalBounds());
         } else {
-            player.setPos(blockPos.getX() + 0.5, blockPos.getY() + 0.2, blockPos.getZ() + 0.5);
-            // Deflate the bounding box — entity.dimensions is Forge-only; use current AABB post-setPos.
+            player.setPos(placement.x(), placement.y(), placement.z());
+            // Preserve the existing server/remote-player bounding box behavior.
             player.setBoundingBox(player.getBoundingBox().deflate(0.3));
         }
     }

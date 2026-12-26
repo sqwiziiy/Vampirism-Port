@@ -6,7 +6,8 @@
   "environment": "server",
   "entrypoints": {
     "fabric-gametest": [
-      "de.teamlapen.vampirism.gametest.EntityMechanicsGameTest"
+      "de.teamlapen.vampirism.gametest.EntityMechanicsGameTest",
+      "de.teamlapen.vampirism.gametest.DecorativeGraveBlocksGameTest"
     ]
   },
   "depends": {

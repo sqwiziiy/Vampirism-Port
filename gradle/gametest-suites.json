@@ -329,6 +329,10 @@
       {
         "classname": "fabric-gametest-api-v1:empty",
         "name": "arrowfrugalitygametest.huntermeleeglintpredicatesmatchregisteredforgeitemclasses"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "crossbowarrowtrackinggametest.hunterboltpublishesimpactlatetrackingandrelease"
       }
     ]
   },
@@ -942,6 +946,22 @@
       {
         "classname": "fabric-gametest-api-v1:empty",
         "name": "factionreversionpacketgametest.contextfreelegacyrevertpacketdoesnotmutatefaction"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "advancedbitergametest.skilltogglepersistenceresetandfactionexitdrivetheactualaccessor"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "advancedbitergametest.continuousfeedingstopsatonebutanexplicitnewbitecandrainthelastunit"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "advancedbitergametest.untrainedanddisabledskillkeepthenormallethaldrain"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "advancedbitergametest.advancedbiterbonusdoublesyieldnotdrainandroundsbabyyieldfirst"
       }
     ]
   },
@@ -1072,6 +1092,30 @@
       {
         "classname": "fabric-gametest-api-v1:empty",
         "name": "factiontargetingparitygametest.hunterbasicandadvancedacceptanyopposingmobfactionwithoutprioritychanges"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "factionallyassistgametest.disguisedvampireprovokesonlylocalhunterassist"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "factionallyassistgametest.lethalneutralprojectileprovokesvampirewitnesses"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "factionallyassistgametest.assistingcounterattackdoesnotrelayalarm"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "factionallyassistgametest.disabledblockedfriendlyandcreativehitsdonotalert"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "factionallyassistgametest.idlesightfactionandcurrenttargetprotection"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "factionallyassistgametest.alliedteamownerandfearstayprotected"
       }
     ]
   },
@@ -1303,6 +1347,30 @@
       {
         "classname": "fabric-gametest-api-v1:empty",
         "name": "entitymechanicsgametest.forgedecorativeblocksexposethelocalizeddecorativetooltipcomponent"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "decorativegraveblocksgametest.graveselectioncollisionandsupportmatchthemodelshapes"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "decorativegraveblocksgametest.oldnbtremainsunpairedandneveroverwritesorremovesneighbor"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "decorativegraveblocksgametest.largetombstoneplacementrefusesoccupiedtopandbuildheight"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "decorativegraveblocksgametest.survivalbreakingeitherhalfdropsexactlyonetombstone"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "decorativegraveblocksgametest.creativebreakingeitherhalfdropsnothing"
+      },
+      {
+        "classname": "fabric-gametest-api-v1:empty",
+        "name": "decorativegraveblocksgametest.blastofbothpartsneverduplicatestheitem"
       }
     ]
   },

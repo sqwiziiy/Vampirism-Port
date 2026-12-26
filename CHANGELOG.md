@@ -1,3 +1,20 @@
+# Vampirism Port 1.10.15-rc.7
+
+Bug fixes for Minecraft 1.20.1 on Fabric.
+
+- Restore the local player's coffin sleep position and pose after client movement updates, without changing remote-player sleep placement.
+- Match the selection and collision geometry of all three gravestones to their models and horizontal facing.
+- Restore the Advanced Biter skill: stop continuous creature feeding at one remaining blood point and restore the original 25% double-yield chance.
+- Restore two-part placement for newly placed large gravestones; preserve existing single-block gravestones without automatic conversion or replacement of their neighbors.
+
+- Nearby idle faction combatants assist an attacked ally, even when the aggressor is disguised. This optional behavior is enabled by default; disable `factionAllyAssist` in the world server configuration to keep the original retaliation behavior.
+- Add `showFeedingTargetBloodAmount` (enabled by default) to hide the extra target blood meter and numeric reserve without changing bite progress or feeding mechanics.
+
+- Color lord titles and their brackets in chat and the player list with the selected faction name color, while preserving the configured disguise and display policies.
+- Synchronize crossbow bolt impact and release state for observers, preserve normal impact shake, restore the standard tracking distance and retain the shooter in the spawn packet.
+
+See the [full release notes](docs/releases/1.10.15-rc.7.md).
+
 # Vampirism Port 1.10.15-rc.6
 
 Bug fixes for Minecraft 1.20.1 on Fabric.

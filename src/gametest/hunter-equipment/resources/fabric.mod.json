@@ -7,7 +7,8 @@
   "entrypoints": {
     "fabric-gametest": [
       "de.teamlapen.vampirism.gametest.HunterEquipmentGameTest",
-      "de.teamlapen.vampirism.gametest.ArrowFrugalityGameTest"
+      "de.teamlapen.vampirism.gametest.ArrowFrugalityGameTest",
+      "de.teamlapen.vampirism.entity.CrossbowArrowTrackingGameTest"
     ]
   },
   "depends": {

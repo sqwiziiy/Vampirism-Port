@@ -33,6 +33,68 @@ class ClientboundVisualConfigPacketTest {
     }
 
     @Test
+    void defaultPayloadIsExactlyTheOldPayloadAndHiddenFlagIsAnOptionalTail() {
+        FriendlyByteBuf old = new FriendlyByteBuf(Unpooled.buffer());
+        FriendlyByteBuf current = new FriendlyByteBuf(Unpooled.buffer());
+        try {
+            old.writeByte(1).writeByte(35).writeDouble(1.75).writeBoolean(true);
+            ClientboundVisualConfigPacket shown = new ClientboundVisualConfigPacket(35, 1.75, true, true);
+            ClientboundVisualConfigPacket hidden = new ClientboundVisualConfigPacket(35, 1.75, true, false);
+            ClientboundVisualConfigPacket.encode(shown, current);
+            assertEquals(old, current, "default configuration must have byte-for-byte identical legacy bytes");
+            assertEquals(shown, ClientboundVisualConfigPacket.decode(old));
+            current.clear();
+            ClientboundVisualConfigPacket.encode(hidden, current);
+            // The RC6 receiver reads only these four fields of its isolated custom payload.
+            assertEquals(1, current.readUnsignedByte());
+            assertEquals(35, current.readVarInt());
+            assertEquals(1.75, current.readDouble());
+            assertTrue(current.readBoolean());
+            assertEquals(1, current.readableBytes());
+            assertEquals(0, current.readUnsignedByte());
+            current.readerIndex(0);
+            assertEquals(hidden, ClientboundVisualConfigPacket.decode(current));
+            assertEquals(0, current.readableBytes());
+        } finally {
+            old.release();
+            current.release();
+        }
+    }
+
+    @Test
+    void rejectsMalformedExtensionsWithoutChangingPresentation() {
+        FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.buffer());
+        try {
+            var shown = new ClientboundVisualConfigPacket(35, 1.75, true, true);
+            ClientboundVisualConfigPacket.encode(shown, buffer);
+            int marker = buffer.writerIndex();
+            buffer.writeByte(1);
+            assertEquals(shown, ClientboundVisualConfigPacket.decode(buffer));
+            buffer.setByte(marker, 2).readerIndex(0);
+            assertThrows(IllegalArgumentException.class, () -> ClientboundVisualConfigPacket.decode(buffer));
+            buffer.setByte(marker, 0).writeByte(0).readerIndex(0);
+            assertThrows(IllegalArgumentException.class, () -> ClientboundVisualConfigPacket.decode(buffer));
+        } finally {
+            buffer.release();
+        }
+    }
+
+    @Test
+    void hiddenHudSettingIsConnectionScopedAndBadSnapshotsDoNotOverrideIt() {
+        ServerVisualConfig.reset();
+        assertTrue(ServerVisualConfig.showFeedingTargetBloodAmount());
+        ServerVisualConfig.apply(new ClientboundVisualConfigPacket(20, 2, true, false));
+        assertFalse(ServerVisualConfig.showFeedingTargetBloodAmount());
+        assertTrue(ServerVisualConfig.shouldRenderVampireForestFog(false));
+        ServerVisualConfig.apply(new ClientboundVisualConfigPacket(-1, 2, false, true));
+        assertFalse(ServerVisualConfig.showFeedingTargetBloodAmount());
+        ServerVisualConfig.reset(); // JOIN/DISCONNECT, including connecting to an older server.
+        assertTrue(ServerVisualConfig.showFeedingTargetBloodAmount());
+        ServerVisualConfig.apply(new ClientboundVisualConfigPacket(10, 3, false));
+        assertTrue(ServerVisualConfig.showFeedingTargetBloodAmount());
+    }
+
+    @Test
     void packetRejectsValuesOutsideForgeBoundsAndUnknownSchema() {
         assertTrue(new ClientboundVisualConfigPacket(0, 0, false).isValid());
         assertTrue(new ClientboundVisualConfigPacket(100, 10, true).isValid());

@@ -39,8 +39,11 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.TextColor;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 /** Registered production-path checks for human disguise options. */
@@ -168,7 +171,7 @@ public final class DisguiseIdentityGameTest {
         boolean oldEnabled = VampirismConfig.BALANCE.vaDisguiseEnabled.get();
         int oldCooldown = VampirismConfig.BALANCE.vaDisguiseCooldown.get();
         try {
-            faction.setLordLevel(1);
+            helper.assertTrue(faction.setLordLevel(1), "vampire fixture reaches its first lord rank");
             server.chatFactionColorMode.set(VampirismConfig.Server.FactionDisplayMode.ALWAYS);
             server.chatFactionPrefixMode.set(VampirismConfig.Server.FactionDisplayMode.ALWAYS);
             server.chatLordPrefixMode.set(VampirismConfig.Server.FactionDisplayMode.NEVER);
@@ -200,6 +203,17 @@ public final class DisguiseIdentityGameTest {
                     "the vanilla null tab-name contract uses the scoreboard-formatted profile name before faction labels");
             scoreboard.removePlayerFromTeam(owner.getScoreboardName(), scoreboardTeam);
             scoreboard.removePlayerTeam(scoreboardTeam);
+
+            // Exercise the actual mixed-in entry points (not just the shared formatter).
+            server.chatFactionPrefixMode.set(VampirismConfig.Server.FactionDisplayMode.NEVER);
+            server.chatLordPrefixMode.set(VampirismConfig.Server.FactionDisplayMode.ALWAYS);
+            server.tabFactionColorMode.set(VampirismConfig.Server.FactionDisplayMode.ALWAYS);
+            server.tabFactionPrefixMode.set(VampirismConfig.Server.FactionDisplayMode.NEVER);
+            server.tabLordPrefixMode.set(VampirismConfig.Server.FactionDisplayMode.ALWAYS);
+            String titledName = "[" + faction.getLordTitle().getString() + "] " + owner.getGameProfile().getName();
+            TextColor factionColor = faction.getCurrentFaction().getChatColor();
+            assertUniformNameColor(helper, owner.getDisplayName(), titledName, factionColor);
+            assertUniformNameColor(helper, owner.getTabListDisplayName(), titledName, factionColor);
 
             server.chatFactionColorMode.set(VampirismConfig.Server.FactionDisplayMode.HIDE_WHEN_DISGUISED);
             server.chatFactionPrefixMode.set(VampirismConfig.Server.FactionDisplayMode.HIDE_WHEN_DISGUISED);
@@ -640,6 +654,13 @@ public final class DisguiseIdentityGameTest {
                 restore.run();
             }
         }
+    }
+
+    private static void assertUniformNameColor(GameTestHelper helper, Component name, String expected, TextColor color) {
+        helper.assertTrue(name != null && name.getString().equals(expected), "lord title and profile name are visible");
+        Optional<String> wrongColor = name.visit((style, text) -> !text.isEmpty() && !color.equals(style.getColor())
+                ? Optional.of(text) : Optional.empty(), Style.EMPTY);
+        helper.assertTrue(wrongColor.isEmpty(), "every visible glyph of the lord title and nickname uses faction color");
     }
 
     private static ServerPlayer vampireAt(GameTestHelper helper, double xOffset, double yOffset, double zOffset) {

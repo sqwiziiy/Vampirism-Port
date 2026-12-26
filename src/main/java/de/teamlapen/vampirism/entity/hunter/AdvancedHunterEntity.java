@@ -366,6 +366,7 @@ public class AdvancedHunterEntity extends HunterBaseEntity
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new AttackVillageGoal<>(this));
         this.targetSelector.addGoal(2, new DefendVillageGoal<>(this));
+        this.registerFactionAllyAssistGoal(3);
         this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Player.class, 5, true, false,
                 vampireFactionTarget(true, false)));
         this.targetSelector.addGoal(5, new NearestAttackableTargetGoal<>(this, PathfinderMob.class, 5, true, false,

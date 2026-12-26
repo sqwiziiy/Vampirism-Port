@@ -451,8 +451,8 @@ public final class ModBlocks {
         CANDELABRA   = registerBlock("candelabra", new CandelabraBlock());
         CANDELABRA_WALL = registerBlock("candelabra_wall", new CandelabraWallBlock());
         CROSS        = registerBlock("cross", new CrossBlock().markDecorativeBlock());
-        TOMBSTONE1   = registerBlock("tombstone1", new VampirismHorizontalBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.0F, 6.0F).noOcclusion()).markDecorativeBlock());
-        TOMBSTONE2   = registerBlock("tombstone2", new VampirismHorizontalBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.0F, 6.0F).noOcclusion()).markDecorativeBlock());
+        TOMBSTONE1   = registerBlock("tombstone1", new VampirismHorizontalBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.0F, 6.0F).noOcclusion(), VampirismVoxelShapes.TOMBSTONE1, true).markDecorativeBlock());
+        TOMBSTONE2   = registerBlock("tombstone2", new VampirismHorizontalBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.0F, 6.0F).noOcclusion(), VampirismVoxelShapes.TOMBSTONE2, true).markDecorativeBlock());
         TOMBSTONE3   = registerBlock("tombstone3", new Tombstone3Block().markDecorativeBlock());
         GRAVE_CAGE   = registerBlock("grave_cage", new VampirismHorizontalBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(6.0F, 8.0F).requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion(), VampirismVoxelShapes.GRAVE_CAGE, true).markDecorativeBlock());
         VAMPIRE_RACK = registerBlock("vampire_rack", new VampirismHorizontalBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BARS).strength(2.0F, 3.0F).noOcclusion(), VampirismVoxelShapes.VAMPIRE_RACK, true).markDecorativeBlock());

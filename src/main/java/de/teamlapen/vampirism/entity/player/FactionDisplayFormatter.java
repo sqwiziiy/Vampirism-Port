@@ -6,6 +6,7 @@ import de.teamlapen.vampirism.config.VampirismConfig;
 import de.teamlapen.vampirism.entity.factions.FactionPlayerHandler;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.server.level.ServerPlayer;
 import org.jetbrains.annotations.Nullable;
 
@@ -33,22 +34,13 @@ public final class FactionDisplayFormatter {
         boolean legacyLord = VampirismConfig.SERVER.factionColorInChat.get()
                 && VampirismConfig.SERVER.lordPrefixInChat.get() && apparentFaction != null;
         boolean showLord = modeEnabled(lordMode, legacyLord, disguised)
-                && handler.getLordLevel() > 0 && handler.getLordTitle() != null;
+                && handler.getLordLevel() > 0;
         IFaction<?> prefixFaction = factionPrefixMode == VampirismConfig.Server.FactionDisplayMode.LEGACY
                 ? null
                 : selectedFaction(factionPrefixMode, actualFaction, apparentFaction, disguised, false);
 
-        MutableComponent formatted = vanillaName.copy();
-        if (colorFaction != null) {
-            formatted = formatted.withStyle(style -> style.withColor(colorFaction.getChatColor()));
-        }
-        if (prefixFaction != null) {
-            formatted = Component.literal("[").append(prefixFaction.getName().copy()).append("] ").append(formatted);
-        }
-        if (showLord) {
-            formatted = Component.literal("[").append(handler.getLordTitle().copy()).append("] ").append(formatted);
-        }
-        return formatted;
+        return composeName(vanillaName, colorFaction == null ? null : colorFaction.getChatColor(),
+                prefixFaction == null ? null : prefixFaction.getName(), showLord ? handler.getLordTitle() : null);
     }
 
     /** Returns null when no TAB customization is active, leaving vanilla/team formatting intact. */
@@ -78,19 +70,31 @@ public final class FactionDisplayFormatter {
         IFaction<?> prefixFaction = selectedFaction(server.tabFactionPrefixMode.get(), actualFaction,
                 apparentFaction, disguised, false);
         boolean showLord = modeEnabled(server.tabLordPrefixMode.get(), false, disguised)
-                && handler.getLordLevel() > 0 && handler.getLordTitle() != null;
+                && handler.getLordLevel() > 0;
 
-        MutableComponent formatted = base.copy();
-        if (colorFaction != null) {
-            formatted = formatted.copy().withStyle(style -> style.withColor(colorFaction.getChatColor()));
+        return composeName(base, colorFaction == null ? null : colorFaction.getChatColor(),
+                prefixFaction == null ? null : prefixFaction.getName(), showLord ? handler.getLordTitle() : null);
+    }
+
+    /** Color the visible lord title and name alike, without tinting an independent faction label. */
+    static Component composeName(Component base, @Nullable TextColor color, @Nullable Component factionLabel,
+                                 @Nullable Component lordTitle) {
+        MutableComponent name = base.copy();
+        if (color != null) name.withStyle(style -> style.withColor(color));
+        if (factionLabel == null && lordTitle == null) return name;
+
+        MutableComponent result = Component.empty();
+        if (lordTitle != null) {
+            MutableComponent title = bracketed(lordTitle);
+            if (color != null) title.withStyle(style -> style.withColor(color));
+            result.append(title);
         }
-        if (prefixFaction != null) {
-            formatted = Component.literal("[").append(prefixFaction.getName().copy()).append("] ").append(formatted);
-        }
-        if (showLord) {
-            formatted = Component.literal("[").append(handler.getLordTitle().copy()).append("] ").append(formatted);
-        }
-        return formatted;
+        if (factionLabel != null) result.append(bracketed(factionLabel));
+        return result.append(name);
+    }
+
+    private static MutableComponent bracketed(Component label) {
+        return Component.literal("[").append(label.copy()).append("] ");
     }
 
     public static boolean modeEnabled(VampirismConfig.Server.FactionDisplayMode mode,

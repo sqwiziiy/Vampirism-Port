@@ -9,6 +9,10 @@ from contextlib import ExitStack
 from pathlib import Path
 
 REQUIRED = {
+    "de/teamlapen/vampirism/mixin/client/LocalPlayerCoffinSleepMixin": [
+        "tick()V",
+        "Lnet/minecraft/client/player/AbstractClientPlayer;tick()V",
+    ],
     "de/teamlapen/vampirism/mixin/client/LivingEntityRendererMixin": [
         "render(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V",
         "setupRotations(Lnet/minecraft/world/entity/LivingEntity;Lcom/mojang/blaze3d/vertex/PoseStack;FFF)V",
@@ -75,6 +79,7 @@ REQUIRED = {
 }
 
 EXPECTED_CONFIGS = {
+    "de/teamlapen/vampirism/mixin/client/LocalPlayerCoffinSleepMixin": "vampirism_port_client.mixins.json",
     "de/teamlapen/vampirism/mixin/client/LivingEntityRendererMixin": "vampirism_port_client.mixins.json",
     "de/teamlapen/vampirism/mixin/client/CameraCoffinSleepMixin": "vampirism_port_camera.mixins.json",
     "de/teamlapen/vampirism/mixin/client/ClientRecipeBookWeaponTableMixin": "vampirism_port_recipebook.mixins.json",

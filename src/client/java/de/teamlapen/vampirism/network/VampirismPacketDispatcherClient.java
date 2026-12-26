@@ -29,6 +29,15 @@ public final class VampirismPacketDispatcherClient {
         ClientboundVisualConfigPacket.clientHandler = ServerVisualConfig::apply;
         VampirismModFabric.dispatcher.clientBoundHandlers.forEach((channelId, handler) ->
                 ClientPlayNetworking.registerGlobalReceiver(channelId, (client, netHandler, buf, responseSender) -> {
+                    if (channelId.equals(VampirismPacketIds.VISUAL_CONFIG)) {
+                        // Decode this small immutable snapshot before returning the packet buffer.
+                        // A queued snapshot must not override defaults in a different connection.
+                        var snapshot = ClientboundVisualConfigPacket.decode(buf);
+                        client.execute(() -> {
+                            if (client.getConnection() == netHandler) ClientboundVisualConfigPacket.handle(snapshot);
+                        });
+                        return;
+                    }
                     var copy = PacketByteBufs.copy(buf);
                     client.execute(() -> handler.accept(copy));
                 })

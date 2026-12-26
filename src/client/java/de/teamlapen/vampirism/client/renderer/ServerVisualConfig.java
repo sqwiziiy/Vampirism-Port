@@ -12,6 +12,7 @@ public final class ServerVisualConfig {
     private static volatile int maxYellowBorderPercent = -1;
     private static volatile double vistaFogMultiplier = Double.NaN;
     private static volatile boolean enforceVampireForestFog;
+    private static volatile boolean showFeedingTargetBloodAmount = true;
 
     private ServerVisualConfig() {}
 
@@ -24,6 +25,7 @@ public final class ServerVisualConfig {
         maxYellowBorderPercent = packet.maxYellowBorderPercent();
         vistaFogMultiplier = packet.vistaFogMultiplier();
         enforceVampireForestFog = packet.enforceVampireForestFog();
+        showFeedingTargetBloodAmount = packet.showFeedingTargetBloodAmount();
         receivedSnapshot = true;
     }
 
@@ -45,10 +47,15 @@ public final class ServerVisualConfig {
         return localPreference || enforceVampireForestFog();
     }
 
+    public static boolean showFeedingTargetBloodAmount() {
+        return showFeedingTargetBloodAmount;
+    }
+
     public static void reset() {
         receivedSnapshot = false;
         maxYellowBorderPercent = -1;
         vistaFogMultiplier = Double.NaN;
         enforceVampireForestFog = false;
+        showFeedingTargetBloodAmount = true;
     }
 }
